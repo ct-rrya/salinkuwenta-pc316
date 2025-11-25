@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Residents master - read-only for verification
+    match /residents_master/{document} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    
+    // Users - can manage own data
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Officials - admins can manage, officials can read
+    match /officials/{officialId} {
+      allow read: if request.auth != null;
+      allow write: if get(/databases/$(database)/documents/admin/$(request.auth.uid)).exists;
+    }
+    
+    // Projects - officials can write, residents can read
+    match /projects/{projectId} {
+      allow read: if request.auth != null;
+      allow write: if get(/databases/$(database)/documents/officials/$(request.auth.uid)).exists;
+    }
+    
+    // Complaints - special anonymity rules
+    match /complaints/{complaintId} {
+      allow create: if request.auth != null;
+      allow read: if get(/databases/$(database)/documents/officials/$(request.auth.uid)).exists 
+                   || request.auth.uid == resource.data.submitted_by;
+      allow update: if get(/databases/$(database)/documents/officials/$(request.auth.uid)).exists;
+    }
+    
+    // Admin only collections
+    match /admin/{document} {
+      allow read, write: if get(/databases/$(database)/documents/admin/$(request.auth.uid)).exists;
+    }
+    
+    match /config/{document} {
+      allow read, write: if get(/databases/$(database)/documents/admin/$(request.auth.uid)).exists;
+    }
+  }
+}

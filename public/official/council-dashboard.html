@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Councilor Dashboard | Barangay Management System</title>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0A400C;
+            --secondary: #819067;
+            --accent: #B1AB86;
+            --background: #FEFAE0;
+            --danger: #c62828;
+            --success: #2e7d32;
+            --warning: #f57c00;
+            --councilor: #2196F3;
+            --captain: #4CAF50;
+            --treasurer: #FF9800;
+            --secretary: #9C27B0;
+            --text: #333;
+            --text-light: #666;
+            --service-request: #2196F3;
+            --complaint: #FF9800;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            width: 280px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .user-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .user-name {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-role {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            background: var(--councilor);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 0.875rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-item.active {
+            background: var(--councilor);
+        }
+
+        .nav-item:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            margin-left: 280px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #b71c1c;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--councilor);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        /* Items Table */
+        .requests-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .requests-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .requests-table th,
+        .requests-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .requests-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: var(--warning);
+        }
+
+        .status-approved {
+            background: #e8f5e8;
+            color: var(--success);
+        }
+
+        .status-rejected {
+            background: #ffebee;
+            color: var(--danger);
+        }
+
+        .status-council-approved {
+            background: #e3f2fd;
+            color: var(--councilor);
+        }
+
+        .status-captain-approved {
+            background: #e8f5e8;
+            color: var(--captain);
+        }
+
+        .status-treasurer-approved {
+            background: #fff8e1;
+            color: var(--treasurer);
+        }
+
+        .status-approved-final {
+            background: #e8f5e8;
+            color: var(--success);
+        }
+
+        .status-processing {
+            background: #e3f2fd;
+            color: var(--service-request);
+        }
+
+        .status-completed {
+            background: #e8f5e8;
+            color: var(--success);
+        }
+
+        .status-partial-approved {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .vote-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+
+        .btn-approve {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-approve:hover {
+            background: #1b5e20;
+        }
+
+        .btn-reject {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #b71c1c;
+        }
+
+        .btn-details {
+            background: var(--councilor);
+            color: white;
+        }
+
+        .btn-details:hover {
+            background: #1976d2;
+        }
+
+        .btn-voted {
+            background: #e0e0e0;
+            color: var(--text-light);
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        .vote-summary {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .vote-count {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .vote-progress {
+            margin: 0.5rem 0;
+        }
+
+        .vote-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.25rem 0;
+        }
+
+        .vote-fill-approve {
+            height: 100%;
+            background: var(--success);
+            transition: width 0.3s;
+        }
+
+        .vote-fill-reject {
+            height: 100%;
+            background: var(--danger);
+            transition: width 0.3s;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .vote-details {
+            margin: 1rem 0;
+        }
+
+        .vote-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .councilor-name {
+            font-weight: 500;
+        }
+
+        .vote-approved {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .vote-rejected {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .vote-pending {
+            color: var(--warning);
+            font-style: italic;
+        }
+
+        .debug-info {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+            color: #1565c0;
+            display: none;
+        }
+
+        .item-type-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .type-service-request {
+            background: var(--service-request);
+        }
+
+        .type-complaint-repair {
+            background: var(--complaint);
+        }
+
+        .type-complaint-event {
+            background: var(--secondary);
+        }
+
+        .attachments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .attachment-item {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .attachment-item img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .attachment-label {
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            background: #f5f5f5;
+        }
+
+        .workflow-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .workflow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step-indicator {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .step-completed {
+            background: var(--success);
+            color: white;
+        }
+
+        .step-pending {
+            background: #e0e0e0;
+            color: var(--text-light);
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        .step-connector {
+            flex: 1;
+            height: 2px;
+            background: #e0e0e0;
+            margin: 0 0.5rem;
+        }
+
+        .step-connector.active {
+            background: var(--primary);
+        }
+
+        .certificate-info {
+            background: #e8f5e8;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .no-vote-required {
+            background: #f5f5f5;
+            padding: 0.5rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Menu Toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 1000;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">B</div>
+                <div>
+                    <div style="font-weight: 700;">Barangay Portal</div>
+                    <div style="font-size: 0.75rem; opacity: 0.8;">Management System</div>
+                </div>
+            </div>
+
+            <div class="user-info">
+                <div class="user-name" id="userName">Loading User...</div>
+                <div class="user-role">COUNCILOR</div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-item active" data-tab="home">
+                    <span class="nav-icon">🏠</span>
+                    Dashboard Home
+                </div>
+                <div class="nav-item" data-tab="pending">
+                    <span class="nav-icon">📋</span>
+                    Pending for Vote
+                </div>
+                <div class="nav-item" data-tab="voted">
+                    <span class="nav-icon">✅</span>
+                    My Votes
+                </div>
+                <div class="nav-item" data-tab="all">
+                    <span class="nav-icon">📊</span>
+                    All Items
+                </div>
+            </nav>
+        </div>
+
+        <button class="menu-toggle">☰</button>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="pageTitle">Councilor Dashboard</h1>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+
+            <!-- Debug Info -->
+            <div id="debugInfo" class="debug-info"></div>
+
+            <!-- Stats Grid - Only shown on Home tab -->
+            <div id="statsGrid" class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="pendingComplaintsCount">0</div>
+                    <div class="stat-label">Pending Complaints</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="pendingServiceRequestsCount">0</div>
+                    <div class="stat-label">Pending Service Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="approvedCount">0</div>
+                    <div class="stat-label">Approved by You</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Total Items</div>
+                </div>
+            </div>
+
+            <!-- Items Table Section -->
+            <div id="itemsSection" class="requests-section" style="display: none;">
+                <div class="section-header">
+                    <div class="section-title" id="tableTitle">Pending Items for Vote</div>
+                </div>
+
+                <div id="itemsTable">
+                    <div class="loading">Loading items...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Details Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Item Details</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div id="modalContent">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase initialization
+        const firebaseConfig = {
+            apiKey: "AIzaSyCMj8cmb6LGpFm3mYmvwwnaceA8fZA8nhs",
+            authDomain: "salinkuwenta-pc316.firebaseapp.com",
+            projectId: "salinkuwenta-pc316",
+            storageBucket: "salinkuwenta-pc316.firebasestorage.app",
+            messagingSenderId: "355900257920",
+            appId: "1:355900257920:web:902fb81c2a92a023c4d865"
+        };
+
+        // === Initialize Firebase (Compat Mode - GUARANTEED TO WORK) ===
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Debug: Confirm Firestore is loaded
+        if (!db) {
+            alert("Firebase Firestore failed to load! Check internet or scripts.");
+            console.error("Firestore not initialized!");
+        } else {
+            console.log("Firebase Firestore successfully initialized");
+        }
+
+        // Global variables
+        let currentUser = null;
+        let currentTab = 'home';
+        let councilors = [];
+
+        // DOM elements
+        const userNameEl = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const itemsTableEl = document.getElementById('itemsTable');
+        const tableTitleEl = document.getElementById('tableTitle');
+        const pageTitleEl = document.getElementById('pageTitle');
+        const navItems = document.querySelectorAll('.nav-item');
+        const modal = document.getElementById('itemModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalTitle = document.getElementById('modalTitle');
+        const debugInfo = document.getElementById('debugInfo');
+        const statsGrid = document.getElementById('statsGrid');
+        const itemsSection = document.getElementById('itemsSection');
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Councilor Dashboard initialized');
+            checkAuth();
+            setupEventListeners();
+        });
+
+        function checkAuth() {
+            auth.onAuthStateChanged(async (user) => {
+                console.log('Auth state changed:', user);
+                if (user) {
+                    await loadUserData(user);
+                    await loadCouncilors();
+                    loadItems();
+                } else {
+                    console.log('No user, redirecting to login');
+                    window.location.href = './official-login.html';
+                }
+            });
+        }
+
+        async function loadUserData(user) {
+            try {
+                console.log('Loading councilor data for:', user.email);
+
+                // Try multiple ways to find the councilor
+                let userSnap = await db.collection('officials')
+                    .where('email', '==', user.email)
+                    .limit(1)
+                    .get();
+
+                if (userSnap.empty) {
+                    console.log('Not found by email, trying by username...');
+                    userSnap = await db.collection('officials')
+                        .where('username', '==', user.email.split('@')[0])
+                        .limit(1)
+                        .get();
+                }
+
+                if (userSnap.empty) {
+                    console.log('Councilor not found in officials collection');
+                    const allOfficials = await db.collection('officials').get();
+                    console.log('All officials in database:');
+                    allOfficials.forEach(doc => {
+                        console.log('Official:', doc.id, doc.data());
+                    });
+                    throw new Error('Councilor account not found. Please check database.');
+                }
+
+                const userDoc = userSnap.docs[0];
+                const userData = userDoc.data();
+                console.log('Found councilor data:', userData);
+
+                currentUser = {
+                    uid: user.uid,
+                    firestoreId: userDoc.id,
+                    ...userData
+                };
+
+                userNameEl.textContent = userData.fullName || userData.username || 'Councilor User';
+                console.log('Councilor loaded successfully:', currentUser);
+
+                sessionStorage.setItem('officialUser', JSON.stringify(currentUser));
+
+            } catch (error) {
+                console.error('Error loading councilor data:', error);
+                userNameEl.textContent = 'Error Loading User';
+                showDebug('Error loading user: ' + error.message);
+                alert('Error loading user data: ' + error.message);
+            }
+        }
+
+        async function loadCouncilors() {
+            try {
+                console.log('Loading councilors...');
+                const snapshot = await db.collection('officials')
+                    .where('role', '==', 'councilor')
+                    .get();
+
+                councilors = [];
+                snapshot.forEach(doc => {
+                    councilors.push({
+                        id: doc.id,
+                        ...doc.data()
+                    });
+                });
+                console.log('Loaded councilors:', councilors.length);
+                showDebug(`Loaded ${councilors.length} councilors`);
+            } catch (error) {
+                console.error('Error loading councilors:', error);
+                showDebug('Error loading councilors: ' + error.message);
+            }
+        }
+
+        function setupEventListeners() {
+            logoutBtn.addEventListener('click', handleLogout);
+
+            // Navigation tabs
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const tab = item.getAttribute('data-tab');
+                    switchTab(tab);
+                });
+            });
+
+            // Modal
+            closeModal.addEventListener('click', () => {
+                modal.classList.remove('show');
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+
+            // Mobile menu toggle
+            document.querySelector('.menu-toggle').addEventListener('click', function() {
+                document.querySelector('.sidebar').classList.toggle('active');
+            });
+        }
+
+        function switchTab(tab) {
+            console.log('Switching to tab:', tab);
+            currentTab = tab;
+
+            // Update active nav item
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-tab') === tab) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Show/hide appropriate content
+            if (tab === 'home') {
+                // Show stats grid and hide items table
+                statsGrid.style.display = 'grid';
+                itemsSection.style.display = 'none';
+                pageTitleEl.textContent = 'Councilor Dashboard';
+                // Update stats with current data
+                updateStatsFromAllComplaints();
+            } else {
+                // Show items table and hide stats grid
+                statsGrid.style.display = 'none';
+                itemsSection.style.display = 'block';
+                
+                // Update table title and load appropriate items
+                const titles = {
+                    'pending': 'Pending Items for Vote',
+                    'voted': 'Items You Voted On',
+                    'all': 'All Service Requests & Complaints'
+                };
+                tableTitleEl.textContent = titles[tab];
+                pageTitleEl.textContent = titles[tab];
+                loadItems();
+            }
+        }
+
+        async function updateStatsFromAllComplaints() {
+            try {
+                const complaintsSnapshot = await db.collection('complaints').get();
+                const complaints = [];
+                complaintsSnapshot.forEach(doc => {
+                    complaints.push({
+                        id: doc.id,
+                        ...doc.data()
+                    });
+                });
+                
+                updateStats(complaints);
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+       async function loadItems() {
+    try {
+        console.log('Loading items for tab:', currentTab);
+        itemsTableEl.innerHTML = '<div class="loading">Loading items...</div>';
+
+        let complaints = [];
+        const complaintsSnapshot = await db.collection('complaints').orderBy('submitted_at', 'desc').get();
+        
+        console.log('Total complaints in database:', complaintsSnapshot.size);
+        
+        complaintsSnapshot.forEach(doc => {
+            const data = doc.data();
+            complaints.push({
+                id: doc.id,
+                type: 'complaint',
+                ...data
+            });
+        });
+
+        // Filter based on current tab
+        let filteredComplaints = complaints;
+        
+        if (currentTab === 'pending') {
+            // Show complaints that are pending AND the user hasn't voted on yet
+            filteredComplaints = complaints.filter(complaint => {
+                const userVote = complaint.votes ? complaint.votes[currentUser.firestoreId] : null;
+                const isPending = complaint.status === 'pending' || 
+                                 complaint.status === 'Pending' || 
+                                 !complaint.status; // Handle various status formats
+                
+                console.log(`Complaint ${complaint.id}: status="${complaint.status}", userVote=`, userVote, 'isPending=', isPending);
+                
+                return isPending && !userVote;
+            });
+            console.log('Pending complaints after filter:', filteredComplaints.length);
+        } 
+        else if (currentTab === 'voted') {
+            // Show complaints the user has voted on
+            filteredComplaints = complaints.filter(complaint =>
+                complaint.votes && complaint.votes[currentUser.firestoreId]
+            );
+        }
+        // 'all' tab shows all complaints
+
+        console.log('Final items to display:', filteredComplaints.length);
+        
+        if (filteredComplaints.length === 0) {
+            showDebug(`No complaints found for ${currentTab} tab. Total in DB: ${complaints.length}`);
+            
+            // Show what's available for debugging
+            const statusCounts = {};
+            complaints.forEach(c => {
+                statusCounts[c.status] = (statusCounts[c.status] || 0) + 1;
+            });
+            console.log('Status distribution:', statusCounts);
+        }
+
+        displayItems(filteredComplaints);
+
+    } catch (error) {
+        console.error('Error loading items:', error);
+        itemsTableEl.innerHTML = '<div class="loading">Error loading items: ' + error.message + '</div>';
+        showDebug('Error loading items: ' + error.message);
+    }
+}
+
+      function displayItems(complaints) {
+    if (complaints.length === 0) {
+        // More informative empty state
+        let message = 'No complaints found';
+        if (currentTab === 'pending') {
+            message = 'No pending complaints for vote. You may have already voted on all pending items.';
+        } else if (currentTab === 'voted') {
+            message = 'You haven\'t voted on any complaints yet.';
+        } else if (currentTab === 'all') {
+            message = 'No complaints found in the system.';
+        }
+        
+        itemsTableEl.innerHTML = `
+            <div class="loading">
+                ${message}
+                <br><br>
+                <small>Check browser console for detailed debugging information.</small>
+            </div>
+        `;
+        return;
+    }
+
+    // Rest of your display logic remains the same...
+    const tableHTML = `
+    <table class="requests-table">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Title/Description</th>
+                <th>Vote Progress</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Your Vote</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            ${complaints.map(complaint => {
+                const userVote = complaint.votes ? complaint.votes[currentUser.firestoreId] : null;
+                const approveCount = getVoteCount(complaint.votes, 'Approve');
+                const rejectCount = getVoteCount(complaint.votes, 'Reject');
+                const totalCouncilors = councilors.length;
+
+                // More flexible pending check - can vote if not fully approved/rejected and haven't voted yet
+                const canVote = (complaint.status === 'pending' || 
+                                complaint.status === 'Pending' || 
+                                complaint.status === 'partial_council_approved' || 
+                                !complaint.status) && 
+                            !userVote;
+
+                // Determine category for complaints
+                let complaintCategory = 'General';
+                if (complaint.complaint_type === 'event') {
+                    complaintCategory = 'Event Proposal';
+                } else if (complaint.complaint_type === 'infrastructure') {
+                    complaintCategory = 'Repair/Maintenance';
+                } else {
+                    complaintCategory = complaint.complaint_type || 'General';
+                }
+
+                return `
+                    <tr>
+                        <td>
+                            <span class="item-type-badge ${complaint.complaint_type === 'event' ? 'type-complaint-event' : 'type-complaint-repair'}">
+                                📢 Complaint
+                            </span>
+                        </td>
+                        <td>
+                            ${complaintCategory}
+                        </td>
+                        <td>
+                            <strong>${complaint.title || (complaint.description ? complaint.description.substring(0, 60) : 'No title')}</strong>
+                            ${complaint.description && complaint.description.length > 60 ? `<br><small>${complaint.description.substring(0, 80)}...</small>` : ''}
+                        </td>
+                        <td>
+                            <div class="vote-progress">
+                                <small>${approveCount}/${totalCouncilors} Approve</small>
+                                <div class="vote-bar">
+                                    <div class="vote-fill-approve" style="width: ${(approveCount / totalCouncilors) * 100}%"></div>
+                                </div>
+                                <small>${rejectCount}/${totalCouncilors} Reject</small>
+                                <div class="vote-bar">
+                                    <div class="vote-fill-reject" style="width: ${(rejectCount / totalCouncilors) * 100}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            ${(() => {
+                                // Determine status display text and class
+                                let statusText = complaint.status || 'Pending';
+                                let statusClass = 'status-pending';
+                                
+                                if (complaint.status === 'partial_council_approved') {
+                                    statusText = 'Partial Approved';
+                                    statusClass = 'status-partial-approved';
+                                } else if (complaint.status === 'council_approved') {
+                                    statusText = 'Full Approved';
+                                    statusClass = 'status-approved';
+                                } else if (complaint.status === 'rejected') {
+                                    statusText = 'Rejected';
+                                    statusClass = 'status-rejected';
+                                } else if (complaint.status === 'pending' || complaint.status === 'Pending' || !complaint.status) {
+                                    statusText = 'Pending';
+                                    statusClass = 'status-pending';
+                                }
+                                
+                                return `<span class="status-badge ${statusClass}">${statusText}</span>`;
+                            })()}
+                        </td>
+                        <td>
+                            ${complaint.submitted_at ?
+                        new Date(complaint.submitted_at.seconds * 1000).toLocaleDateString() :
+                        'N/A'}
+                        </td>
+                        <td>
+                            ${userVote ?
+                        `<span class="status-badge ${userVote === 'Approve' ? 'status-approved' : 'status-rejected'}">
+                                ${userVote}
+                            </span>` :
+                        'Not Voted'
+                    }
+                        </td>
+                        <td>
+                            <div class="vote-buttons">
+                                <button class="btn btn-details" onclick="viewComplaintDetails('${complaint.id}')">
+                                    View Details
+                                </button>
+                                ${canVote ? `
+                                    <button class="btn btn-approve" onclick="castVote('${complaint.id}', 'Approve')">
+                                        Approve
+                                    </button>
+                                    <button class="btn btn-reject" onclick="castVote('${complaint.id}', 'Reject')">
+                                        Reject
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                    `;
+            }).join('')}
+        </tbody>
+    </table>
+`;
+
+    itemsTableEl.innerHTML = tableHTML;
+} 
+
+function getVoteCount(votes, type) {
+            if (!votes) return 0;
+            return Object.values(votes).filter(vote => vote === type).length;
+        }
+
+        function updateStats(complaints) {
+            // Count pending complaints only
+            const pendingComplaints = complaints.filter(complaint =>
+                complaint.status === 'pending'
+            ).length;
+
+            // Count repair vs event complaints
+            const repairCount = complaints.filter(complaint =>
+                complaint.complaint_type === 'infrastructure' && complaint.status === 'pending'
+            ).length;
+
+            const eventCount = complaints.filter(complaint =>
+                complaint.complaint_type === 'event' && complaint.status === 'pending'
+            ).length;
+
+            const approvedCount = complaints.filter(complaint =>
+                complaint.votes && complaint.votes[currentUser.firestoreId] === 'Approve'
+            ).length;
+
+            const totalCount = complaints.length;
+
+            document.getElementById('pendingComplaintsCount').textContent = pendingComplaints;
+            document.getElementById('pendingServiceRequestsCount').textContent = '0'; // Service requests don't appear here
+            document.getElementById('approvedCount').textContent = approvedCount;
+            document.getElementById('totalCount').textContent = totalCount;
+        }
+
+
+       async function castVote(complaintId, vote) {
+    if (!currentUser) {
+        alert('User not loaded. Please refresh the page.');
+        return;
+    }
+
+    try {
+        const complaintRef = db.collection('complaints').doc(complaintId);
+
+        // Update the vote
+        await complaintRef.update({
+            [`votes.${currentUser.firestoreId}`]: vote,
+            lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        // Get updated complaint data
+        const complaintDoc = await complaintRef.get();
+        const complaint = complaintDoc.data();
+        const approveCount = getVoteCount(complaint.votes, 'Approve');
+        const rejectCount = getVoteCount(complaint.votes, 'Reject');
+        const totalVotes = approveCount + rejectCount;
+        const totalCouncilors = councilors.length;
+
+        console.log(`Vote counts - Approve: ${approveCount}, Reject: ${rejectCount}, Total Votes: ${totalVotes}/${totalCouncilors}`);
+
+        let statusUpdate = {};
+        let message = `Vote ${vote}d successfully!`;
+        message += `\nCurrent votes: ${approveCount} Approve, ${rejectCount} Reject (${totalVotes}/${totalCouncilors} councilors voted)`;
+
+        // Check for Full Council Approved (all 7 councilors voted)
+        if (totalVotes === totalCouncilors) {
+            statusUpdate.status = 'council_approved';
+            message += `\n✅ FULL COUNCIL APPROVED: All ${totalCouncilors} councilors have voted!`;
+        }
+        // Check for Partial Council Approved (4+ approve votes but not all voted yet)
+        else if (approveCount >= 4 && complaint.status !== 'partial_council_approved') {
+            statusUpdate.status = 'partial_council_approved';
+            message += `\n🟡 PARTIAL COUNCIL APPROVED: Reached ${approveCount} approvals! Waiting for remaining ${totalCouncilors - totalVotes} councilors to vote.`;
+        }
+        // Check if rejected (4+ reject votes)
+        else if (rejectCount >= 4) {
+            statusUpdate.status = 'rejected';
+            message += `\n❌ REJECTED: Reached ${rejectCount} rejections!`;
+        }
+
+        // Update status if needed
+        if (Object.keys(statusUpdate).length > 0) {
+            await complaintRef.update(statusUpdate);
+        }
+
+        alert(message);
+        loadItems();
+
+    } catch (error) {
+        console.error('Error casting vote:', error);
+        alert('Error casting vote. Please try again.');
+    }
+}
+
+        async function viewComplaintDetails(complaintId) {
+            try {
+                const complaintDoc = await db.collection('complaints').doc(complaintId).get();
+
+                if (complaintDoc.exists) {
+                    const complaint = complaintDoc.data();
+                    const voteDetails = await getVoteDetails(complaint.votes);
+
+                    // Determine complaint type display
+                    let complaintTypeDisplay = 'General Complaint';
+                    if (complaint.complaint_type === 'event') {
+                        complaintTypeDisplay = 'Community Event Proposal';
+                    } else if (complaint.complaint_type === 'infrastructure') {
+                        complaintTypeDisplay = 'Infrastructure Repair/Maintenance';
+                    } else if (complaint.complaint_type) {
+                        complaintTypeDisplay = complaint.complaint_type.charAt(0).toUpperCase() + complaint.complaint_type.slice(1);
+                    }
+
+                    modalTitle.textContent = 'Complaint Details';
+
+                    let detailsHTML = `
+                <h3>${complaint.title || 'Complaint'}</h3>
+                <div style="margin: 1.5rem 0;">
+                    <p><strong>Type:</strong> ${complaintTypeDisplay}</p>
+                    <p><strong>Description:</strong> ${complaint.description || 'No description'}</p>
+                    <p><strong>Submitted By:</strong> ${complaint.submittedBy || 'Unknown'}</p>
+                    <p><strong>Status:</strong> ${complaint.status || 'Pending'}</p>
+                    <p><strong>Submitted:</strong> ${complaint.submitted_at ? new Date(complaint.submitted_at.seconds * 1000).toLocaleDateString() : 'Unknown'}</p>
+                </div>
+            `;
+
+                    // Show attachments if available
+                    if (complaint.attachments && complaint.attachments.length > 0) {
+                        detailsHTML += `
+                    <h4>Attachments</h4>
+                    <div class="attachments-grid">
+                        ${complaint.attachments.map((url, index) => `
+                            <div class="attachment-item">
+                                <img src="${url}" alt="Attachment ${index + 1}" onclick="window.open('${url}', '_blank')">
+                                <div class="attachment-label">Attachment ${index + 1}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                    }
+
+                    // Show workflow status
+                    detailsHTML += `
+                <h4>Approval Status</h4>
+                <div class="workflow-status">
+                    ${getWorkflowStatus(complaint.status)}
+                </div>
+            `;
+
+                    // Add vote details
+                    detailsHTML += `
+                <h4>Councilor Votes</h4>
+                <div class="vote-details">
+                    ${voteDetails.length > 0 ? voteDetails.map(vote => `
+                        <div class="vote-row">
+                            <span class="councilor-name">${vote.name}</span>
+                            <span class="vote-${vote.vote.toLowerCase()}">${vote.vote}</span>
+                        </div>
+                    `).join('') : '<p>No votes recorded</p>'}
+                    
+                    <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                        <strong>Summary:</strong> 
+                        ${getVoteCount(complaint.votes || {}, 'Approve')} Approve, 
+                        ${getVoteCount(complaint.votes || {}, 'Reject')} Reject,
+                        ${councilors.length - Object.keys(complaint.votes || {}).length} Pending
+                    </div>
+                </div>
+            `;
+
+                    // Show budget if assigned by Captain
+                    if (complaint.captainAmount) {
+                        detailsHTML += `
+                    <div style="margin-top: 1rem; padding: 1rem; background: #e8f5e8; border-radius: 8px;">
+                        <strong>Budget Assigned by Captain:</strong> ₱${complaint.captainAmount.toLocaleString()}
+                    </div>
+                `;
+                    }
+
+                    modalContent.innerHTML = detailsHTML;
+                    modal.classList.add('show');
+                }
+            } catch (error) {
+                console.error('Error loading complaint details:', error);
+                alert('Error loading details: ' + error.message);
+            }
+        }
+
+        function getWorkflowStatus(currentStatus, itemType) {
+            if (itemType === 'service_request') {
+                // Service request workflow (simplified)
+                const steps = [
+                    { id: 'pending', label: 'Submitted', status: 'pending' },
+                    { id: 'processing', label: 'Processing', status: 'pending' },
+                    { id: 'completed', label: 'Completed', status: 'pending' }
+                ];
+
+                let currentStepIndex = 0;
+                switch (currentStatus) {
+                    case 'processing':
+                        currentStepIndex = 1;
+                        break;
+                    case 'completed':
+                        currentStepIndex = 2;
+                        break;
+                    default:
+                        currentStepIndex = 0; // Pending
+                }
+
+                return generateWorkflowHTML(steps, currentStepIndex);
+            } else {
+                // Complaint workflow (full council voting)
+                const steps = [
+                    { id: 'pending', label: 'Council Vote', status: 'pending' },
+                    { id: 'council-approved', label: 'Captain Approval', status: 'pending' },
+                    { id: 'captain-approved', label: 'Treasurer Check', status: 'pending' },
+                    { id: 'treasurer-approved', label: 'Secretary Final', status: 'pending' },
+                    { id: 'approved', label: 'Completed', status: 'pending' }
+                ];
+
+                let currentStepIndex = 0;
+                switch (currentStatus) {
+                    case 'Council Approved':
+                        currentStepIndex = 1;
+                        break;
+                    case 'Captain Approved':
+                        currentStepIndex = 2;
+                        break;
+                    case 'Treasurer Approved':
+                        currentStepIndex = 3;
+                        break;
+                    case 'Approved':
+                        currentStepIndex = 4;
+                        break;
+                    case 'Rejected':
+                        // All steps are incomplete if rejected
+                        currentStepIndex = -1;
+                        break;
+                    default:
+                        currentStepIndex = 0; // Pending
+                }
+
+                return generateWorkflowHTML(steps, currentStepIndex);
+            }
+        }
+
+        function generateWorkflowHTML(steps, currentStepIndex) {
+            let workflowHTML = '';
+
+            for (let i = 0; i < steps.length; i++) {
+                const step = steps[i];
+
+                // Determine step status
+                let stepClass = 'step-pending';
+                if (i < currentStepIndex) {
+                    stepClass = 'step-completed';
+                } else if (i === currentStepIndex) {
+                    stepClass = 'step-active';
+                }
+
+                workflowHTML += `
+                    <div class="workflow-step">
+                        <div class="step-indicator ${stepClass}">${i + 1}</div>
+                        <div class="step-label">${step.label}</div>
+                    </div>
+                `;
+
+                // Add connector between steps (except for last step)
+                if (i < steps.length - 1) {
+                    const connectorClass = i < currentStepIndex ? 'active' : '';
+                    workflowHTML += `<div class="step-connector ${connectorClass}"></div>`;
+                }
+            }
+
+            return workflowHTML;
+        }
+
+        async function getVoteDetails(votes) {
+            const voteDetails = [];
+
+            if (!votes) return voteDetails;
+
+            for (const [councilorId, vote] of Object.entries(votes)) {
+                const councilor = councilors.find(c => c.id === councilorId);
+                voteDetails.push({
+                    name: councilor ? (councilor.fullName || councilor.username) : `Councilor (${councilorId.substring(0, 8)})`,
+                    vote: vote
+                });
+            }
+
+            // Add pending councilors
+            councilors.forEach(councilor => {
+                if (!votes || !votes[councilor.id]) {
+                    voteDetails.push({
+                        name: councilor.fullName || councilor.username,
+                        vote: 'Pending'
+                    });
+                }
+            });
+
+            return voteDetails;
+        }
+
+        function showDebug(message) {
+            debugInfo.style.display = 'block';
+            debugInfo.innerHTML = `<strong>Debug:</strong> ${message}`;
+            console.log('DEBUG:', message);
+        }
+
+        async function handleLogout() {
+            try {
+                await auth.signOut();
+                sessionStorage.removeItem('officialUser');
+                window.location.href = './official/login.html';
+            } catch (error) {
+                console.error('Error logging out:', error);
+            }
+        }
+
+        // Make functions globally available for onclick handlers
+        window.castVote = castVote;
+        window.viewComplaintDetails = viewComplaintDetails;
+    </script>
+</body>
+
+</html>

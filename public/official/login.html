@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Login | Barangay Management System</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Firebase v10 – compat -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --primary: #0A400C;
+      --secondary: #819067;
+      --accent: #B1AB86;
+      --background: #FEFAE0;
+      --danger: #c62828;
+      --light: #f5f5f5;
+      --councilor: #2196F3;
+      --captain: #4CAF50;
+      --treasurer: #FF9800;
+      --secretary: #9C27B0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--background);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--secondary);
+      font-size: .875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .back-link:hover {
+      color: var(--primary)
+    }
+
+    .auth-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+      padding: 2.5rem;
+    }
+
+    .badge-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .official-badge {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--background);
+      font-size: 2rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(10, 64, 12, .3);
+    }
+
+    .card-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: .5rem;
+    }
+
+    .card-subtitle {
+      font-size: .875rem;
+      color: var(--secondary);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem
+    }
+
+    label {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: .5rem;
+      display: block;
+    }
+
+    .required {
+      color: #c33
+    }
+
+    input[type=text],
+    input[type=password] {
+      width: 100%;
+      padding: .875rem 1rem;
+      border: 2px solid rgba(177, 171, 134, .5);
+      border-radius: .75rem;
+      background: var(--background);
+      color: var(--primary);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    input:focus {
+      border-color: var(--primary)
+    }
+
+    input::placeholder {
+      color: var(--accent)
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: .875rem;
+      background: var(--secondary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: .75rem;
+      cursor: pointer;
+      transition: all .3s;
+      margin-top: 1rem;
+      box-shadow: 0 10px 25px rgba(129, 144, 103, .3);
+    }
+
+    .submit-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(10, 64, 12, .4);
+    }
+
+    .error-message {
+      display: none;
+      padding: .75rem;
+      margin-top: 1rem;
+      border-radius: .5rem;
+      font-size: .875rem;
+      background: #fee;
+      border: 1px solid #fcc;
+      color: #c33;
+      text-align: center;
+    }
+
+    .error-message.show {
+      display: block
+    }
+
+    .admin-note {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: .75rem;
+      color: var(--secondary);
+    }
+
+    .loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .workflow-info {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .workflow-info h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .workflow-steps {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .workflow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .step-number {
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-title {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-description {
+      font-size: 0.75rem;
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+
+    .role-badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-right: 0.3rem;
+    }
+
+    .role-councilor {
+      background-color: var(--councilor);
+      color: white;
+    }
+
+    .role-captain {
+      background-color: var(--captain);
+      color: white;
+    }
+
+    .role-treasurer {
+      background-color: var(--treasurer);
+      color: white;
+    }
+
+    .role-secretary {
+      background-color: var(--secretary);
+      color: white;
+    }
+
+    .role-highlights {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .role-item {
+      text-align: center;
+      flex: 1;
+      min-width: 80px;
+    }
+
+    .role-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.5rem;
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .role-name {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .role-desc {
+      font-size: 0.65rem;
+      color: var(--secondary);
+    }
+
+    @media(max-width:768px) {
+      .auth-card {
+        padding: 2rem 1.5rem
+      }
+
+      .card-title {
+        font-size: 1.5rem
+      }
+
+      .official-badge {
+        width: 70px;
+        height: 70px;
+        font-size: 1.75rem
+      }
+
+      .role-highlights {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .role-item {
+        min-width: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <a href="/" class="back-link">← Back to Main Portal</a>
+    <div class="auth-card">
+      <div class="badge-container">
+        <div class="official-badge">B</div>
+      </div>
+      <h2 class="card-title">Official Portal</h2>
+      <p class="card-subtitle">Barangay Officials Authorization System</p>
+
+      <form id="officialLoginForm">
+        <div class="form-group">
+          <label>Official Username <span class="required">*</span></label>
+          <input type="text" id="officialUsername" required placeholder="Enter your official username" />
+        </div>
+        <div class="form-group">
+          <label>Password <span class="required">*</span></label>
+          <input type="password" id="officialPassword" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="submit-btn" id="loginBtn">Access Official Dashboard</button>
+        <p id="loginError" class="error-message"></p>
+      </form>
+
+      <div class="workflow-info">
+        <h3>Approval Workflow Process</h3>
+        <div class="workflow-steps">
+          <div class="workflow-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <div class="step-title">Councilor Voting</div>
+              <div class="step-description">All 7 councilors vote Approve/Reject on requests and projects</div>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <div class="step-title">Captain Approval</div>
+              <div class="step-description">View all votes, apply e-signature to approved requests</div>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <div class="step-title">Treasurer Fund Verification</div>
+              <div class="step-description">Verify fund availability, approve only if sufficient funds</div>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <div class="step-title">Secretary Finalization</div>
+              <div class="step-description">Upload final PDF, update status, post approved projects</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-highlights">
+          <div class="role-item">
+            <div class="role-icon" style="background: var(--councilor);">C</div>
+            <div class="role-name">Councilor</div>
+            <div class="role-desc">Vote on Requests</div>
+          </div>
+          <div class="role-item">
+            <div class="role-icon" style="background: var(--captain);">CP</div>
+            <div class="role-name">Captain</div>
+            <div class="role-desc">E-Sign & Approve</div>
+          </div>
+          <div class="role-item">
+            <div class="role-icon" style="background: var(--treasurer);">T</div>
+            <div class="role-name">Treasurer</div>
+            <div class="role-desc">Verify Funds</div>
+          </div>
+          <div class="role-item">
+            <div class="role-icon" style="background: var(--secretary);">S</div>
+            <div class="role-name">Secretary</div>
+            <div class="role-desc">Finalize & Post</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="admin-note">
+        🔒 Secure access only. All login activities are monitored and logged.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // ==== Firebase Config ====
+    const firebaseConfig = {
+      apiKey: "AIzaSyCMj8cmb6LGpFm3mYmvwwnaceA8fZA8nhs",
+      authDomain: "salinkuwenta-pc316.firebaseapp.com",
+      projectId: "salinkuwenta-pc316",
+      storageBucket: "salinkuwenta-pc316.firebasestorage.app",
+      messagingSenderId: "355900257920",
+      appId: "1:355900257920:web:902fb81c2a92a023c4d865"
+    };
+
+    // ==== Initialize Firebase ====
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // ==== UI Elements ====
+    const form = document.getElementById('officialLoginForm');
+    const usernameInput = document.getElementById('officialUsername');
+    const passwordInput = document.getElementById('officialPassword');
+    const errorEl = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
+
+    // ==== Role-based Dashboard Redirects (Updated to match workflow) ====
+    const roleDashboards = {
+      'councilor': './council-dashboard.html',
+      'captain': './captain-dashboard.html', 
+      'treasurer': './treasurer-dashboard.html',
+      'secretary': './secretary-dashboard.html'
+    };
+
+    // ==== Login Handler ====
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      errorEl.classList.remove('show');
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        showError('Both username and password are required.');
+        return;
+      }
+
+      try {
+        // Show loading
+        loginBtn.classList.add('loading');
+        loginBtn.textContent = 'Authenticating...';
+
+        // 1. Find official in Firestore by username
+        const userSnap = await db.collection('officials')
+          .where('username', '==', username)
+          .limit(1)
+          .get();
+
+        if (userSnap.empty) {
+          throw new Error('Official account not found. Contact administrator.');
+        }
+
+        const userDoc = userSnap.docs[0];
+        const userData = userDoc.data();
+        const userEmail = userData.email;
+
+        console.log('Official login attempt:', { 
+          username, 
+          role: userData.role, 
+          position: userData.position 
+        });
+
+        // 2. Verify role matches workflow requirements
+        const validRoles = ['councilor', 'captain', 'treasurer', 'secretary'];
+        if (!validRoles.includes(userData.role)) {
+          throw new Error('Access denied. Invalid role configuration.');
+        }
+
+        // 3. Check account status
+        if (userData.status === 'inactive') {
+          throw new Error('Account is inactive. Contact administrator.');
+        }
+
+        // 4. Set persistence
+        await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+        // 5. Sign in with email/password
+        const cred = await auth.signInWithEmailAndPassword(userEmail, password);
+
+        // 6. Store session data
+        sessionStorage.setItem('officialUser', JSON.stringify({
+          uid: cred.user.uid,
+          email: userData.email,
+          username: userData.username,
+          fullName: userData.fullName || '',
+          role: userData.role,
+          position: userData.position || userData.role,
+          createdAt: userData.createdAt,
+          firestoreId: userDoc.id,
+          lastLogin: new Date().toISOString()
+        }));
+
+        // 7. Log login activity
+        await db.collection('loginLogs').add({
+          officialId: userDoc.id,
+          username: userData.username,
+          role: userData.role,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+          type: 'official_login'
+        });
+
+        // 8. Redirect to appropriate dashboard
+        const dashboardPath = roleDashboards[userData.role];
+        if (!dashboardPath) {
+          throw new Error('Dashboard not configured for your role.');
+        }
+
+        console.log(`Redirecting ${userData.role} to dashboard...`);
+        setTimeout(() => {
+          window.location.href = dashboardPath;
+        }, 500);
+
+      } catch (err) {
+        console.error('Login error:', err);
+        
+        // Enhanced error messages
+        if (err.code === 'auth/wrong-password') {
+          showError('Invalid password. Please try again.');
+        } else if (err.code === 'auth/user-not-found') {
+          showError('Account not found in authentication system.');
+        } else if (err.code === 'auth/invalid-credential') {
+          showError('Invalid credentials provided.');
+        } else if (err.code === 'auth/too-many-requests') {
+          showError('Too many failed attempts. Please try again later.');
+        } else if (err.code === 'auth/network-request-failed') {
+          showError('Network error. Please check your connection.');
+        } else {
+          showError(err.message || 'Authentication failed. Please try again.');
+        }
+      } finally {
+        loginBtn.classList.remove('loading');
+        loginBtn.textContent = 'Access Official Dashboard';
+      }
+    };
+
+    // ==== Helper Functions ====
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.classList.add('show');
+    }
+
+    // ==== Enter Key Support ====
+    passwordInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') form.dispatchEvent(new Event('submit'));
+    });
+
+    // ==== Auto-focus ====
+    usernameInput.focus();
+
+    // ==== Check if user is already logged in ====
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        console.log('User already authenticated:', user.email);
+        // Optional: Auto-redirect if session exists
+      }
+    });
+  </script>
+</body>
+
+</html>
