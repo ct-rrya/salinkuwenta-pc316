@@ -1,529 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SalinKuwenta</title>
+  <title>SalinKuwenta - Barangay Transparency Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box
-    }
-
-    :root {
-      --primary: #0A400C;
-      --secondary: #819067;
-      --accent: #B1AB86;
-      --background: #FEFAE0
-    }
-
-    body {
-      font-family: 'Manrope', sans-serif;
-      background: linear-gradient(135deg, #FEFAE0 0%, #f5f1d8 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Decorative background elements */
-    body::before {
-      content: '';
-      position: absolute;
-      top: -10%;
-      right: -5%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(177, 171, 134, 0.15) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    body::after {
-      content: '';
-      position: absolute;
-      bottom: -10%;
-      left: -5%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(129, 144, 103, 0.1) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
-      position: relative;
-      z-index: 10;
-    }
-
-    .header-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1.5rem 2rem;
-      display: flex;
-      align-items: center;
-    }
-
-    .logo-placeholder {
-      width: 60px;
-      height: 60px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--background);
-      font-weight: 800;
-      font-size: 1.5rem;
-      cursor: pointer;
-      transition: all .3s ease;
-      box-shadow: 0 4px 15px rgba(10, 64, 12, .25);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .logo-placeholder::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-      transform: rotate(45deg);
-      transition: all 0.5s;
-    }
-
-    .logo-placeholder:hover {
-      transform: scale(1.08) rotate(5deg);
-      box-shadow: 0 6px 25px rgba(10, 64, 12, .35);
-    }
-
-    .logo-placeholder:hover::before {
-      left: 100%;
-    }
-
-    .site-title {
-      margin-left: 1rem;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.5px;
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4rem 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .content-wrapper {
-      max-width: 900px;
-      width: 100%;
-      text-align: center;
-      animation: fadeInUp 0.8s ease-out;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .main-title {
-      font-size: 3.5rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 1.5rem;
-      line-height: 1.2;
-      letter-spacing: -1px;
-      text-shadow: 2px 2px 4px rgba(10, 64, 12, 0.05);
-    }
-
-    .tagline {
-      font-size: 1.35rem;
-      color: var(--secondary);
-      margin-bottom: 2rem;
-      font-weight: 500;
-    }
-
-    .tagline .emphasis {
-      font-weight: 800;
-      color: var(--primary);
-      position: relative;
-      display: inline-block;
-    }
-
-    .tagline .emphasis::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--secondary));
-      border-radius: 2px;
-    }
-
-    .description {
-      font-size: 1.15rem;
-      color: var(--secondary);
-      line-height: 1.8;
-      max-width: 700px;
-      margin: 0 auto 3.5rem;
-      font-weight: 500;
-    }
-
-    .action-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    .action-btn {
-      padding: 1.25rem 3rem;
-      font-weight: 700;
-      font-size: 1.125rem;
-      border: none;
-      border-radius: 1rem;
-      cursor: pointer;
-      transition: all .3s ease;
-      text-decoration: none;
-      display: inline-block;
-      position: relative;
-      overflow: hidden;
-      letter-spacing: 0.5px;
-    }
-
-    .action-btn::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      transform: translate(-50%, -50%);
-      transition: width 0.6s, height 0.6s;
-    }
-
-    .action-btn:hover::before {
-      width: 300px;
-      height: 300px;
-    }
-
-    .btn-resident {
-      background: linear-gradient(135deg, var(--primary), #0d5210);
-      color: var(--background);
-      box-shadow: 0 10px 30px rgba(10, 64, 12, .3);
-    }
-
-    .btn-resident:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(10, 64, 12, .45);
-    }
-
-    .btn-resident:active {
-      transform: translateY(-1px);
-    }
-
-    .btn-official {
-      background: linear-gradient(135deg, var(--primary), #0d5210);
-      color: var(--background);
-      box-shadow: 0 10px 30px rgba(10, 64, 12, .3);
-    }
-
-    .btn-official:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(129, 144, 103, .45);
-    }
-
-    .btn-official:active {
-      transform: translateY(-1px);
-    }
-
-    footer {
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(10px);
-      padding: 2rem 1.5rem;
-      border-top: 2px solid rgba(177, 171, 134, .2);
-      position: relative;
-      z-index: 10;
-    }
-
-    .footer-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      text-align: center;
-      font-size: .875rem;
-      color: var(--secondary);
-      font-weight: 500;
-    }
-
-    #adminModal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(10, 64, 12, .6);
-      backdrop-filter: blur(8px);
-      z-index: 40;
-      align-items: center;
-      justify-content: center;
-      animation: fadeIn 0.3s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    #adminModal.active {
-      display: flex;
-    }
-
-    #adminPrompt {
-      background: #fff;
-      padding: 3rem;
-      border-radius: 1.5rem;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, .3);
-      z-index: 50;
-      width: 90%;
-      max-width: 420px;
-      text-align: center;
-      animation: slideUp 0.4s ease-out;
-      position: relative;
-    }
-
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(50px) scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    #adminPrompt::before {
-      content: '🔐';
-      font-size: 3rem;
-      display: block;
-      margin-bottom: 1rem;
-    }
-
-    #adminPrompt h3 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.5px;
-    }
-
-    #adminPrompt > p {
-      color: var(--secondary);
-      margin-bottom: 0.5rem;
-      font-weight: 500;
-    }
-
-    #adminPrompt input {
-      width: 100%;
-      padding: 1rem 1.25rem;
-      margin-top: 1.5rem;
-      border: 2px solid rgba(177, 171, 134, .4);
-      border-radius: 1rem;
-      background: var(--background);
-      color: var(--primary);
-      font-size: 1.05rem;
-      outline: none;
-      transition: all .3s ease;
-      font-weight: 600;
-    }
-
-    #adminPrompt input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(10, 64, 12, 0.1);
-      transform: translateY(-2px);
-    }
-
-    .modal-buttons {
-      display: flex;
-      justify-content: flex-end;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .modal-btn {
-      padding: .875rem 1.75rem;
-      font-weight: 700;
-      font-size: .95rem;
-      border: none;
-      border-radius: .875rem;
-      cursor: pointer;
-      transition: all .3s ease;
-      letter-spacing: 0.3px;
-    }
-
-    #cancelAdmin {
-      background: var(--accent);
-      color: var(--primary);
-    }
-
-    #cancelAdmin:hover {
-      background: var(--secondary);
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(129, 144, 103, .3);
-    }
-
-    #submitAdmin {
-      background: linear-gradient(135deg, var(--primary), #0d5210);
-      color: var(--background);
-    }
-
-    #submitAdmin:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(10, 64, 12, .4);
-    }
-
-    .error {
-      margin-top: 1rem;
-      color: #c33;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    @media(min-width:640px) {
-      .action-buttons {
-        flex-direction: row;
-        justify-content: center;
-      }
-    }
-
-    @media(max-width:768px) {
-      .main-title {
-        font-size: 2.25rem;
-      }
-
-      .tagline {
-        font-size: 1.125rem;
-      }
-
-      .description {
-        font-size: 1rem;
-      }
-
-      .header-content {
-        padding: 1rem 1.5rem;
-      }
-
-      .site-title {
-        font-size: 1.25rem;
-      }
-
-      .logo-placeholder {
-        width: 50px;
-        height: 50px;
-        font-size: 1.25rem;
-      }
-
-      #adminPrompt {
-        padding: 2rem;
-      }
-
-      body::before,
-      body::after {
-        display: none;
-      }
-    }
-  </style>
-
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <link rel="stylesheet" href="./css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-
-  <header>
-    <div class="header-content">
-      <div class="logo-placeholder" id="logo">SK</div>
-    </div>
-  </header>
-
-  <main>
-    <div class="content-wrapper">
-      <h1 class="main-title">Transparency in Every Transaction</h1>
-      <p class="tagline">Track projects, report concerns, and stay informed with <span
-          class="emphasis">SalinKuwenta</span>.</p>
-      <p class="description">
-        A digital platform for barangay residents to monitor fund usage, submit complaints, and receive real-time
-        updates.
-      </p>
-      <div class="action-buttons">
-        <a href="resident/login.html" class="action-btn btn-resident">Resident Portal</a>
-        <a href="official/login.html" class="action-btn btn-official">Official Login</a>
+  <!-- Loading Screen -->
+  <div id="loadingScreen">
+    <div class="loading-content">
+      <div class="loading-icon-wrapper">
+        <!-- Leaf Icon 1 -->
+        <svg class="leaf-icon leaf-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+        
+        <!-- Sprout Icon -->
+        <svg class="sprout-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 20h10"/>
+          <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+          <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+          <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+        </svg>
+        
+        <!-- Leaf Icon 2 -->
+        <svg class="leaf-icon leaf-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
       </div>
-    </div>
-  </main>
-
-  <div id="adminModal">
-    <div id="adminPrompt">
-      <h3>Admin Access</h3>
-      <p>Enter the admin code to access the dashboard.</p>
-      <input type="password" id="adminCode" placeholder="Enter code" autocomplete="off" />
-      <div class="modal-buttons">
-        <button id="cancelAdmin" class="modal-btn">Cancel</button>
-        <button id="submitAdmin" class="modal-btn">Enter</button>
+      
+      <div class="loading-text">
+        <h2>SalinKuwenta</h2>
+        <div class="loading-bar">
+          <div class="loading-bar-fill"></div>
+        </div>
+        <p>Setting up your workspace…...</p>
       </div>
-      <p class="error" id="codeError"></p>
     </div>
   </div>
 
-  <footer>
-    <div class="footer-content">
-      © Group 6. SalinKuwenta.
+  <!-- Main Content -->
+  <div id="mainContent">
+    <header>
+      <div class="header-content">
+        <div class="logo-placeholder" id="logo">SK</div>
+        <div>
+          <h2 class="site-title">SalinKuwenta</h2>
+          <p class="site-subtitle">Barangay Transparency Platform</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="content-wrapper">
+        <h1 class="main-title">Transparency in Every Transaction</h1>
+        <p class="tagline">Track projects, report concerns, and stay informed with <span class="emphasis">SalinKuwenta</span>.</p>
+        <p class="description">
+          A digital platform for barangay residents to monitor fund usage, submit complaints, and receive real-time
+          updates on community development.
+        </p>
+        <div class="action-buttons">
+          <a href="resident/login.html" class="action-btn btn-resident">Resident Portal</a>
+          <a href="official/login.html" class="action-btn btn-official">Official Login</a>
+        </div>
+      </div>
+    </main>
+
+    <div id="adminModal">
+      <div id="adminPrompt">
+        <div class="modal-icon">🔐</div>
+        <h3>Admin Access</h3>
+        <p>Enter the admin code to access the dashboard.</p>
+        <input type="password" id="adminCode" placeholder="Enter code" autocomplete="off" />
+        <div class="modal-buttons">
+          <button id="cancelAdmin" class="modal-btn">Cancel</button>
+          <button id="submitAdmin" class="modal-btn">Enter</button>
+        </div>
+        <p class="error" id="codeError"></p>
+      </div>
     </div>
-  </footer>
+
+    <footer>
+      <div class="footer-content">
+        © Group 6. SalinKuwenta — Transparency for Community Progress.
+      </div>
+    </footer>
+  </div>
 
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyCMj8cmb6LGpFm3mYmvwwnaceA8fZA8nhs",
-      authDomain: "salinkuwenta-pc316.firebaseapp.com",
-      projectId: "salinkuwenta-pc316",
-      storageBucket: "salinkuwenta-pc316.firebasestorage.app",
-      messagingSenderId: "355900257920",
-      appId: "1:355900257920:web:902fb81c2a92a023c4d865"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-
+    // Admin Modal Logic
     const logo = document.getElementById('logo');
     const modal = document.getElementById('adminModal');
     const cancelBtn = document.getElementById('cancelAdmin');
@@ -531,41 +103,25 @@
     const codeInput = document.getElementById('adminCode');
     const errorEl = document.getElementById('codeError');
 
-    logo.onclick = async () => {
+    const ADMIN_CODE = 'admin123'; // For demo - in production, verify against backend
+
+    logo.onclick = () => {
       modal.classList.add('active');
       codeInput.value = '';
       errorEl.textContent = '';
       codeInput.focus();
-      await loadAdminCode();
     };
 
     cancelBtn.onclick = () => modal.classList.remove('active');
-    window.onclick = e => { if (e.target === modal) modal.classList.remove('active'); };
-
-    let STORED_ADMIN_CODE = null;
-    async function loadAdminCode() {
-      try {
-        const doc = await db.collection('config').doc('adminCode').get();
-        if (doc.exists) {
-          STORED_ADMIN_CODE = doc.data().code.trim();
-        } else {
-          errorEl.textContent = 'System error: Code not configured.';
-        }
-      } catch (err) {
-        console.error(err);
-        errorEl.textContent = 'Connection failed.';
-      }
-    }
+    
+    window.onclick = e => { 
+      if (e.target === modal) modal.classList.remove('active'); 
+    };
 
     submitBtn.onclick = () => {
       const entered = codeInput.value.trim();
-      if (!STORED_ADMIN_CODE) {
-        errorEl.textContent = 'Code not loaded.';
-        return;
-      }
-      if (entered === STORED_ADMIN_CODE) {
-        sessionStorage.setItem('officialUser', JSON.stringify({
-          uid: 'admin_fake_uid',
+      if (entered === ADMIN_CODE) {
+        sessionStorage.setItem('adminUser', JSON.stringify({
           username: 'admin',
           role: 'admin',
           fullName: 'System Admin'
@@ -580,9 +136,6 @@
     codeInput.addEventListener('keypress', e => {
       if (e.key === 'Enter') submitBtn.click();
     });
-
-    loadAdminCode();
   </script>
 </body>
-
 </html>
