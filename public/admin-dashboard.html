@@ -8,807 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/admin-dashboard.css">
+
   <!-- Firebase v10 -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box
-    }
 
-    :root {
-      --primary: #0A400C;
-      --secondary: #819067;
-      --accent: #B1AB86;
-      --background: #FEFAE0;
-      --danger: #c33;
-      --success: #2ecc71;
-      --warning: #f39c12;
-      --info: #3498db;
-    }
-
-    body {
-      font-family: 'Manrope', sans-serif;
-      background: var(--background);
-      min-height: 100vh
-    }
-
-    .header {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff;
-      padding: 1rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .1)
-    }
-
-    .logo {
-      font-size: 1.75rem;
-      font-weight: 800;
-      cursor: pointer
-    }
-
-    .user-info {
-      font-size: .9rem
-    }
-
-    .logout-btn {
-      background: var(--danger);
-      color: #fff;
-      border: none;
-      padding: .5rem 1rem;
-      border-radius: .5rem;
-      cursor: pointer;
-      font-weight: 600
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 2rem auto;
-      padding: 0 1rem
-    }
-
-    .tabs {
-      display: flex;
-      border-bottom: 2px solid rgba(177, 171, 134, .3);
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 1rem 1.5rem;
-      background: none;
-      border: none;
-      font-weight: 600;
-      color: var(--accent);
-      cursor: pointer;
-      position: relative;
-      transition: all .3s;
-      white-space: nowrap;
-    }
-
-    .tab-btn:hover {
-      color: var(--secondary)
-    }
-
-    .tab-btn.active {
-      color: var(--primary);
-      font-weight: 700
-    }
-
-    .tab-btn.active::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--primary);
-      border-radius: 2px
-    }
-
-    .tab-content {
-      display: none;
-      padding: 1.5rem;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, .08)
-    }
-
-    .tab-content.active {
-      display: block
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: between;
-    }
-
-    .section-title button {
-      margin-left: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem
-    }
-
-    th,
-    td {
-      padding: .875rem 1rem;
-      text-align: left;
-      border-bottom: 1px solid rgba(177, 171, 134, .3)
-    }
-
-    th {
-      background: rgba(129, 144, 103, .1);
-      font-weight: 600;
-      color: var(--primary)
-    }
-
-    .badge {
-      padding: .25rem .5rem;
-      border-radius: .5rem;
-      font-size: .75rem;
-      font-weight: 600
-    }
-
-    .badge.active {
-      background: #d4edda;
-      color: #155724
-    }
-
-    .badge.inactive {
-      background: #f8d7da;
-      color: #721c24
-    }
-
-    .badge.captain {
-      background: #e8f5e8;
-      color: #0A400C;
-      border: 2px solid #0A400C;
-    }
-
-    .badge.councilor {
-      background: #e8f0f5;
-      color: #2980b9;
-      border: 2px solid #2980b9;
-    }
-
-    .badge.treasurer {
-      background: #fff3cd;
-      color: #856404;
-      border: 2px solid #856404;
-    }
-
-    .badge.secretary {
-      background: #d1ecf1;
-      color: #0c5460;
-      border: 2px solid #0c5460;
-    }
-
-    .badge.admin {
-      background: #e2e3e5;
-      color: #383d41;
-      border: 2px solid #383d41;
-    }
-
-    .btn {
-      padding: .5rem 1rem;
-      border: none;
-      border-radius: .5rem;
-      cursor: pointer;
-      font-weight: 600;
-      transition: all .2s;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff
-    }
-
-    .btn-warning {
-      background: var(--warning);
-      color: #fff
-    }
-
-    .btn-info {
-      background: var(--info);
-      color: #fff
-    }
-
-    .btn-sm {
-      font-size: .8rem;
-      padding: .35rem .75rem
-    }
-
-    .form-group {
-      margin-bottom: 1rem
-    }
-
-    label {
-      display: block;
-      font-weight: 500;
-      color: var(--secondary);
-      margin-bottom: .5rem
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: .75rem;
-      border: 2px solid rgba(177, 171, 134, .5);
-      border-radius: .75rem;
-      background: var(--background);
-      font-size: 1rem
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--primary);
-      outline: none
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, .5);
-      align-items: center;
-      justify-content: center;
-      z-index: 1000
-    }
-
-    .modal.active {
-      display: flex
-    }
-
-    .modal-content {
-      background: #fff;
-      padding: 2rem;
-      border-radius: 12px;
-      max-width: 500px;
-      width: 90%;
-      max-height: 90vh;
-      overflow-y: auto
-    }
-
-    .close-btn {
-      float: right;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--secondary)
-    }
-
-    .announcement-card,
-    .complaint-card,
-    .purok-card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
-      border-left: 4px solid var(--primary);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: .75rem
-    }
-
-    .card-title {
-      font-weight: 700;
-      color: var(--primary)
-    }
-
-    .card-meta {
-      font-size: .8rem;
-      color: var(--secondary)
-    }
-
-    .card-content {
-      margin: .75rem 0
-    }
-
-    .status-badge {
-      padding: .25rem .5rem;
-      border-radius: .5rem;
-      font-size: .75rem
-    }
-
-    .status-pending {
-      background: #fff3cd;
-      color: #856404
-    }
-
-    .status-resolved {
-      background: #d4edda;
-      color: #155724
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 2rem
-    }
-
-    .stat-card {
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 1rem;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, .08);
-      text-align: center;
-      border-left: 4px solid var(--primary);
-    }
-
-    .stat-number {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: .5rem
-    }
-
-    .stat-label {
-      color: var(--secondary);
-      font-weight: 600
-    }
-
-    .purok-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .purok-card {
-      text-align: center;
-      padding: 1.5rem;
-    }
-
-    .purok-id {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: .5rem;
-    }
-
-    .purok-name {
-      font-size: 1rem;
-      color: var(--secondary);
-      margin-bottom: 1rem;
-    }
-
-    .purok-stats {
-      font-size: .875rem;
-      color: var(--accent);
-    }
-
-    /* Admin Login Modal */
-    #adminLoginModal {
-      display: flex;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(10, 64, 12, .8);
-      backdrop-filter: blur(4px);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #adminLoginPrompt {
-      background: #fff;
-      padding: 2.5rem;
-      border-radius: 1.25rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
-      width: 90%;
-      max-width: 400px;
-      text-align: center;
-    }
-
-    #adminLoginPrompt h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 1rem;
-    }
-
-    #adminLoginPrompt input {
-      width: 100%;
-      padding: .875rem 1rem;
-      margin-top: 1rem;
-      border: 2px solid rgba(177, 171, 134, .5);
-      border-radius: .75rem;
-      background: var(--background);
-      color: var(--primary);
-      font-size: 1rem;
-      outline: none;
-      transition: border-color .2s;
-    }
-
-    #adminLoginPrompt input:focus {
-      border-color: var(--primary);
-    }
-
-    .modal-buttons {
-      display: flex;
-      justify-content: flex-end;
-      gap: .75rem;
-      margin-top: 1.5rem;
-    }
-
-    .modal-btn {
-      padding: .75rem 1.5rem;
-      font-weight: 600;
-      font-size: .875rem;
-      border: none;
-      border-radius: .75rem;
-      cursor: pointer;
-      transition: all .2s;
-    }
-
-    #cancelAdminLogin {
-      background: var(--accent);
-      color: var(--primary);
-    }
-
-    #cancelAdminLogin:hover {
-      background: var(--secondary);
-      color: #fff;
-    }
-
-    #submitAdminLogin {
-      background: var(--primary);
-      color: var(--background);
-    }
-
-    #submitAdminLogin:hover {
-      background: rgba(10, 64, 12, .9);
-    }
-
-    .error {
-      color: #c33;
-      margin-top: 1rem;
-    }
-
-    .success {
-      color: var(--success);
-      margin-top: 1rem;
-    }
-
-    .service-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
-  border-left: 4px solid var(--primary);
-  position: relative;
-}
-
-.service-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-}
-
-.service-title {
-  font-weight: 700;
-  color: var(--primary);
-  font-size: 1.1rem;
-  margin-right: 1rem;
-}
-
-.service-meta {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-
-.service-meta-item {
-  background: rgba(129, 144, 103, 0.1);
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: 0.8rem;
-  color: var(--secondary);
-  font-weight: 500;
-}
-
-.service-description {
-  margin-bottom: 1rem;
-  color: #555;
-  line-height: 1.5;
-}
-
-.service-requirements {
-  margin-bottom: 1rem;
-}
-
-.requirements-title {
-  font-weight: 600;
-  color: var(--secondary);
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.requirements-list {
-  list-style-type: none;
-  padding-left: 0;
-}
-
-.requirements-list li {
-  padding: 0.25rem 0;
-  color: #666;
-  position: relative;
-  padding-left: 1rem;
-}
-
-.requirements-list li:before {
-  content: "•";
-  color: var(--primary);
-  position: absolute;
-  left: 0;
-}
-
-.service-actions {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.service-status {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.status-active {
-  background: #d4edda;
-  color: #155724;
-}
-
-.status-inactive {
-  background: #f8d7da;
-  color: #721c24;
-}
-
-/* Education Institutions Styles */
-.institution-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
-
-.institution-card {
-  position: relative;
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
-  border-left: 4px solid var(--primary);
-}
-
-.institution-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-}
-
-.institution-name {
-  font-weight: 700;
-  color: var(--primary);
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-
-.institution-type {
-  background: rgba(129, 144, 103, 0.1);
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: 0.8rem;
-  color: var(--secondary);
-  font-weight: 500;
-  display: inline-block;
-  margin-bottom: 0.5rem;
-}
-
-.institution-details {
-  margin-bottom: 1rem;
-}
-
-.institution-detail {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.institution-detail-label {
-  font-weight: 600;
-  color: var(--secondary);
-  min-width: 80px;
-}
-
-.institution-levels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-}
-
-.level-badge {
-  background: rgba(177, 171, 134, 0.2);
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--primary);
-}
-
-.institution-actions {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.checkbox-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 0.5rem;
-}
-
-.checkbox-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.checkbox-item input[type="checkbox"] {
-  width: auto;
-  margin: 0;
-}
-
-/* Success and Error Messages */
-.success-message {
-  background: var(--success);
-  color: white;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  margin: 1rem 0;
-  text-align: center;
-}
-
-.error-message {
-  background: var(--danger);
-  color: white;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  margin: 1rem 0;
-  text-align: center;
-}
-
-.loading {
-  text-align: center;
-  padding: 2rem;
-  color: var(--secondary);
-}
-
-/* Workflow Status Badges */
-.status-pending { background: #fff3cd; color: #856404; }
-.status-councilor-voting { background: #d1ecf1; color: #0c5460; }
-.status-captain-review { background: #e2e3e5; color: #383d41; }
-.status-treasurer-review { background: #fff3cd; color: #856404; }
-.status-secretary-review { background: #d1ecf1; color: #0c5460; }
-.status-admin-review { background: #e2e3e5; color: #383d41; }
-.status-approved { background: #d4edda; color: #155724; }
-.status-rejected { background: #f8d7da; color: #721c24; }
-.status-insufficient-funds { background: #f8d7da; color: #721c24; }
-
-/* Role Limits */
-.role-limit {
-  font-size: 0.8rem;
-  color: var(--secondary);
-  margin-top: 0.5rem;
-  padding: 0.5rem;
-  background: rgba(129, 144, 103, 0.1);
-  border-radius: 0.5rem;
-}
-
-.role-limit.warning {
-  background: #fff3cd;
-  color: #856404;
-  border: 1px solid #ffeaa7;
-}
-
-@media(max-width:768px) {
-  .institution-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .institution-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  .service-status {
-    position: static;
-    margin-top: 0.5rem;
-  }
-}
-
-    @media(max-width:768px) {
-      .header {
-        flex-direction: column;
-        text-align: center
-      }
-
-      .user-info {
-        margin-top: .5rem
-      }
-
-      .tabs {
-        flex-direction: column
-      }
-
-      .tab-btn {
-        border-bottom: 1px solid rgba(177, 171, 134, .3)
-      }
-
-      .tab-btn.active::after {
-        display: none
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr 1fr
-      }
-
-      .purok-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <!-- SheetJS for Excel file parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- Papa Parse for proper CSV parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 </head>
 
 <body>
@@ -817,9 +29,15 @@
   <div id="dashboardContent" style="display:none">
     <!-- HEADER -->
     <div class="header">
-      <div class="logo" onclick="window.location.href='public/index.html'">SalinKuwenta Admin</div>
+      <div class="logo" onclick="window.location.href='index.html'">
+        <div class="logo-icon">SK</div>
+        <div>
+          <div class="logo-text">SalinKuwenta</div>
+          <div class="logo-subtitle">Admin Dashboard</div>
+        </div>
+      </div>
       <div class="user-info">
-        <span>System Administrator</span> |
+        <span class="user-name">System Administrator</span>
         <button class="logout-btn" id="logoutBtn">Logout</button>
       </div>
     </div>
@@ -828,20 +46,24 @@
       <!-- STATS OVERVIEW -->
       <div class="stats-grid">
         <div class="stat-card">
+          <div class="stat-icon">👥</div>
           <div class="stat-number" id="totalResidents">0</div>
           <div class="stat-label">Total Residents</div>
         </div>
         <div class="stat-card">
+          <div class="stat-icon">👨‍💼</div>
           <div class="stat-number" id="totalOfficials">0</div>
           <div class="stat-label">Officials</div>
         </div>
         <div class="stat-card">
+          <div class="stat-icon">🏘️</div>
           <div class="stat-number" id="totalPuroks">0</div>
           <div class="stat-label">Puroks</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number" id="totalInstitutions">0</div>
-          <div class="stat-label">Education Institutions</div>
+          <div class="stat-icon">📋</div>
+          <div class="stat-number" id="totalComplaints">0</div>
+          <div class="stat-label">Active Complaints</div>
         </div>
       </div>
 
@@ -858,8 +80,8 @@
 
       <!-- PUROK MANAGEMENT -->
       <div id="puroks" class="tab-content active">
-        <div class="section-title">
-          Purok Management
+        <div class="section-header">
+          <div class="section-title">Purok Management</div>
           <button class="btn btn-primary" id="addPurokBtn">+ Add New Purok</button>
         </div>
         <div class="purok-grid" id="puroksList">
@@ -869,72 +91,187 @@
 
       <!-- USER MANAGEMENT -->
       <div id="users" class="tab-content">
-        <div class="section-title">
-          Resident Management
-          <button class="btn btn-primary" id="addResidentBtn">+ Add New Resident</button>
+        <div class="section-header">
+          <div class="section-title">Resident Management</div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="addResidentBtn">+ Add New Resident</button>
+            <button class="btn btn-success" id="bulkImportBtn">📥 Bulk Import Residents</button>
+          </div>
         </div>
         
-        <table id="residentsTable">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Citizen ID</th>
-              <th>Purok</th>
-              <th>Birth Date</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+        <!-- Bulk Import Section -->
+        <div class="bulk-import-section">
+          <div class="bulk-import-header">
+            <div class="bulk-import-title">Bulk Import Residents</div>
+            <a href="#" class="template-download" id="downloadTemplateBtn">
+              📋 Download CSV Template
+            </a>
+          </div>
+          <p class="bulk-import-description">
+            Import multiple residents at once using a CSV or Excel file. The file should include columns for: 
+            <strong>Full Name, Birth Date, Address, Precinct No., and Purok ID</strong>.
+          </p>
+        </div>
+
+        <!-- Filter and Search Controls -->
+        <div class="filter-controls">
+          <div class="filter-grid">
+            <!-- Search -->
+            <div class="form-group">
+              <label>Search Residents</label>
+              <input type="text" id="searchResidents" placeholder="Search by name, citizen ID, or address...">
+            </div>
+            
+            <!-- Purok Filter -->
+            <div class="form-group">
+              <label>Filter by Purok</label>
+              <select id="filterPurok">
+                <option value="">All Puroks</option>
+                <!-- Purok options will be loaded dynamically -->
+              </select>
+            </div>
+            
+            <!-- Status Filter -->
+            <div class="form-group">
+              <label>Filter by Status</label>
+              <select id="filterStatus">
+                <option value="">All Status</option>
+                <option value="active">Active Users</option>
+                <option value="inactive">Not Registered</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Quick Action Buttons -->
+          <div class="filter-actions">
+            <button class="btn btn-sm" id="clearFilters">Clear Filters</button>
+            <button class="btn btn-sm btn-info" id="exportResidents">Export to CSV</button>
+            <div class="rows-per-page">
+              <span>Show:</span>
+              <select id="rowsPerPage">
+                <option value="10">10 rows</option>
+                <option value="25">25 rows</option>
+                <option value="50">50 rows</option>
+                <option value="100">100 rows</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Residents Table -->
+        <div class="table-container">
+          <table id="residentsTable">
+            <thead>
+              <tr>
+                <th data-sort="full_name" class="th-sortable">
+                  Name <span class="sort-indicator">↕</span>
+                </th>
+                <th data-sort="citizen_id" class="th-sortable">
+                  Citizen ID <span class="sort-indicator">↕</span>
+                </th>
+                <th data-sort="purok_id" class="th-sortable">
+                  Purok <span class="sort-indicator">↕</span>
+                </th>
+                <th data-sort="birth_date" class="th-sortable">
+                  Birth Date <span class="sort-indicator">↕</span>
+                </th>
+                <th data-sort="status" class="th-sortable">
+                  Status <span class="sort-indicator">↕</span>
+                </th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          
+          <!-- Pagination -->
+          <div class="pagination-controls">
+            <div class="pagination-info">
+              Showing <span id="showingStart">0</span>-<span id="showingEnd">0</span> of <span id="totalRecords">0</span> residents
+            </div>
+            <div class="pagination-buttons">
+              <button class="btn btn-sm" id="prevPage" disabled>Previous</button>
+              <span class="page-numbers" id="pageNumbers"></span>
+              <button class="btn btn-sm" id="nextPage" disabled>Next</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- OFFICIALS MANAGEMENT TAB -->
-    <div id="officials" class="tab-content">
-      <div class="section-title">
-        Officials Management
-        <button class="btn btn-primary" id="addOfficialBtn">+ Add New Official</button>
-      </div>
-      
-      <!-- Role Limits Information -->
-      <div class="role-limits" style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(129, 144, 103, 0.1); border-radius: 0.75rem;">
-        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Role Limits</h4>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem;">
-          <div class="role-limit">Captain: <strong>1</strong> position</div>
-          <div class="role-limit">Councilors: <strong>7</strong> positions</div>
-          <div class="role-limit">Treasurer: <strong>1</strong> position</div>
-          <div class="role-limit">Secretary: <strong>1</strong> position</div>
-          <div class="role-limit">Admin: <strong>Unlimited</strong> (System Access)</div>
+      <div id="officials" class="tab-content">
+        <div class="section-header">
+          <div class="section-title">Officials Management</div>
+          <button class="btn btn-primary" id="addOfficialBtn">+ Add New Official</button>
+        </div>
+        
+        <!-- Role Limits Information -->
+        <div class="role-limits">
+          <h4>Role Limits</h4>
+          <div class="role-limits-grid">
+            <div class="role-limit">Captain: <strong>1</strong> position</div>
+            <div class="role-limit">Councilors: <strong>7</strong> positions</div>
+            <div class="role-limit">Treasurer: <strong>1</strong> position</div>
+            <div class="role-limit">Secretary: <strong>1</strong> position</div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table id="officialsTable">
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Citizen ID</th>
+                <th>Role</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
 
-      <table id="officialsTable" style="margin-top:1rem">
-        <thead>
-          <tr>
-            <th>Full Name</th>
-            <th>Citizen ID</th>
-            <th>Role</th>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-
-      <!-- ANNOUNCEMENTS -->
+      <!-- ANNOUNCEMENTS & COMPLAINTS -->
       <div id="announcements" class="tab-content">
-        <div class="section-title">Announcements</div>
-        <button class="btn btn-primary" id="newAnnouncementBtn">+ Create New Announcement</button>
-        <div id="announcementsList" style="margin-top:1.5rem"></div>
+        <div class="announcements-container">
+          <!-- Announcements Section -->
+          <div class="announcements-section">
+            <div class="section-header">
+              <div class="section-title">Announcements</div>
+              <button class="btn btn-primary" id="newAnnouncementBtn">+ Create New Announcement</button>
+            </div>
+            <div id="announcementsList"></div>
+          </div>
+          
+          <!-- Complaints Status Section -->
+          <div class="complaints-section">
+            <div class="section-header">
+              <div class="section-title">Complaint Status Updates</div>
+              <div class="complaint-filters">
+                <select id="complaintStatusFilter">
+                  <option value="all">All Complaints</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="implementation">Implementating</option>
+                  <option value="completed">Completed</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div id="complaintsList">
+              <!-- Complaints will be loaded here -->
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- SERVICES MANAGEMENT -->
       <div id="services" class="tab-content">
-        <div class="section-title">
-          Services Management
+        <div class="section-header">
+          <div class="section-title">Services Management</div>
           <button class="btn btn-primary" id="addServiceBtn">+ Add New Service</button>
         </div>
         <div id="servicesList">
@@ -944,8 +281,8 @@
 
       <!-- EDUCATION INSTITUTIONS -->
       <div id="education" class="tab-content">
-        <div class="section-title">
-          Education Institutions Management
+        <div class="section-header">
+          <div class="section-title">Education Institutions Management</div>
           <button class="btn btn-primary" id="addInstitutionBtn">+ Add New Institution</button>
         </div>
         <div class="institution-grid" id="institutionsList">
@@ -960,12 +297,12 @@
         <div class="form-group">
           <label>Change Admin Code</label>
           <input type="password" id="newAdminCode" placeholder="Enter new admin code" />
-          <button class="btn btn-primary" onclick="updateAdminCode()" style="margin-top:.5rem">Update Code</button>
+          <button class="btn btn-primary" onclick="updateAdminCode()">Update Code</button>
         </div>
 
         <div class="form-group">
           <label>System Information</label>
-          <div style="background:var(--background);padding:1rem;border-radius:.75rem;margin-top:.5rem">
+          <div class="system-info">
             <p><strong>Firebase Project:</strong> salinkuwenta-pc316</p>
             <p><strong>Database:</strong> Firestore</p>
             <p><strong>Authentication:</strong> Firebase Auth</p>
@@ -980,13 +317,16 @@
     <div id="addPurokModal" class="modal">
       <div class="modal-content">
         <span class="close-btn" data-modal="addPurokModal">&times;</span>
-        <h3>Add New Purok</h3>
+        <h3 class="modal-title">Add New Purok</h3>
         <form id="addPurokForm">
           <div class="form-group">
-            <label>Purok Name <span style="color:#c33">*</span></label>
+            <label>Purok Name <span class="required">*</span></label>
             <input type="text" id="newPurokName" required placeholder="Purok 6" />
           </div>
-          <button type="submit" class="btn btn-primary">Create Purok</button>
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-cancel" data-modal="addPurokModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Purok</button>
+          </div>
         </form>
       </div>
     </div>
@@ -995,18 +335,18 @@
     <div id="addResidentModal" class="modal">
       <div class="modal-content">
         <span class="close-btn" data-modal="addResidentModal">&times;</span>
-        <h3>Add New Resident</h3>
+        <h3 class="modal-title">Add New Resident</h3>
         <form id="addResidentForm">
           <div class="form-group">
-            <label>Full Name <span style="color:#c33">*</span></label>
+            <label>Full Name <span class="required">*</span></label>
             <input type="text" id="residentFullName" required placeholder="Juan Dela Cruz" />
           </div>
           <div class="form-group">
-            <label>Birth Date <span style="color:#c33">*</span></label>
+            <label>Birth Date <span class="required">*</span></label>
             <input type="date" id="residentBirthDate" required />
           </div>
           <div class="form-group">
-            <label>Address <span style="color:#c33">*</span></label>
+            <label>Address <span class="required">*</span></label>
             <input type="text" id="residentAddress" required placeholder="Street 1, Bogo City" />
           </div>
           <div class="form-group">
@@ -1014,14 +354,135 @@
             <input type="text" id="residentPrecinct" placeholder="5" />
           </div>
           <div class="form-group">
-            <label>Purok <span style="color:#c33">*</span></label>
+            <label>Purok <span class="required">*</span></label>
             <select id="residentPurokId" required>
               <option value="">Select Purok</option>
               <!-- Purok options loaded dynamically -->
             </select>
           </div>
-          <button type="submit" class="btn btn-primary">Add Resident</button>
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-cancel" data-modal="addResidentModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Resident</button>
+          </div>
         </form>
+      </div>
+    </div>
+
+    <!-- BULK IMPORT RESIDENTS MODAL -->
+    <div id="bulkImportModal" class="modal">
+      <div class="modal-content large-modal">
+        <span class="close-btn" data-modal="bulkImportModal">&times;</span>
+        <h3 class="modal-title">Bulk Import Residents</h3>
+        
+        <div class="file-upload-area" id="fileUploadArea">
+          <div class="file-upload-icon">📁</div>
+          <div class="file-upload-text">Drop your CSV or Excel file here or click to browse</div>
+          <div class="file-upload-subtext">Supported formats: .csv, .xlsx, .xls</div>
+          <input type="file" id="residentFile" class="file-input" accept=".csv,.xlsx,.xls">
+        </div>
+        
+        <div id="filePreview" class="file-preview">
+          <h4>Preview (First 10 rows)</h4>
+          <div class="preview-table-container">
+            <table class="preview-table" id="previewTable">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Birth Date</th>
+                  <th>Address</th>
+                  <th>Precinct No.</th>
+                  <th>Purok ID</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="previewTableBody"></tbody>
+            </table>
+          </div>
+          
+          <div class="import-progress" id="importProgress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Processing 0%</div>
+          </div>
+          
+          <div class="import-summary" id="importSummary">
+            <h4>Import Summary</h4>
+            <div class="summary-item">
+              <span>Total Records:</span>
+              <span id="summaryTotal">0</span>
+            </div>
+            <div class="summary-item summary-success">
+              <span>Successfully Added:</span>
+              <span id="summarySuccess">0</span>
+            </div>
+            <div class="summary-item summary-error">
+              <span>Errors:</span>
+              <span id="summaryError">0</span>
+            </div>
+            <div id="errorDetails"></div>
+          </div>
+          
+          <div class="modal-buttons">
+            <button class="btn btn-cancel" data-modal="bulkImportModal">Cancel</button>
+            <button class="btn btn-primary" id="confirmImportBtn">Import Residents</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT RESIDENT MODAL -->
+    <div id="editResidentModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" data-modal="editResidentModal">&times;</span>
+        <h3 class="modal-title">Edit Resident</h3>
+        <form id="editResidentForm">
+          <input type="hidden" id="editCitizenId" value="">
+          
+          <div class="form-group">
+            <label>Full Name <span class="required">*</span></label>
+            <input type="text" id="editFullName" required placeholder="Juan Dela Cruz" />
+          </div>
+          
+          <div class="form-group">
+            <label>Birth Date <span class="required">*</span></label>
+            <input type="date" id="editBirthDate" required />
+          </div>
+          
+          <div class="form-group">
+            <label>Purok <span class="required">*</span></label>
+            <select id="editPurokId" required>
+              <option value="">Select Purok</option>
+              <!-- Purok options loaded dynamically -->
+            </select>
+          </div>
+          
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-cancel" data-modal="editResidentModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Update Resident</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DELETE RESIDENT CONFIRMATION MODAL -->
+    <div id="deleteResidentModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" data-modal="deleteResidentModal">&times;</span>
+        <h3 class="modal-title">Delete Resident</h3>
+        
+        <div id="deleteResidentInfo">
+          <!-- Resident info will be loaded here -->
+        </div>
+        
+        <p class="warning-text">
+          ⚠️ Warning: This action cannot be undone. The resident will be permanently removed from the system.
+        </p>
+        
+        <div class="modal-buttons">
+          <button class="btn btn-danger" id="confirmDeleteResidentBtn">Delete Resident</button>
+          <button class="btn btn-cancel" data-modal="deleteResidentModal">Cancel</button>
+        </div>
       </div>
     </div>
 
@@ -1029,55 +490,57 @@
     <div id="addOfficialModal" class="modal">
       <div class="modal-content">
         <span class="close-btn" data-modal="addOfficialModal">&times;</span>
-        <h3 id="officialModalTitle">Add New Official</h3>
+        <h3 class="modal-title" id="officialModalTitle">Add New Official</h3>
         <form id="addOfficialForm">
           <div class="form-group">
-            <label>Citizen ID <span style="color:#c33">*</span></label>
+            <label>Citizen ID <span class="required">*</span></label>
             <input type="text" id="newCitizenId" required placeholder="CTZN10001" list="residentOptions" />
             <datalist id="residentOptions">
               <!-- Resident options loaded dynamically -->
             </datalist>
-            <small style="color:var(--secondary)">Must match existing resident record</small>
+            <small>Must match existing resident record</small>
           </div>
           
           <div class="form-group">
             <label>Full Name</label>
-            <input type="text" id="newFullName" readonly style="background: #f5f5f5;" />
-            <small style="color:var(--secondary)">Auto-filled from resident record</small>
+            <input type="text" id="newFullName" readonly class="readonly-input" />
+            <small>Auto-filled from resident record</small>
           </div>
 
           <div class="form-group">
-            <label>Email <span style="color:#c33">*</span></label>
+            <label>Email <span class="required">*</span></label>
             <input type="email" id="newEmail" required placeholder="official@barangay.gov.ph" />
-            <small style="color:var(--secondary)">This will be used for login and notifications</small>
+            <small>This will be used for login and notifications</small>
           </div>
 
           <div class="form-group">
-            <label>Username <span style="color:#c33">*</span></label>
+            <label>Username <span class="required">*</span></label>
             <input type="text" id="newUsername" required placeholder="official_username" />
-            <small style="color:var(--secondary)">Must be unique across all officials</small>
+            <small>Must be unique across all officials</small>
           </div>
           
           <div class="form-group">
-            <label>Password <span style="color:#c33">*</span></label>
-            <input type="text" id="newPassword" value="123456" readonly style="background: #f5f5f5;" />
-            <small style="color:var(--secondary)">Default password. Official should change after first login.</small>
+            <label>Password <span class="required">*</span></label>
+            <input type="text" id="newPassword" value="123456" readonly class="readonly-input" />
+            <small>Default password. Official should change after first login.</small>
           </div>
 
           <div class="form-group">
-            <label>Role <span style="color:#c33">*</span></label>
+            <label>Role <span class="required">*</span></label>
             <select id="newRole" required>
               <option value="">Select Role</option>
               <option value="captain">Captain</option>
               <option value="councilor">Councilor</option>
               <option value="treasurer">Treasurer</option>
               <option value="secretary">Secretary</option>
-              <option value="admin">Admin</option>
             </select>
-            <div id="roleLimitInfo" class="role-limit" style="display: none;"></div>
+            <div id="roleLimitInfo" class="role-limit-info"></div>
           </div>
 
-          <button type="submit" class="btn btn-primary" id="officialSubmitBtn">Create Official</button>
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-cancel" data-modal="addOfficialModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="officialSubmitBtn">Create Official</button>
+          </div>
         </form>
       </div>
     </div>
@@ -1086,17 +549,17 @@
     <div id="deleteOfficialModal" class="modal">
       <div class="modal-content">
         <span class="close-btn" data-modal="deleteOfficialModal">&times;</span>
-        <h3>Delete Official</h3>
+        <h3 class="modal-title">Delete Official</h3>
         <div id="deleteOfficialInfo">
           <!-- Official info will be loaded here -->
         </div>
         <div class="form-group">
-          <label>Enter Official's Password to Confirm Deletion <span style="color:#c33">*</span></label>
+          <label>Enter Official's Password to Confirm Deletion <span class="required">*</span></label>
           <input type="password" id="confirmPassword" placeholder="Enter official's password" />
         </div>
         <div class="modal-buttons">
           <button class="btn btn-danger" id="confirmDeleteBtn">Delete Official</button>
-          <button class="btn" data-modal="deleteOfficialModal">Cancel</button>
+          <button class="btn btn-cancel" data-modal="deleteOfficialModal">Cancel</button>
         </div>
         <p class="error" id="deleteError"></p>
       </div>
@@ -1106,86 +569,140 @@
     <div id="newAnnouncementModal" class="modal">
       <div class="modal-content">
         <span class="close-btn" data-modal="newAnnouncementModal">&times;</span>
-        <h3>Create Announcement</h3>
+        <h3 class="modal-title">Create Announcement</h3>
         <form id="announcementForm">
           <div class="form-group">
-            <label>Title <span style="color:#c33">*</span></label>
+            <label>Title <span class="required">*</span></label>
             <input type="text" id="annTitle" required />
           </div>
           <div class="form-group">
-            <label>Content <span style="color:#c33">*</span></label>
+            <label>Content <span class="required">*</span></label>
             <textarea id="annContent" rows="5" required></textarea>
           </div>
           <div class="form-group">
             <label>Attach Image/PDF</label>
             <input type="file" id="annFile" accept="image/*,.pdf" />
-            <div id="filePreview" style="margin-top:.5rem"></div>
+            <div id="filePreview"></div>
           </div>
-          <button type="submit" class="btn btn-primary">Post Announcement</button>
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-cancel" data-modal="newAnnouncementModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Post Announcement</button>
+          </div>
         </form>
       </div>
     </div>
 
-    <!-- Add Service Modal -->
-<div id="addServiceModal" class="modal">
-    <div class="modal-content">
-        <span class="close-btn" data-modal="addServiceModal">&times;</span>
-        <h3 id="serviceModalTitle">Add New Service</h3>
-        <form id="serviceForm">
-            <input type="hidden" id="editingServiceId" value="">
-            
-            <div class="form-group">
-                <label>Service Name</label>
-                <input type="text" id="serviceName" placeholder="e.g., Barangay Clearance" />
-            </div>
-            
-            <div class="form-group">
-                <label>Description</label>
-                <textarea id="serviceDescription" rows="3" placeholder="Describe the service..."></textarea>
-            </div>
-            
-            <div class="required-notice" style="background: #fff3cd; color: #856404; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #ffc107; margin: 1rem 0;">
-                <strong>📝 Purok Recommendation Letter Required</strong><br>
-                <small>A formal letter from a local community leader that vouches for the character, qualifications, and work ethic of a resident from a specific purok (neighborhood or subdivision).</small>
-            </div>
-            
-            <div class="form-group">
-                <label>Fee (PHP)</label>
-                <input type="number" id="serviceFee" step="0.01" placeholder="0.00" />
-            </div>
-            
-            <div class="form-group">
-                <label>Processing Time</label>
-                <input type="text" id="serviceProcessingTime" placeholder="e.g., 3-5 days" />
-            </div>
-            
-            <div class="form-group">
-                <label>
-                    <input type="checkbox" id="serviceIsActive" checked />
-                    Active Service
-                </label>
-            </div>
-            
-            <button type="submit" class="btn btn-primary" id="serviceSubmitBtn">Add Service</button>
+    <!-- Update Complaint Status Modal -->
+    <div id="updateComplaintModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" data-modal="updateComplaintModal">&times;</span>
+        <h3 class="modal-title" id="updateComplaintTitle">Update Complaint Status</h3>
+        <div id="complaintInfo">
+          <!-- Complaint info will be loaded here -->
+        </div>
+        <form id="updateComplaintForm">
+          <input type="hidden" id="complaintId" value="">
+          <input type="hidden" id="currentStatus" value="">
+          
+          <div class="form-group">
+            <label>New Status</label>
+            <select id="newStatus" required>
+              <option value="">Select Status</option>
+              <option value="approved">Approved</option>
+              <option value="implementation">Implementating</option>
+              <option value="completed">Completed</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          
+          <div class="proof-upload" id="proofUploadSection">
+            <label>Upload Proof Image <span class="required">*</span></label>
+            <input type="file" id="proofImage" accept="image/*" required />
+            <div id="proofPreview" class="proof-preview"></div>
+          </div>
+          
+          <div class="form-group">
+            <label>Remarks (Optional)</label>
+            <textarea id="complaintRemarks" rows="3" placeholder="Add any remarks about this status update..."></textarea>
+          </div>
+          
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-cancel" data-modal="updateComplaintModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="updateComplaintBtn">Update Status</button>
+          </div>
         </form>
+      </div>
     </div>
-</div>
+
+    <!-- Image Preview Modal -->
+    <div id="imageModal" class="image-modal">
+      <span class="close-image-modal">&times;</span>
+      <img class="image-modal-content" id="expandedImage">
+    </div>
+
+    <!-- Add Service Modal -->
+    <div id="addServiceModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" data-modal="addServiceModal">&times;</span>
+        <h3 class="modal-title" id="serviceModalTitle">Add New Service</h3>
+        <form id="serviceForm">
+          <input type="hidden" id="editingServiceId" value="">
+          
+          <div class="form-group">
+            <label>Service Name</label>
+            <input type="text" id="serviceName" placeholder="e.g., Barangay Clearance" />
+          </div>
+          
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="serviceDescription" rows="3" placeholder="Describe the service..."></textarea>
+          </div>
+          
+          <div class="required-notice">
+            <strong>📝 Purok Recommendation Letter Required</strong><br>
+            <small>A formal letter from a local community leader that vouches for the character, qualifications, and work ethic of a resident from a specific purok (neighborhood or subdivision).</small>
+          </div>
+          
+          <div class="form-group">
+            <label>Fee (PHP)</label>
+            <input type="number" id="serviceFee" step="0.01" placeholder="0.00" />
+          </div>
+          
+          <div class="form-group">
+            <label>Processing Time</label>
+            <input type="text" id="serviceProcessingTime" placeholder="e.g., 3-5 days" />
+          </div>
+          
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="serviceIsActive" checked />
+              Active Service
+            </label>
+          </div>
+          
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-cancel" data-modal="addServiceModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="serviceSubmitBtn">Add Service</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <!-- Add Institution Modal -->
     <div id="addInstitutionModal" class="modal">
       <div class="modal-content">
         <span class="close-btn" data-modal="addInstitutionModal">&times;</span>
-        <h3 id="institutionModalTitle">Add New Education Institution</h3>
+        <h3 class="modal-title" id="institutionModalTitle">Add New Education Institution</h3>
         <form id="institutionForm">
           <input type="hidden" id="editingInstitutionId" value="">
           
           <div class="form-group">
-            <label>Institution Name <span style="color:#c33">*</span></label>
+            <label>Institution Name <span class="required">*</span></label>
             <input type="text" id="institutionName" required placeholder="e.g., Bogo Central School" />
           </div>
           
           <div class="form-group">
-            <label>Type <span style="color:#c33">*</span></label>
+            <label>Type <span class="required">*</span></label>
             <select id="institutionType" required>
               <option value="">Select Type</option>
               <option value="Public">Public</option>
@@ -1197,7 +714,7 @@
           </div>
           
           <div class="form-group">
-            <label>Education Levels Offered <span style="color:#c33">*</span></label>
+            <label>Education Levels Offered <span class="required">*</span></label>
             <div class="checkbox-group">
               <div class="checkbox-item">
                 <input type="checkbox" id="levelPreschool" value="Preschool">
@@ -1227,12 +744,12 @@
           </div>
           
           <div class="form-group">
-            <label>Address <span style="color:#c33">*</span></label>
+            <label>Address <span class="required">*</span></label>
             <input type="text" id="institutionAddress" required placeholder="Full address of the institution" />
           </div>
           
           <div class="form-group">
-            <label>Principal/Head <span style="color:#c33">*</span></label>
+            <label>Principal/Head <span class="required">*</span></label>
             <input type="text" id="institutionPrincipal" required placeholder="Name of principal or head" />
           </div>
           
@@ -1253,7 +770,10 @@
             </label>
           </div>
           
-          <button type="submit" class="btn btn-primary" id="institutionSubmitBtn">Add Institution</button>
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-cancel" data-modal="addInstitutionModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="institutionSubmitBtn">Add Institution</button>
+          </div>
         </form>
       </div>
     </div>
@@ -1266,1334 +786,13 @@
       <p>Enter the admin code to access the dashboard.</p>
       <input type="password" id="adminCodeInput" placeholder="Enter code" autocomplete="off" />
       <div class="modal-buttons">
-        <button id="cancelAdminLogin" class="modal-btn">Cancel</button>
-        <button id="submitAdminLogin" class="modal-btn">Enter</button>
+        <button id="cancelAdminLogin" class="btn btn-cancel">Cancel</button>
+        <button id="submitAdminLogin" class="btn btn-primary">Enter</button>
       </div>
       <p class="error" id="loginError"></p>
     </div>
   </div>
 
-  <script>
-    // ==== Firebase Config ====
-    const firebaseConfig = {
-      apiKey: "AIzaSyCMj8cmb6LGpFm3mYmvwwnaceA8fZA8nhs",
-      authDomain: "salinkuwenta-pc316.firebaseapp.com",
-      projectId: "salinkuwenta-pc316",
-      storageBucket: "salinkuwenta-pc316.firebasestorage.app",
-      messagingSenderId: "355900257920",
-      appId: "1:355900257920:web:902fb81c2a92a023c4d865"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-    const storage = firebase.storage();
-
-    // ==== Global Variables ====
-    let currentAdminCode = 'SK2025'; // Default admin code
-
-    // ==== UI Elements ====
-    const loginModal = document.getElementById('adminLoginModal');
-    const dashboardContent = document.getElementById('dashboardContent');
-    const codeInput = document.getElementById('adminCodeInput');
-    const loginError = document.getElementById('loginError');
-
-    // ==== Login Handler ====
-    function handleLogin() {
-      const enteredCode = codeInput.value.trim();
-
-      if (enteredCode === currentAdminCode) {
-        // Success - show dashboard
-        loginModal.style.display = 'none';
-        dashboardContent.style.display = 'block';
-        initializeDashboard();
-      } else {
-        loginError.textContent = 'Incorrect admin code.';
-        codeInput.select();
-      }
-    }
-
-    // ==== Event Listeners ====
-    document.getElementById('submitAdminLogin').onclick = handleLogin;
-    document.getElementById('cancelAdminLogin').onclick = () => window.location.href = '../index.html';
-    codeInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') handleLogin();
-    });
-
-    // ==== Logout ====
-    document.getElementById('logoutBtn').onclick = () => {
-      window.location.href = 'public/index.html';
-    };
-
-    // ==== Initialize Dashboard After Login ====
-    function initializeDashboard() {
-      // Tab System
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById(btn.dataset.tab).classList.add('active');
-        };
-      });
-
-      // Modal Controls
-      document.querySelectorAll('.close-btn').forEach(btn => {
-        btn.onclick = () => document.getElementById(btn.dataset.modal).classList.remove('active');
-      });
-      window.onclick = e => {
-        if (e.target.classList.contains('modal')) e.target.classList.remove('active');
-      };
-
-      // Button Events
-      document.getElementById('addPurokBtn').onclick = () => {
-        document.getElementById('addPurokModal').classList.add('active');
-      };
-
-      document.getElementById('addResidentBtn').onclick = () => {
-        loadPurokOptionsForResidents();
-        document.getElementById('addResidentModal').classList.add('active');
-      };
-
-        document.getElementById('addOfficialBtn').onclick = () => {
-          loadResidentOptionsForOfficial();
-          document.getElementById('addOfficialModal').classList.add('active');
-        };
-
-      document.getElementById('newAnnouncementBtn').onclick = () => {
-        document.getElementById('newAnnouncementModal').classList.add('active');
-      };
-
-      // Initialize tabs
-      initializeServicesTab();
-      initializeEducationTab();
-
-      // Load all data
-      loadStats();
-      loadPuroks();
-      loadResidents();
-      loadOfficials();
-      loadAnnouncements();
-    }
-
-    // ==== OFFICIALS MANAGEMENT FUNCTIONS ====
-
-    // Load officials data
-    async function loadOfficials() {
-      const tbody = document.querySelector('#officialsTable tbody');
-      tbody.innerHTML = '<tr><td colspan="7">Loading officials...</td></tr>';
-      
-      try {
-        const snap = await db.collection('officials').where('is_active', '==', true).get();
-        let rows = '';
-
-        if (snap.empty) {
-          rows = '<tr><td colspan="7">No officials found.</td></tr>';
-        } else {
-          for (const doc of snap.docs) {
-            const official = doc.data();
-            
-            // Get resident details for full name
-            let fullName = '-';
-            if (official.citizen_id) {
-              const residentDoc = await db.collection('residents_master').doc(official.citizen_id).get();
-              if (residentDoc.exists) {
-                fullName = residentDoc.data().full_name;
-              }
-            }
-
-            const roleBadgeClass = official.role || 'councilor';
-            const roleDisplay = getRoleDisplayName(official.role);
-
-            rows += `<tr data-id="${doc.id}">
-              <td>${fullName}</td>
-              <td>${official.citizen_id}</td>
-              <td><span class="badge ${roleBadgeClass}">${roleDisplay}</span></td>
-              <td>${official.username}</td>
-              <td>${official.email || 'No email'}</td>
-              <td><span class="badge active">Active</span></td>
-              <td>
-                <button class="btn btn-sm btn-danger delete-official" data-id="${doc.id}" data-username="${official.username}">Delete</button>
-              </td>
-            </tr>`;
-          }
-        }
-
-        tbody.innerHTML = rows;
-      } catch (err) {
-        console.error('Error loading officials:', err);
-        tbody.innerHTML = '<tr><td colspan="7">Error loading officials.</td></tr>';
-      }
-    }
-
-    // Get role display name
-    function getRoleDisplayName(role) {
-      const roleNames = {
-        'captain': 'Captain',
-        'councilor': 'Councilor',
-        'treasurer': 'Treasurer',
-        'secretary': 'Secretary',
-        'admin': 'Admin'
-      };
-      return roleNames[role] || 'Councilor';
-    }
-
-    // Load resident options for official form
-    async function loadResidentOptionsForOfficial() {
-      const datalist = document.getElementById('residentOptions');
-      datalist.innerHTML = '';
-      
-      try {
-        const snap = await db.collection('residents_master').orderBy('full_name').get();
-        snap.forEach(doc => {
-          const resident = doc.data();
-          const option = document.createElement('option');
-          option.value = doc.id;
-          option.textContent = `${resident.full_name} (${doc.id})`;
-          datalist.appendChild(option);
-        });
-      } catch (err) {
-        console.error('Error loading resident options:', err);
-      }
-    }
-
-    // Check role limits
-    async function checkRoleLimit(role) {
-      try {
-        const snap = await db.collection('officials')
-          .where('role', '==', role)
-          .where('is_active', '==', true)
-          .get();
-        
-        const currentCount = snap.size;
-        const limits = {
-          'captain': 1,
-          'councilor': 7,
-          'treasurer': 1,
-          'secretary': 1,
-          'admin': 999 // No practical limit
-        };
-        
-        const limit = limits[role] || 0;
-        return { current: currentCount, limit: limit, available: currentCount < limit };
-      } catch (err) {
-        console.error('Error checking role limit:', err);
-        return { current: 0, limit: 0, available: false };
-      }
-    }
-
-    // Update role limit info
-    async function updateRoleLimitInfo(role) {
-      const infoDiv = document.getElementById('roleLimitInfo');
-      const submitBtn = document.getElementById('officialSubmitBtn');
-      
-      if (!role) {
-        infoDiv.style.display = 'none';
-        submitBtn.disabled = false;
-        return;
-      }
-      
-      const limitInfo = await checkRoleLimit(role);
-      const roleName = getRoleDisplayName(role);
-      
-      if (limitInfo.available) {
-        infoDiv.innerHTML = `${roleName}: ${limitInfo.current}/${limitInfo.limit} positions filled`;
-        infoDiv.className = 'role-limit';
-        infoDiv.style.display = 'block';
-        submitBtn.disabled = false;
-      } else {
-        infoDiv.innerHTML = `${roleName}: LIMIT REACHED (${limitInfo.current}/${limitInfo.limit})`;
-        infoDiv.className = 'role-limit warning';
-        infoDiv.style.display = 'block';
-        submitBtn.disabled = true;
-      }
-    }
-
-    // Auto-fill resident name when citizen ID is entered
-    document.getElementById('newCitizenId').addEventListener('change', async function() {
-      const citizenId = this.value.trim();
-      const fullNameField = document.getElementById('newFullName');
-      
-      if (citizenId) {
-        try {
-          const residentDoc = await db.collection('residents_master').doc(citizenId).get();
-          if (residentDoc.exists) {
-            fullNameField.value = residentDoc.data().full_name;
-          } else {
-            fullNameField.value = 'Resident not found';
-          }
-        } catch (err) {
-          console.error('Error fetching resident:', err);
-          fullNameField.value = 'Error loading resident';
-        }
-      } else {
-        fullNameField.value = '';
-      }
-    });
-
-    // Update role limit when role selection changes
-    document.getElementById('newRole').addEventListener('change', function() {
-      updateRoleLimitInfo(this.value);
-    });
-
-    // Add New Official
-    document.getElementById('addOfficialForm').onsubmit = async e => {
-      e.preventDefault();
-      
-      const citizenId = document.getElementById('newCitizenId').value.trim();
-      const username = document.getElementById('newUsername').value.trim();
-      const email = document.getElementById('newEmail').value.trim();
-      const password = document.getElementById('newPassword').value;
-      const role = document.getElementById('newRole').value;
-
-      // Validate required fields
-      if (!citizenId || !username || !email || !password || !role) {
-        alert('Please fill in all required fields.');
-        return;
-      }
-
-      try {
-        // Verify citizen exists in residents_master
-        const residentDoc = await db.collection('residents_master').doc(citizenId).get();
-        if (!residentDoc.exists) {
-          alert('Error: Citizen ID not found in residents master list.');
-          return;
-        }
-
-        // Check if citizen is already an official
-        const existingOfficial = await db.collection('officials')
-          .where('citizen_id', '==', citizenId)
-          .where('is_active', '==', true)
-          .get();
-        
-        if (!existingOfficial.empty) {
-          alert('Error: This citizen is already registered as an official.');
-          return;
-        }
-
-        // Check if username already exists
-        const existingUsername = await db.collection('officials')
-          .where('username', '==', username)
-          .where('is_active', '==', true)
-          .get();
-        
-        if (!existingUsername.empty) {
-          alert('Error: Username already exists. Please choose a different username.');
-          return;
-        }
-
-        // Check role limit
-        const limitInfo = await checkRoleLimit(role);
-        if (!limitInfo.available) {
-          alert(`Cannot add ${getRoleDisplayName(role)} - position limit reached (${limitInfo.current}/${limitInfo.limit})`);
-          return;
-        }
-
-        // Create Firebase Auth user
-        const auth = firebase.auth();
-        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
-        const firebaseUserId = userCredential.user.uid;
-
-        // Create official document
-        await db.collection('officials').add({
-          citizen_id: citizenId,
-          username: username,
-          email: email,
-          role: role,
-          firebase_uid: firebaseUserId,
-          created_at: new Date(),
-          created_by_admin: 'system',
-          is_active: true,
-          // Add workflow-specific fields
-          can_approve_requests: ['captain', 'treasurer', 'secretary', 'admin'].includes(role),
-          can_vote_requests: role === 'councilor',
-          can_view_finances: ['treasurer', 'captain', 'admin'].includes(role),
-          can_manage_projects: ['secretary', 'admin'].includes(role)
-        });
-
-        alert(`${getRoleDisplayName(role)} created successfully!`);
-        document.getElementById('addOfficialModal').classList.remove('active');
-        e.target.reset();
-        document.getElementById('roleLimitInfo').style.display = 'none';
-        loadOfficials();
-        loadStats();
-      } catch (err) {
-        alert('Error creating official: ' + err.message);
-      }
-    };
-
-    // Delete Official with Password Confirmation
-    document.getElementById('officialsTable').addEventListener('click', async (e) => {
-      if (e.target.classList.contains('delete-official')) {
-        const officialId = e.target.dataset.id;
-        const username = e.target.dataset.username;
-        await prepareDeleteOfficial(officialId, username);
-      }
-    });
-
-    // Prepare delete official modal
-    async function prepareDeleteOfficial(officialId, username) {
-      try {
-        const doc = await db.collection('officials').doc(officialId).get();
-        if (doc.exists) {
-          const official = doc.data();
-          
-          // Get resident name for display
-          let fullName = '-';
-          if (official.citizen_id) {
-            const residentDoc = await db.collection('residents_master').doc(official.citizen_id).get();
-            if (residentDoc.exists) {
-              fullName = residentDoc.data().full_name;
-            }
-          }
-          
-          const roleDisplay = getRoleDisplayName(official.role);
-          
-          document.getElementById('deleteOfficialInfo').innerHTML = `
-            <p>You are about to delete the following official:</p>
-            <div style="background: var(--background); padding: 1rem; border-radius: 0.5rem; margin: 1rem 0;">
-              <p><strong>Name:</strong> ${fullName}</p>
-              <p><strong>Role:</strong> ${roleDisplay}</p>
-              <p><strong>Username:</strong> ${official.username}</p>
-              <p><strong>Email:</strong> ${official.email}</p>
-            </div>
-            <p style="color: var(--danger); font-weight: 600;">This action cannot be undone.</p>
-          `;
-          
-          document.getElementById('confirmDeleteBtn').dataset.id = officialId;
-          document.getElementById('confirmDeleteBtn').dataset.username = official.username;
-          document.getElementById('deleteOfficialModal').classList.add('active');
-          document.getElementById('confirmPassword').value = '';
-          document.getElementById('deleteError').textContent = '';
-        }
-      } catch (err) {
-        alert('Error loading official data: ' + err.message);
-      }
-    }
-
-    // Confirm delete with password verification
-    document.getElementById('confirmDeleteBtn').addEventListener('click', async function() {
-      const officialId = this.dataset.id;
-      const username = this.dataset.username;
-      const password = document.getElementById('confirmPassword').value;
-      
-      if (!password) {
-        document.getElementById('deleteError').textContent = 'Please enter the official\'s password.';
-        return;
-      }
-      
-      try {
-        // Get official data to get email
-        const officialDoc = await db.collection('officials').doc(officialId).get();
-        if (!officialDoc.exists) {
-          document.getElementById('deleteError').textContent = 'Official not found.';
-          return;
-        }
-        
-        const official = officialDoc.data();
-        
-        // Try to sign in with the provided password to verify
-        const auth = firebase.auth();
-        await auth.signInWithEmailAndPassword(official.email, password);
-        
-        // If successful, delete the official
-        await deleteOfficialAccount(officialId, official);
-        
-      } catch (err) {
-        console.error('Password verification failed:', err);
-        document.getElementById('deleteError').textContent = 'Incorrect password. Please enter the official\'s correct password.';
-      }
-    });
-
-    // Delete official account
-    async function deleteOfficialAccount(officialId, official) {
-      try {
-        const auth = firebase.auth();
-        
-        // Delete from Firebase Auth
-        if (official.firebase_uid) {
-          // Note: This requires special permissions in Firebase rules
-          // If you don't have permission to delete users directly,
-          // you can disable them instead
-          try {
-            await auth.currentUser.delete();
-          } catch (err) {
-            console.warn('Could not delete auth user:', err);
-            // Fallback: Sign out the user and mark as inactive
-          }
-        }
-        
-        // Mark as inactive in Firestore
-        await db.collection('officials').doc(officialId).update({
-          is_active: false,
-          deactivated_at: new Date(),
-          deactivated_by: 'admin'
-        });
-        
-        alert('Official deleted successfully!');
-        document.getElementById('deleteOfficialModal').classList.remove('active');
-        loadOfficials();
-        loadStats();
-        
-      } catch (err) {
-        alert('Error deleting official: ' + err.message);
-      }
-    }
-
-    // Initialize officials tab
-    function initializeOfficialsTab() {
-      document.getElementById('addOfficialBtn').onclick = () => {
-        loadResidentOptionsForOfficial();
-        document.getElementById('addOfficialModal').classList.add('active');
-        document.getElementById('addOfficialForm').reset();
-        document.getElementById('newPassword').value = '123456'; // Set default password
-        document.getElementById('roleLimitInfo').style.display = 'none';
-      };
-      
-      loadOfficials();
-    }
-
-
-    // ==== RESIDENT MANAGEMENT ====
-    async function loadResidents() {
-      const tbody = document.querySelector('#residentsTable tbody');
-      tbody.innerHTML = '<tr><td colspan="6">Loading...</td></tr>';
-      
-      try {
-        const residentsSnap = await db.collection('residents_master').get();
-        const usersSnap = await db.collection('users').get();
-
-        const userMap = {};
-        usersSnap.docs.forEach(d => userMap[d.data().citizen_id] = d.data());
-
-        let rows = '';
-        
-        for (const doc of residentsSnap.docs) {
-          const resident = doc.data();
-          
-          // Get purok name from puroks collection
-          let purokName = '-';
-          if (resident.purok_id) {
-            const purokDoc = await db.collection('puroks').doc(resident.purok_id).get();
-            if (purokDoc.exists) {
-              purokName = purokDoc.data().name;
-            }
-          }
-
-          const user = userMap[resident.citizen_id];
-          const status = user ? 'Active User' : 'Not Registered';
-          const badgeClass = user ? 'active' : 'inactive';
-
-          rows += `<tr data-id="${doc.id}">
-            <td>${resident.full_name}</td>
-            <td>${resident.citizen_id}</td>
-            <td>${purokName}</td>
-            <td>${resident.birth_date || '-'}</td>
-            <td><span class="badge ${badgeClass}">${status}</span></td>
-            <td>
-              <button class="btn btn-sm btn-primary edit-resident">Edit</button>
-              <button class="btn btn-sm btn-danger delete-resident">Delete</button>
-            </td>
-          </tr>`;
-        }
-
-        tbody.innerHTML = rows || '<tr><td colspan="6">No residents found.</td></tr>';
-      } catch (err) {
-        console.error('Error loading residents:', err);
-        tbody.innerHTML = '<tr><td colspan="6">Error loading residents.</td></tr>';
-      }
-    }
-
-    // Generate unique Citizen ID
-    function generateCitizenId() {
-      return 'CTZN' + Math.floor(10000 + Math.random() * 90000);
-    }
-
-    document.getElementById('addResidentForm').onsubmit = async e => {
-      e.preventDefault();
-      
-      const fullName = document.getElementById('residentFullName').value.trim();
-      const birthDate = document.getElementById('residentBirthDate').value;
-      const address = document.getElementById('residentAddress').value.trim();
-      const precinctNo = document.getElementById('residentPrecinct').value.trim();
-      const purokId = document.getElementById('residentPurokId').value;
-
-      if (!purokId) {
-        alert('Please select a purok.');
-        return;
-      }
-
-      try {
-        const citizenId = generateCitizenId();
-        
-        await db.collection('residents_master').doc(citizenId).set({
-          citizen_id: citizenId,
-          full_name: fullName,
-          birth_date: birthDate,
-          address: address,
-          precinct_no: precinctNo || '',
-          purok_id: purokId,
-          created_at: new Date(),
-          created_by: 'admin'
-        });
-
-        alert(`Resident added successfully! Citizen ID: ${citizenId}`);
-        document.getElementById('addResidentModal').classList.remove('active');
-        e.target.reset();
-        loadResidents();
-        loadStats();
-      } catch (err) {
-        alert('Error adding resident: ' + err.message);
-      }
-    };
-
-    // Load purok options for resident form
-    async function loadPurokOptionsForResidents() {
-      const select = document.getElementById('residentPurokId');
-      select.innerHTML = '<option value="">Select Purok</option>';
-      
-      try {
-        const snap = await db.collection('puroks').orderBy('name').get();
-        snap.forEach(doc => {
-          const option = document.createElement('option');
-          option.value = doc.id;
-          option.textContent = `${doc.id} - ${doc.data().name}`;
-          select.appendChild(option);
-        });
-      } catch (err) {
-        console.error('Error loading purok options:', err);
-      }
-    }
-
-    // Edit Resident
-    document.getElementById('residentsTable').onclick = async e => {
-      if (e.target.classList.contains('edit-resident')) {
-        const row = e.target.closest('tr');
-        const residentId = row.dataset.id;
-        alert('Edit functionality to be implemented');
-      }
-      
-      if (e.target.classList.contains('delete-resident')) {
-        const row = e.target.closest('tr');
-        const residentId = row.dataset.id;
-        
-        if (confirm('Delete this resident from master list?')) {
-          try {
-            // Check if resident has registered account
-            const userDoc = await db.collection('users').where('citizen_id', '==', residentId).get();
-            if (!userDoc.empty) {
-              alert('Cannot delete resident - user account exists. Delete the user account first.');
-              return;
-            }
-            
-            await db.collection('residents_master').doc(residentId).delete();
-            loadResidents();
-            loadStats();
-            alert('Resident deleted successfully!');
-          } catch (err) {
-            alert('Error deleting resident: ' + err.message);
-          }
-        }
-      }
-    };
-
-    // ==== PUROK MANAGEMENT ====
-    async function loadPuroks() {
-      const container = document.getElementById('puroksList');
-      container.innerHTML = '<p>Loading puroks...</p>';
-      
-      try {
-        const snap = await db.collection('puroks').orderBy('name').get();
-        let html = '';
-
-        if (snap.empty) {
-          html = '<p>No puroks found. Add your first purok!</p>';
-        } else {
-          snap.forEach(doc => {
-            const purok = doc.data();
-            html += `
-            <div class="purok-card">
-              <div class="purok-id">${doc.id}</div>
-              <div class="purok-name">${purok.name}</div>
-              <div class="purok-stats">Residents: Loading...</div>
-            </div>`;
-          });
-        }
-        container.innerHTML = html;
-
-        // Load resident counts for each purok
-        loadPurokResidentCounts();
-      } catch (err) {
-        console.error('Error loading puroks:', err);
-        container.innerHTML = '<p>Error loading puroks.</p>';
-      }
-    }
-
-    async function loadPurokResidentCounts() {
-      try {
-        const residentsSnap = await db.collection('residents_master').get();
-        const purokCounts = {};
-        
-        residentsSnap.forEach(doc => {
-          const resident = doc.data();
-          const purokId = resident.purok_id;
-          if (purokId) {
-            purokCounts[purokId] = (purokCounts[purokId] || 0) + 1;
-          }
-        });
-
-        // Update purok cards with counts
-        document.querySelectorAll('.purok-card').forEach(card => {
-          const purokId = card.querySelector('.purok-id').textContent;
-          const count = purokCounts[purokId] || 0;
-          card.querySelector('.purok-stats').textContent = `Residents: ${count}`;
-        });
-      } catch (err) {
-        console.error('Error loading purok counts:', err);
-      }
-    }
-
-    async function loadPurokOptions() {
-      const select = document.getElementById('newPurokId');
-      select.innerHTML = '<option value="">Select Purok</option>';
-      
-      try {
-        const snap = await db.collection('puroks').orderBy('name').get();
-        snap.forEach(doc => {
-          const option = document.createElement('option');
-          option.value = doc.id;
-          option.textContent = `${doc.id} - ${doc.data().name}`;
-          select.appendChild(option);
-        });
-      } catch (err) {
-        console.error('Error loading purok options:', err);
-      }
-    }
-
-    // Add New Purok
-    document.getElementById('addPurokForm').onsubmit = async e => {
-      e.preventDefault();
-      const purokName = document.getElementById('newPurokName').value.trim();
-
-      if (!purokName) {
-        alert('Please enter a purok name.');
-        return;
-      }
-
-      try {
-        // Get existing puroks to find next available ID
-        const existingPuroks = await db.collection('puroks').get();
-        const existingIds = new Set();
-        
-        existingPuroks.docs.forEach(doc => {
-          existingIds.add(doc.id);
-        });
-
-        let nextNumber = 1;
-        while (existingIds.has(`PRK${String(nextNumber).padStart(3, '0')}`)) {
-          nextNumber++;
-        }
-
-        const purokId = `PRK${String(nextNumber).padStart(3, '0')}`;
-
-        await db.collection('puroks').doc(purokId).set({
-          name: purokName,
-          created_at: new Date()
-        });
-
-        alert(`Purok created successfully: ${purokId} - ${purokName}`);
-        document.getElementById('addPurokModal').classList.remove('active');
-        e.target.reset();
-        loadPuroks();
-        loadStats();
-      } catch (err) {
-        alert('Error creating purok: ' + err.message);
-      }
-    };
-
-    // ==== LOAD STATISTICS ====
-    async function loadStats() {
-      try {
-        // Total residents
-        const residentsSnap = await db.collection('residents_master').get();
-        document.getElementById('totalResidents').textContent = residentsSnap.size;
-
-        // Total officials
-        const officialsSnap = await db.collection('officials').where('is_active', '==', true).get();
-        document.getElementById('totalOfficials').textContent = officialsSnap.size;
-
-        // Total puroks
-        const puroksSnap = await db.collection('puroks').get();
-        document.getElementById('totalPuroks').textContent = puroksSnap.size;
-
-        // Total institutions
-        const institutionsSnap = await db.collection('education_institutions').get();
-        document.getElementById('totalInstitutions').textContent = institutionsSnap.size;
-      } catch (err) {
-        console.error('Error loading stats:', err);
-      }
-    }
-
-    // ==== ANNOUNCEMENTS ====
-    document.getElementById('announcementForm').onsubmit = async e => {
-      e.preventDefault();
-      const title = document.getElementById('annTitle').value.trim();
-      const content = document.getElementById('annContent').value.trim();
-      const file = document.getElementById('annFile').files[0];
-
-      try {
-        let fileUrl = null;
-        let fileName = null;
-        let fileType = null;
-
-        if (file) {
-          const ref = storage.ref('announcements/' + Date.now() + '_' + file.name);
-          await ref.put(file);
-          fileUrl = await ref.getDownloadURL();
-          fileName = file.name;
-          fileType = file.type.startsWith('image/') ? 'image' : 'pdf';
-        }
-
-        // Create main announcement
-        const announcementRef = await db.collection('announcements').add({
-          title: title,
-          content: content,
-          posted_by: 'admin',
-          posted_at: new Date()
-        });
-
-        // Add attachment if exists
-        if (fileUrl) {
-          await db.collection('announcements').doc(announcementRef.id)
-            .collection('attachments').add({
-              file_path: fileUrl,
-              file_type: fileType,
-              uploaded_at: new Date()
-            });
-        }
-
-        alert('Announcement posted successfully!');
-        document.getElementById('newAnnouncementModal').classList.remove('active');
-        e.target.reset();
-        document.getElementById('filePreview').innerHTML = '';
-        loadAnnouncements();
-      } catch (err) {
-        alert('Error posting announcement: ' + err.message);
-      }
-    };
-
-    async function loadAnnouncements() {
-      const container = document.getElementById('announcementsList');
-      container.innerHTML = '<p>Loading...</p>';
-      
-      try {
-        const snap = await db.collection('announcements').orderBy('posted_at', 'desc').get();
-        let html = '';
-
-        if (snap.empty) {
-          html = '<p>No announcements found.</p>';
-        } else {
-          for (const doc of snap.docs) {
-            const announcement = doc.data();
-            
-            // Get attachments
-            const attachmentsSnap = await db.collection('announcements').doc(doc.id)
-              .collection('attachments').get();
-            
-            let attachmentsHtml = '';
-            attachmentsSnap.forEach(attDoc => {
-              const att = attDoc.data();
-              if (att.file_type === 'image') {
-                attachmentsHtml += `<div class="attachment"><img src="${att.file_path}" alt="Attachment" style="max-width:300px"></div>`;
-              } else {
-                attachmentsHtml += `<div class="attachment"><a href="${att.file_path}" target="_blank">📄 PDF: ${att.file_path.split('/').pop()}</a></div>`;
-              }
-            });
-
-            html += `
-            <div class="announcement-card">
-              <div class="card-header">
-                <div class="card-title">${announcement.title}</div>
-                <div class="card-meta">${new Date(announcement.posted_at.toDate()).toLocaleString()}</div>
-              </div>
-              <div class="card-content">${announcement.content.replace(/\n/g, '<br>')}</div>
-              ${attachmentsHtml}
-            </div>`;
-          }
-        }
-        container.innerHTML = html;
-      } catch (err) {
-        console.error('Error loading announcements:', err);
-        container.innerHTML = '<p>Error loading announcements.</p>';
-      }
-    }
-
-    // ==== SERVICES MANAGEMENT ====
-function initializeServicesTab() {
-    document.getElementById('addServiceBtn').onclick = () => {
-        resetServiceForm();
-        document.getElementById('serviceModalTitle').textContent = 'Add New Service';
-        document.getElementById('serviceSubmitBtn').textContent = 'Add Service';
-        document.getElementById('addServiceModal').classList.add('active');
-    };
-    
-    loadServices();
-}
-
-// Load all services
-async function loadServices() {
-    const container = document.getElementById('servicesList');
-    container.innerHTML = '<div class="loading">Loading services...</div>';
-    
-    try {
-        const snap = await db.collection('services_offered').orderBy('name').get();
-        let html = '';
-
-        if (snap.empty) {
-            html = '<p>No services found. Add your first service!</p>';
-        } else {
-            snap.forEach(doc => {
-                const service = doc.data();
-                html += createServiceCard(doc.id, service);
-            });
-        }
-        container.innerHTML = html;
-    } catch (err) {
-        console.error('Error loading services:', err);
-        container.innerHTML = '<div class="error-message">Error loading services: ' + err.message + '</div>';
-    }
-}
-
-// Create service card HTML
-function createServiceCard(serviceId, service) {
-    return `
-        <div class="service-card" data-id="${serviceId}">
-            <div class="service-header">
-                <div class="service-title">${service.name}</div>
-                <span class="service-status ${service.isActive !== false ? 'status-active' : 'status-inactive'}">
-                    ${service.isActive !== false ? 'Active' : 'Inactive'}
-                </span>
-            </div>
-            
-            <div class="service-meta">
-                ${service.fee ? `<span class="service-meta-item">Fee: ₱${parseFloat(service.fee).toFixed(2)}</span>` : ''}
-                ${service.processing_time ? `<span class="service-meta-item">Processing: ${service.processing_time}</span>` : ''}
-            </div>
-            
-            <div class="service-description">${service.description}</div>
-            
-            <div class="required-notice" style="background: #fff3cd; color: #856404; padding: 0.5rem; border-radius: 0.5rem; border-left: 4px solid #ffc107; margin: 1rem 0;">
-                <strong>📝 Purok Recommendation Letter Required</strong> - A formal letter from a local community leader vouching for the resident's character and qualifications
-            </div>
-            
-            <div class="service-actions">
-                <button class="btn btn-sm btn-primary edit-service" data-id="${serviceId}">Edit</button>
-                <button class="btn btn-sm btn-danger delete-service" data-id="${serviceId}">Delete</button>
-            </div>
-        </div>
-    `;
-}
-
-// Reset service form
-function resetServiceForm() {
-    document.getElementById('serviceForm').reset();
-    document.getElementById('editingServiceId').value = '';
-    document.getElementById('serviceIsActive').checked = true;
-}
-
-// Add/Edit Service form submission
-document.getElementById('serviceForm').onsubmit = async e => {
-    e.preventDefault();
-    
-    const serviceId = document.getElementById('editingServiceId').value;
-    const name = document.getElementById('serviceName').value.trim();
-    const description = document.getElementById('serviceDescription').value.trim();
-    const fee = document.getElementById('serviceFee').value;
-    const processingTime = document.getElementById('serviceProcessingTime').value.trim();
-    const isActive = document.getElementById('serviceIsActive').checked;
-    
-    try {
-        const serviceData = {
-            name: name,
-            description: description,
-            fee: fee ? parseFloat(fee) : 0,
-            processing_time: processingTime,
-            isActive: isActive,
-            updated_at: firebase.firestore.FieldValue.serverTimestamp()
-        };
-        
-        if (serviceId) {
-            // Update existing service
-            await db.collection('services_offered').doc(serviceId).update(serviceData);
-            alert('Service updated successfully!');
-        } else {
-            // Add new service
-            serviceData.created_at = firebase.firestore.FieldValue.serverTimestamp();
-            await db.collection('services_offered').add(serviceData);
-            alert('Service added successfully!');
-        }
-        
-        document.getElementById('addServiceModal').classList.remove('active');
-        loadServices();
-        
-    } catch (err) {
-        console.error('Error saving service:', err);
-        alert('Error saving service: ' + err.message);
-    }
-};
-
-// Edit Service
-document.getElementById('servicesList').addEventListener('click', async (e) => {
-    if (e.target.classList.contains('edit-service')) {
-        const serviceId = e.target.dataset.id;
-        await loadServiceForEditing(serviceId);
-    }
-    
-    if (e.target.classList.contains('delete-service')) {
-        const serviceId = e.target.dataset.id;
-        await deleteService(serviceId);
-    }
-});
-
-// Load service data for editing
-async function loadServiceForEditing(serviceId) {
-    try {
-        const doc = await db.collection('services_offered').doc(serviceId).get();
-        if (doc.exists) {
-            const service = doc.data();
-            
-            document.getElementById('editingServiceId').value = serviceId;
-            document.getElementById('serviceName').value = service.name || '';
-            document.getElementById('serviceDescription').value = service.description || '';
-            document.getElementById('serviceFee').value = service.fee || '';
-            document.getElementById('serviceProcessingTime').value = service.processing_time || '';
-            document.getElementById('serviceIsActive').checked = service.isActive !== false;
-            
-            document.getElementById('serviceModalTitle').textContent = 'Edit Service';
-            document.getElementById('serviceSubmitBtn').textContent = 'Update Service';
-            document.getElementById('addServiceModal').classList.add('active');
-        }
-    } catch (err) {
-        console.error('Error loading service:', err);
-        alert('Error loading service: ' + err.message);
-    }
-}
-
-// Delete Service
-async function deleteService(serviceId) {
-    if (confirm('Are you sure you want to delete this service? This action cannot be undone.')) {
-        try {
-            await db.collection('services_offered').doc(serviceId).delete();
-            alert('Service deleted successfully!');
-            loadServices();
-        } catch (err) {
-            console.error('Error deleting service:', err);
-            alert('Error deleting service: ' + err.message);
-        }
-    }
-}
-
-    // ==== EDUCATION INSTITUTIONS MANAGEMENT ====
-    function initializeEducationTab() {
-      document.getElementById('addInstitutionBtn').onclick = () => {
-        resetInstitutionForm();
-        document.getElementById('institutionModalTitle').textContent = 'Add New Education Institution';
-        document.getElementById('institutionSubmitBtn').textContent = 'Add Institution';
-        document.getElementById('addInstitutionModal').classList.add('active');
-      };
-      
-      loadInstitutions();
-    }
-
-    // Load all education institutions
-    async function loadInstitutions() {
-      const container = document.getElementById('institutionsList');
-      container.innerHTML = '<div class="loading">Loading institutions...</div>';
-      
-      try {
-        const snap = await db.collection('education_institutions').orderBy('name').get();
-        let html = '';
-
-        if (snap.empty) {
-          html = '<p>No education institutions found. Add your first institution!</p>';
-        } else {
-          snap.forEach(doc => {
-            const institution = doc.data();
-            html += createInstitutionCard(doc.id, institution);
-          });
-        }
-        container.innerHTML = html;
-        
-        // Update stats
-        updateInstitutionStats(snap.size);
-      } catch (err) {
-        console.error('Error loading institutions:', err);
-        container.innerHTML = '<div class="error-message">Error loading institutions.</div>';
-      }
-    }
-
-    // Create institution card HTML
-    function createInstitutionCard(institutionId, institution) {
-      const levels = institution.level || [];
-      const levelsHtml = levels.map(level => 
-        `<span class="level-badge">${level}</span>`
-      ).join('');
-      
-      return `
-        <div class="institution-card" data-id="${institutionId}">
-          <div class="institution-header">
-            <div>
-              <div class="institution-name">${institution.name}</div>
-              <span class="institution-type">${institution.type}</span>
-            </div>
-            <span class="service-status ${institution.is_active !== false ? 'status-active' : 'status-inactive'}">
-              ${institution.is_active !== false ? 'Active' : 'Inactive'}
-            </span>
-          </div>
-          
-          <div class="institution-details">
-            <div class="institution-detail">
-              <span class="institution-detail-label">Address:</span>
-              <span>${institution.address}</span>
-            </div>
-            
-            <div class="institution-detail">
-              <span class="institution-detail-label">Principal:</span>
-              <span>${institution.principal}</span>
-            </div>
-            
-            ${institution.contact ? `
-              <div class="institution-detail">
-                <span class="institution-detail-label">Contact:</span>
-                <span>${institution.contact}</span>
-              </div>
-            ` : ''}
-            
-            ${institution.email ? `
-              <div class="institution-detail">
-                <span class="institution-detail-label">Email:</span>
-                <span>${institution.email}</span>
-              </div>
-            ` : ''}
-            
-            ${levels.length > 0 ? `
-              <div class="institution-detail">
-                <span class="institution-detail-label">Levels:</span>
-                <div class="institution-levels">${levelsHtml}</div>
-              </div>
-            ` : ''}
-          </div>
-          
-          <div class="institution-actions">
-            <button class="btn btn-sm btn-primary edit-institution" data-id="${institutionId}">Edit</button>
-            <button class="btn btn-sm btn-danger delete-institution" data-id="${institutionId}">Delete</button>
-          </div>
-        </div>
-      `;
-    }
-
-    // Reset institution form
-    function resetInstitutionForm() {
-      document.getElementById('institutionForm').reset();
-      document.getElementById('editingInstitutionId').value = '';
-      document.getElementById('institutionIsActive').checked = true;
-      
-      // Clear all level checkboxes
-      const levelCheckboxes = document.querySelectorAll('input[type="checkbox"][id^="level"]');
-      levelCheckboxes.forEach(checkbox => {
-        checkbox.checked = false;
-      });
-    }
-
-    // Add/Edit Institution form submission
-    document.getElementById('institutionForm').onsubmit = async e => {
-      e.preventDefault();
-      
-      const institutionId = document.getElementById('editingInstitutionId').value;
-      const name = document.getElementById('institutionName').value.trim();
-      const type = document.getElementById('institutionType').value;
-      const address = document.getElementById('institutionAddress').value.trim();
-      const principal = document.getElementById('institutionPrincipal').value.trim();
-      const contact = document.getElementById('institutionContact').value.trim();
-      const email = document.getElementById('institutionEmail').value.trim();
-      const isActive = document.getElementById('institutionIsActive').checked;
-      
-      // Get selected levels
-      const levelCheckboxes = document.querySelectorAll('input[type="checkbox"][id^="level"]:checked');
-      const levels = Array.from(levelCheckboxes).map(checkbox => checkbox.value);
-      
-      // Validate required fields
-      if (!name || !type || !address || !principal) {
-        alert('Please fill in all required fields.');
-        return;
-      }
-      
-      if (levels.length === 0) {
-        alert('Please select at least one education level.');
-        return;
-      }
-      
-      // Validate email format if provided
-      if (email && !isValidEmail(email)) {
-        alert('Please enter a valid email address.');
-        return;
-      }
-      
-      try {
-        const institutionData = {
-          name: name,
-          type: type,
-          level: levels,
-          address: address,
-          principal: principal,
-          contact: contact || null,
-          email: email || null,
-          is_active: isActive,
-          updated_at: new Date()
-        };
-        
-        if (institutionId) {
-          // Update existing institution
-          await db.collection('education_institutions').doc(institutionId).update(institutionData);
-          alert('Institution updated successfully!');
-        } else {
-          // Add new institution
-          institutionData.created_at = new Date();
-          await db.collection('education_institutions').add(institutionData);
-          alert('Institution added successfully!');
-        }
-        
-        document.getElementById('addInstitutionModal').classList.remove('active');
-        loadInstitutions();
-        
-      } catch (err) {
-        alert('Error saving institution: ' + err.message);
-      }
-    };
-
-    // Email validation helper
-    function isValidEmail(email) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      return emailRegex.test(email);
-    }
-
-    // Edit Institution
-    document.getElementById('institutionsList').addEventListener('click', async (e) => {
-      if (e.target.classList.contains('edit-institution')) {
-        const institutionId = e.target.dataset.id;
-        await loadInstitutionForEditing(institutionId);
-      }
-      
-      if (e.target.classList.contains('delete-institution')) {
-        const institutionId = e.target.dataset.id;
-        await deleteInstitution(institutionId);
-      }
-    });
-
-    // Load institution data for editing
-    async function loadInstitutionForEditing(institutionId) {
-      try {
-        const doc = await db.collection('education_institutions').doc(institutionId).get();
-        if (doc.exists) {
-          const institution = doc.data();
-          
-          document.getElementById('editingInstitutionId').value = institutionId;
-          document.getElementById('institutionName').value = institution.name || '';
-          document.getElementById('institutionType').value = institution.type || '';
-          document.getElementById('institutionAddress').value = institution.address || '';
-          document.getElementById('institutionPrincipal').value = institution.principal || '';
-          document.getElementById('institutionContact').value = institution.contact || '';
-          document.getElementById('institutionEmail').value = institution.email || '';
-          document.getElementById('institutionIsActive').checked = institution.is_active !== false;
-          
-          // Set level checkboxes
-          const levels = institution.level || [];
-          const levelCheckboxes = document.querySelectorAll('input[type="checkbox"][id^="level"]');
-          levelCheckboxes.forEach(checkbox => {
-            checkbox.checked = levels.includes(checkbox.value);
-          });
-          
-          document.getElementById('institutionModalTitle').textContent = 'Edit Institution';
-          document.getElementById('institutionSubmitBtn').textContent = 'Update Institution';
-          document.getElementById('addInstitutionModal').classList.add('active');
-        }
-      } catch (err) {
-        alert('Error loading institution: ' + err.message);
-      }
-    }
-
-    // Delete Institution
-    async function deleteInstitution(institutionId) {
-      // Get institution name for confirmation
-      let institutionName = 'this institution';
-      try {
-        const doc = await db.collection('education_institutions').doc(institutionId).get();
-        if (doc.exists) {
-          institutionName = doc.data().name;
-        }
-      } catch (err) {
-        console.error('Error getting institution name:', err);
-      }
-      
-      if (confirm(`Are you sure you want to delete "${institutionName}"? This action cannot be undone.`)) {
-        try {
-          await db.collection('education_institutions').doc(institutionId).delete();
-          alert('Institution deleted successfully!');
-          loadInstitutions();
-        } catch (err) {
-          alert('Error deleting institution: ' + err.message);
-        }
-      }
-    }
-
-    // Update institution stats
-    function updateInstitutionStats(count) {
-      const statElement = document.getElementById('totalInstitutions');
-      if (statElement) {
-        statElement.textContent = count;
-      }
-    }
-
-    // ==== UPDATE ADMIN CODE ====
-    async function updateAdminCode() {
-      const newCode = document.getElementById('newAdminCode').value.trim();
-      if (!newCode) {
-        alert('Please enter a new admin code.');
-        return;
-      }
-
-      if (confirm('Change the admin access code?')) {
-        try {
-          currentAdminCode = newCode;
-          alert('Admin code updated successfully! The new code is: ' + newCode);
-          document.getElementById('newAdminCode').value = '';
-        } catch (err) {
-          alert('Error updating admin code: ' + err.message);
-        }
-      }
-    }
-
-    // ==== FILE PREVIEW ====
-    document.getElementById('annFile').onchange = function (e) {
-      const preview = document.getElementById('filePreview');
-      preview.innerHTML = '';
-
-      if (this.files && this.files[0]) {
-        const file = this.files[0];
-        if (file.type.startsWith('image/')) {
-          const img = document.createElement('img');
-          img.src = URL.createObjectURL(file);
-          img.style.maxWidth = '200px';
-          img.style.borderRadius = '8px';
-          preview.appendChild(img);
-        } else if (file.type === 'application/pdf') {
-          const link = document.createElement('div');
-          link.innerHTML = `📄 PDF: <strong>${file.name}</strong>`;
-          preview.appendChild(link);
-        }
-      }
-    };
-
-    // Focus on code input when modal loads
-    codeInput.focus();
-  </script>
+  <script src="./js/admin-dashboard.js"></script>
 </body>
 </html>

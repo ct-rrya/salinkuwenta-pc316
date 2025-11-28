@@ -586,44 +586,208 @@
             z-index: 1001;
         }
 
+        /* Password Change Styles */
+        .password-form-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .password-form {
+            padding: 1rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--treasurer);
+            outline: none;
+        }
+
+        .password-hint {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .password-strength {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .strength-meter {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .strength-weak {
+            background: var(--danger);
+            width: 25%;
+        }
+
+        .strength-medium {
+            background: var(--warning);
+            width: 50%;
+        }
+
+        .strength-good {
+            background: var(--warning);
+            width: 75%;
+        }
+
+        .strength-strong {
+            background: var(--success);
+            width: 100%;
+        }
+
+        .strength-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+            margin-top: 2rem;
+        }
+
+        .password-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .password-message.success {
+            background: #e8f5e8;
+            color: var(--success);
+            border: 1px solid #c8e6c9;
+        }
+
+        .password-message.error {
+            background: #ffebee;
+            color: var(--danger);
+            border: 1px solid #ffcdd2;
+        }
+
+        .password-message.info {
+            background: #e3f2fd;
+            color: var(--councilor);
+            border: 1px solid #bbdefb;
+        }
+
+        .password-requirements {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+        }
+
+        .password-requirements ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .password-requirements li {
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .password-requirements li.requirement-met {
+            color: var(--success);
+        }
+
+        .password-requirements li.requirement-unmet {
+            color: var(--text-light);
+        }
+
+        .password-requirements li::before {
+            content: '◯';
+            font-size: 0.75rem;
+        }
+
+        .password-requirements li.requirement-met::before {
+            content: '✓';
+            color: var(--success);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .dashboard-container {
                 grid-template-columns: 1fr;
             }
-            
+
             .sidebar {
                 transform: translateX(-100%);
                 transition: transform 0.3s ease;
                 z-index: 1000;
             }
-            
+
             .sidebar.active {
                 transform: translateX(0);
             }
-            
+
             .main-content {
                 margin-left: 0;
                 padding: 1rem;
             }
-            
+
             .menu-toggle {
                 display: block;
             }
-            
+
             .stats-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .complaints-table {
                 font-size: 0.875rem;
             }
-            
+
             .action-buttons {
                 flex-direction: column;
                 gap: 0.25rem;
             }
-            
+
             .btn {
                 padding: 0.4rem 0.8rem;
                 font-size: 0.8rem;
@@ -639,7 +803,7 @@
             <div class="logo">
                 <div class="logo-icon">B</div>
                 <div>
-                    <div style="font-weight: 700;">Barangay Portal</div>
+                    <div style="font-weight: 700;">Barangay Portalxxx</div>
                     <div style="font-size: 0.75rem; opacity: 0.8;">Management System</div>
                 </div>
             </div>
@@ -670,13 +834,22 @@
                     <span class="nav-icon">❌</span>
                     Rejected Items
                 </div>
-                <div class="nav-item" data-tab="finance">
+                <div class="nav-item" data-tab="expense-projects">
                     <span class="nav-icon">📊</span>
+                    Expense Projects
+                </div>
+                <div class="nav-item" data-tab="finance">
+                    <span class="nav-icon">📈</span>
                     Financial Overview
                 </div>
                 <div class="nav-item" data-tab="budget">
                     <span class="nav-icon">💵</span>
                     Budget Management
+                </div>
+                <!-- Add this to the nav-menu section -->
+                <div class="nav-item" data-tab="change-password">
+                    <span class="nav-icon">🔒</span>
+                    Change Password
                 </div>
             </nav>
         </div>
@@ -722,7 +895,7 @@
                 <div class="finance-card">
                     <h3>Expense Summary</h3>
                     <div class="finance-item">
-                        <span>Complaints Budget:</span>
+                        <span>Complaints Projects:</span>
                         <span class="finance-amount expense" id="expenseComplaints">₱0</span>
                     </div>
                     <div class="finance-item">
@@ -753,6 +926,17 @@
                         <strong>Projected Balance:</strong>
                         <strong class="finance-amount balance" id="projectedBalance">₱0</strong>
                     </div>
+                </div>
+            </div>
+
+            <!-- Expense Projects Section -->
+            <div id="expenseProjectsSection" class="complaints-section" style="display: none;">
+                <div class="section-header">
+                    <div class="section-title">Expense Projects - Approved Complaints</div>
+                </div>
+
+                <div id="expenseProjectsTable">
+                    <div class="loading">Loading expense projects...</div>
                 </div>
             </div>
 
@@ -800,35 +984,53 @@
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <!-- Quick Stats -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-value" id="totalFunds">₱0</div>
-                        <div class="stat-label">Total Available Funds</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="committedFunds">₱0</div>
-                        <div class="stat-label">Committed to Projects</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="usableFunds">₱0</div>
-                        <div class="stat-label">Usable Balance</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="pendingComplaintsCount">0</div>
-                        <div class="stat-label">Pending Complaints</div>
-                    </div>
+            <!-- Password Change Section -->
+            <div id="change-password" class="complaints-section" style="display: none;">
+                <div class="section-header">
+                    <div class="section-title">Change Password</div>
                 </div>
-
-                <!-- Recent Transactions -->
-                <div style="margin-top: 2rem;">
-                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Recent Financial Transactions</h3>
-                    <div id="recentTransactions">
-                        <div class="loading">Loading transactions...</div>
-                    </div>
+                
+                <div class="password-form-container">
+                    <form id="changePasswordForm" class="password-form">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" required placeholder="Enter your current password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" required placeholder="Enter new password" minlength="6">
+                            <small class="password-hint">Minimum 6 characters</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" required placeholder="Confirm new password">
+                        </div>
+                        
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-meter">
+                                <div class="strength-bar"></div>
+                            </div>
+                            <div class="strength-text"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-approve-complaint" id="changePasswordBtn">
+                                Change Password
+                            </button>
+                            <button type="button" class="btn btn-reject-complaint" id="cancelPasswordChange">
+                                Cancel
+                            </button>
+                        </div>
+                        
+                        <div id="passwordMessage" class="password-message"></div>
+                    </form>
                 </div>
             </div>
+
         </div>
     </div>
 
@@ -868,7 +1070,8 @@
                 </div>
                 <div class="form-group">
                     <label for="incomeDescription">Description</label>
-                    <textarea id="incomeDescription" class="form-control" placeholder="Describe the income source"></textarea>
+                    <textarea id="incomeDescription" class="form-control"
+                        placeholder="Describe the income source"></textarea>
                 </div>
                 <div class="form-group">
                     <label for="incomeDate">Date Received</label>
@@ -906,7 +1109,8 @@
                 </div>
                 <div class="form-group">
                     <label for="expenseDescription">Description</label>
-                    <textarea id="expenseDescription" class="form-control" placeholder="Describe the expense"></textarea>
+                    <textarea id="expenseDescription" class="form-control"
+                        placeholder="Describe the expense"></textarea>
                 </div>
                 <div class="form-group">
                     <label for="expenseDate">Date Incurred</label>
@@ -963,6 +1167,7 @@
             console.log('Treasurer Dashboard initialized');
             checkAuth();
             setupEventListeners();
+            initializePasswordChange(); // Add this line
         });
 
         function checkAuth() {
@@ -1053,7 +1258,7 @@
             });
 
             // Mobile menu toggle
-            document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.menu-toggle').addEventListener('click', function () {
                 document.querySelector('.sidebar').classList.toggle('active');
             });
         }
@@ -1070,41 +1275,59 @@
                 }
             });
 
-            // Show/hide appropriate content
+            // Hide all sections first
+            statsGrid.style.display = 'none';
+            complaintsSection.style.display = 'none';
+            budgetManagement.style.display = 'none';
+            financialOverview.style.display = 'none';
+            expenseProjectsSection.style.display = 'none';
+            
+            // Get the change password section
+            const changePasswordSection = document.getElementById('change-password');
+            if (changePasswordSection) {
+                changePasswordSection.style.display = 'none';
+            }
+
+            // Show appropriate content based on tab
             if (tab === 'home') {
-                // Show stats grid and hide other sections
                 statsGrid.style.display = 'grid';
-                complaintsSection.style.display = 'none';
-                budgetManagement.style.display = 'none';
-                financialOverview.style.display = 'none';
                 pageTitleEl.textContent = 'Treasurer Dashboard';
-                // Update stats with current data
                 updateStatsFromAllData();
-            } 
+            }
             else if (tab === 'finance') {
-                // Show financial overview
-                statsGrid.style.display = 'none';
-                complaintsSection.style.display = 'none';
-                budgetManagement.style.display = 'none';
                 financialOverview.style.display = 'grid';
                 pageTitleEl.textContent = 'Financial Overview';
-            } 
+                updateFinancialOverview();
+            }
             else if (tab === 'budget') {
-                // Show budget management
-                statsGrid.style.display = 'none';
-                complaintsSection.style.display = 'none';
                 budgetManagement.style.display = 'block';
-                financialOverview.style.display = 'none';
                 pageTitleEl.textContent = 'Budget Management';
                 showBudgetManagement();
-            } 
-            else {
-                // Show complaints table for other tabs
-                statsGrid.style.display = 'none';
-                complaintsSection.style.display = 'block';
-                budgetManagement.style.display = 'none';
-                financialOverview.style.display = 'none';
+            }
+            else if (tab === 'expense-projects') {
+                expenseProjectsSection.style.display = 'block';
+                pageTitleEl.textContent = 'Expense Projects';
+                loadExpenseProjects();
+            }
+            else if (tab === 'change-password') {
+                // Show change password section
+                if (changePasswordSection) {
+                    changePasswordSection.style.display = 'block';
+                }
+                pageTitleEl.textContent = 'Change Password';
                 
+                // Reset the form when switching to this tab
+                const changePasswordForm = document.getElementById('changePasswordForm');
+                if (changePasswordForm) {
+                    changePasswordForm.reset();
+                }
+                hidePasswordStrength();
+                hidePasswordMessage();
+            }
+            else {
+                // Show complaints table for other tabs (pending, service-requests, approved, rejected)
+                complaintsSection.style.display = 'block';
+
                 // Update table title and load appropriate content
                 const titles = {
                     'pending': 'Projects for Fund Verification',
@@ -1128,7 +1351,7 @@
                 // Load complaints for stats calculation
                 const pendingQuery = db.collection('complaints').where('budgetAssigned', '==', true);
                 const pendingSnapshot = await pendingQuery.get();
-                
+
                 const complaints = [];
                 pendingSnapshot.forEach(doc => {
                     const data = doc.data();
@@ -1147,40 +1370,145 @@
             }
         }
 
+
+        async function loadExpenseProjects() {
+            try {
+                console.log('Loading expense projects...');
+                const expenseProjectsTable = document.getElementById('expenseProjectsTable');
+                expenseProjectsTable.innerHTML = '<div class="loading">Loading expense projects...</div>';
+
+                // Load all approved complaints (treasurer approved)
+                const approvedComplaintsQuery = db.collection('complaints')
+                    .where('treasurerApproved', '==', true);
+
+                const snapshot = await approvedComplaintsQuery.get();
+
+                const expenseProjects = [];
+                let totalExpense = 0;
+
+                snapshot.forEach(doc => {
+                    const complaint = doc.data();
+                    if (complaint.budget && complaint.budget > 0) {
+                        expenseProjects.push({
+                            id: doc.id,
+                            type: complaint.complaint_type || 'General',
+                            name: complaint.title || 'No Title',
+                            budget: complaint.budget || 0,
+                            approvedDate: complaint.treasurerVerifiedAt,
+                            description: complaint.description || ''
+                        });
+                        totalExpense += complaint.budget;
+                    }
+                });
+
+                console.log('Expense projects found:', expenseProjects.length);
+                displayExpenseProjects(expenseProjects, totalExpense);
+
+            } catch (error) {
+                console.error('Error loading expense projects:', error);
+                document.getElementById('expenseProjectsTable').innerHTML =
+                    '<div class="loading">Error loading expense projects: ' + error.message + '</div>';
+            }
+        }
+
+        function displayExpenseProjects(projects, totalExpense) {
+            const expenseProjectsTable = document.getElementById('expenseProjectsTable');
+
+            if (projects.length === 0) {
+                expenseProjectsTable.innerHTML = '<div class="loading">No expense projects found</div>';
+                return;
+            }
+
+            const tableHTML = `
+        <div style="margin-bottom: 1.5rem; padding: 1rem; background: #e8f5e8; border-radius: 8px;">
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Total Expense Projects: ₱${totalExpense.toLocaleString()}</h4>
+            <p style="margin: 0; color: var(--text-light);">Total budget allocated to approved complaints</p>
+        </div>
+        <table class="complaints-table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Project Name</th>
+                    <th>Description</th>
+                    <th>Budget</th>
+                    <th>Approved Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${projects.map(project => {
+                const approvedDate = project.approvedDate ?
+                    new Date(project.approvedDate.seconds * 1000).toLocaleDateString() : 'Unknown';
+
+                return `
+                        <tr>
+                            <td>
+                                <span class="complaint-type">${project.type}</span>
+                            </td>
+                            <td>
+                                <strong>${project.name}</strong>
+                            </td>
+                            <td>
+                                ${project.description ?
+                        `<small>${project.description.substring(0, 100)}${project.description.length > 100 ? '...' : ''}</small>` :
+                        '<small>No description</small>'
+                    }
+                            </td>
+                            <td class="finance-amount expense">₱${project.budget.toLocaleString()}</td>
+                            <td>${approvedDate}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-details" onclick="viewComplaintDetails('${project.id}')">
+                                        View Details
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+            }).join('')}
+            </tbody>
+        </table>
+    `;
+
+            expenseProjectsTable.innerHTML = tableHTML;
+        }
+
         // Update the loadFinanceSummary function to include service fees
         async function loadFinanceSummary() {
             try {
                 console.log('Loading finance summary...');
-                
+
                 const now = new Date();
                 const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-                
+
                 const financeDoc = await db.collection('finance_summary').doc(currentMonth).get();
-                
+
                 if (financeDoc.exists) {
                     financeSummary = financeDoc.data();
                     console.log('Finance summary loaded:', financeSummary);
-                    
+
                     // Calculate available funds including service fees
-                    const totalIncome = (financeSummary.income_donations || 0) + 
-                                    (financeSummary.income_ira || 0) + 
-                                    (financeSummary.income_local || 0) +
-                                    (financeSummary.income_service_fees || 0);
-                    
-                    const totalExpenses = (financeSummary.expense_projects || 0) + 
-                                        (financeSummary.expense_maintenance || 0) + 
-                                        (financeSummary.expense_utilities || 0);
-                    
-                    availableFunds = totalIncome - totalExpenses;
-                    
+                    const totalIncome = (financeSummary.income_donations || 0) +
+                        (financeSummary.income_ira || 0) +
+                        (financeSummary.income_local || 0) +
+                        (financeSummary.income_service_fees || 0);
+
+                    const totalExpenses = (financeSummary.expense_projects || 0) +
+                        (financeSummary.expense_maintenance || 0) +
+                        (financeSummary.expense_utilities || 0);
+
+                    // Use the balance from the database or calculate it
+                    availableFunds = financeSummary.balance || (totalIncome - totalExpenses);
+
+                    // Update the financial overview
                     updateFinancialOverview();
-                    
+
                 } else {
                     console.log('No finance summary found for current month - creating default');
                     await createDefaultFinanceSummary(currentMonth);
-                    await loadFinanceSummary();
+                    await loadFinanceSummary(); // Recursive call to reload after creation
                 }
-                
+
             } catch (error) {
                 console.error('Error loading finance summary:', error);
                 showDebug('Error loading finance summary: ' + error.message);
@@ -1202,69 +1530,168 @@
                     created_at: firebase.firestore.FieldValue.serverTimestamp(),
                     updated_at: firebase.firestore.FieldValue.serverTimestamp()
                 };
-                
+
                 await db.collection('finance_summary').doc(month).set(defaultFinanceData);
                 console.log('Created default finance summary for', month);
-                
+
             } catch (error) {
                 console.error('Error creating finance summary:', error);
             }
         }
 
-        // Update the financial overview display to show service fees
-        function updateFinancialOverview() {
-            // Update income - ADD SERVICE FEES
-            document.getElementById('incomeDonations').textContent = `₱${(financeSummary.income_donations || 0).toLocaleString()}`;
-            document.getElementById('incomeIRA').textContent = `₱${(financeSummary.income_ira || 0).toLocaleString()}`;
-            document.getElementById('incomeLocal').textContent = `₱${(financeSummary.income_local || 0).toLocaleString()}`;
-            
-            // Add service fees row
-            const serviceFees = financeSummary.income_service_fees || 0;
-            const serviceFeesEl = document.getElementById('incomeServiceFees');
-            if (serviceFees > 0) {
-                serviceFeesEl.style.display = 'flex';
-                serviceFeesEl.innerHTML = `
-                    <span>Service Fees:</span>
-                    <span class="finance-amount income">₱${serviceFees.toLocaleString()}</span>
-                `;
-            } else {
-                serviceFeesEl.style.display = 'none';
+        // Add this function to update the financial overview display
+        async function updateFinancialOverview() {
+            try {
+                console.log('Updating financial overview...');
+
+                // Calculate total expense from approved complaints
+                const totalComplaintExpense = await calculateTotalComplaintExpense();
+
+                // Update income section (from finance_summary if available, otherwise use defaults)
+                document.getElementById('incomeDonations').textContent = `₱${(financeSummary.income_donations || 0).toLocaleString()}`;
+                document.getElementById('incomeIRA').textContent = `₱${(financeSummary.income_ira || 0).toLocaleString()}`;
+                document.getElementById('incomeLocal').textContent = `₱${(financeSummary.income_local || 0).toLocaleString()}`;
+
+                // Show/hide service fees
+                const serviceFees = financeSummary.income_service_fees || 0;
+                const incomeServiceFeesEl = document.getElementById('incomeServiceFees');
+                if (serviceFees > 0) {
+                    incomeServiceFeesEl.style.display = 'block';
+                    incomeServiceFeesEl.querySelector('.finance-amount').textContent = `₱${serviceFees.toLocaleString()}`;
+                } else {
+                    incomeServiceFeesEl.style.display = 'none';
+                }
+
+                // Calculate total income
+                const totalIncome = (financeSummary.income_donations || 0) +
+                    (financeSummary.income_ira || 0) +
+                    (financeSummary.income_local || 0) +
+                    serviceFees;
+                document.getElementById('totalIncome').textContent = `₱${totalIncome.toLocaleString()}`;
+
+                // Update expense section - Use calculated complaint expenses
+                document.getElementById('expenseComplaints').textContent = `₱${totalComplaintExpense.toLocaleString()}`;
+                document.getElementById('expenseMaintenance').textContent = `₱${(financeSummary.expense_maintenance || 0).toLocaleString()}`;
+                document.getElementById('expenseUtilities').textContent = `₱${(financeSummary.expense_utilities || 0).toLocaleString()}`;
+
+                // Calculate total expenses
+                const totalExpenses = totalComplaintExpense +
+                    (financeSummary.expense_maintenance || 0) +
+                    (financeSummary.expense_utilities || 0);
+                document.getElementById('totalExpenses').textContent = `₱${totalExpenses.toLocaleString()}`;
+
+                // Update available funds
+                availableFunds = totalIncome - totalExpenses;
+                document.getElementById('currentBalance').textContent = `₱${availableFunds.toLocaleString()}`;
+
+                // Calculate pending amount
+                const pendingAmount = await calculatePendingAmount();
+                document.getElementById('pendingAmount').textContent = `₱${pendingAmount.toLocaleString()}`;
+                document.getElementById('projectedBalance').textContent = `₱${(availableFunds - pendingAmount).toLocaleString()}`;
+
+                console.log('Financial overview updated successfully');
+                console.log('Total complaint expense:', totalComplaintExpense);
+                console.log('Available funds:', availableFunds);
+
+            } catch (error) {
+                console.error('Error updating financial overview:', error);
+                showDebug('Error updating financial overview: ' + error.message);
+            }
+        }
+
+        // Helper function to calculate total expense from approved complaints
+        async function calculateTotalComplaintExpense() {
+            try {
+                const approvedComplaintsQuery = db.collection('complaints')
+                    .where('treasurerApproved', '==', true);
+
+                const snapshot = await approvedComplaintsQuery.get();
+
+                let totalExpense = 0;
+                snapshot.forEach(doc => {
+                    const complaint = doc.data();
+                    if (complaint.budget && complaint.budget > 0) {
+                        totalExpense += complaint.budget;
+                    }
+                });
+
+                return totalExpense;
+            } catch (error) {
+                console.error('Error calculating total complaint expense:', error);
+                return 0;
+            }
+        }
+
+        // Helper function to calculate pending amount
+        async function calculatePendingAmount() {
+            try {
+                // Load pending complaints to calculate actual pending amount
+                const pendingQuery = db.collection('complaints')
+                    .where('budgetAssigned', '==', true)
+                    .where('treasurerApproved', '==', undefined);
+
+                const pendingSnapshot = await pendingQuery.get();
+
+                let totalPending = 0;
+                pendingSnapshot.forEach(doc => {
+                    const complaint = doc.data();
+                    if (complaint.treasurerApproved === undefined) {
+                        totalPending += complaint.budget || 0;
+                    }
+                });
+
+                return totalPending;
+            } catch (error) {
+                console.error('Error calculating pending amount:', error);
+                return 0;
+            }
+        }
+
+        async function approveComplaint(complaintId) {
+            if (!confirm('Are you sure you want to verify funds for this complaint? This will forward it to the Secretary for finalization.')) {
+                return;
             }
 
-            const totalIncome = (financeSummary.income_donations || 0) +
-                (financeSummary.income_ira || 0) +
-                (financeSummary.income_local || 0) +
-                serviceFees;
-            document.getElementById('totalIncome').textContent = `₱${totalIncome.toLocaleString()}`;
+            try {
+                const complaintRef = db.collection('complaints').doc(complaintId);
+                const complaintDoc = await complaintRef.get();
+                const complaint = complaintDoc.data();
 
-            // Update expenses
-            document.getElementById('expenseComplaints').textContent = `₱${(financeSummary.expense_projects || 0).toLocaleString()}`;
-            document.getElementById('expenseMaintenance').textContent = `₱${(financeSummary.expense_maintenance || 0).toLocaleString()}`;
-            document.getElementById('expenseUtilities').textContent = `₱${(financeSummary.expense_utilities || 0).toLocaleString()}`;
+                if (complaint.budget > availableFunds) {
+                    alert('Cannot approve complaint. Insufficient funds!');
+                    return;
+                }
 
-            const totalExpenses = (financeSummary.expense_projects || 0) +
-                (financeSummary.expense_maintenance || 0) +
-                (financeSummary.expense_utilities || 0);
-            document.getElementById('totalExpenses').textContent = `₱${totalExpenses.toLocaleString()}`;
+                // Update complaint status only - no finance_summary updates needed
+                await complaintRef.update({
+                    status: 'treasurer_verified',
+                    treasurerApproved: true,
+                    treasurerVerifiedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    treasurerVerifiedBy: currentUser.firestoreId,
+                    lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+                });
 
-            // Update balances
-            document.getElementById('currentBalance').textContent = `₱${availableFunds.toLocaleString()}`;
+                alert('Complaint approved successfully! Funds verified. Forwarded to Secretary for finalization.');
 
-            // Calculate pending amount (will be updated when complaints are loaded)
-            const pendingAmount = calculatePendingAmount();
-            document.getElementById('pendingAmount').textContent = `₱${pendingAmount.toLocaleString()}`;
-            document.getElementById('projectedBalance').textContent = `₱${(availableFunds - pendingAmount).toLocaleString()}`;
+                modal.classList.remove('show');
+                loadComplaints();
+                await updateFinancialOverview(); // Refresh financial overview
+
+            } catch (error) {
+                console.error('Error approving complaint:', error);
+                alert('Error approving complaint. Please try again.');
+            }
         }
 
 
         // updating diplay complaints v4
-       function displayComplaints(complaints) {
-    if (complaints.length === 0) {
-        complaintsTableEl.innerHTML = '<div class="loading">No complaints found for this tab</div>';
-        return;
-    }
+        function displayComplaints(complaints) {
+            if (complaints.length === 0) {
+                complaintsTableEl.innerHTML = '<div class="loading">No complaints found for this tab</div>';
+                return;
+            }
 
-    const tableHTML = `
+            const tableHTML = `
         <table class="complaints-table">
             <thead>
                 <tr>
@@ -1280,10 +1707,10 @@
             </thead>
             <tbody>
                 ${complaints.map(complaint => {
-                    const isSufficient = complaint.budget <= availableFunds;
-                    const shortfall = complaint.budget - availableFunds;
+                const isSufficient = complaint.budget <= availableFunds;
+                const shortfall = complaint.budget - availableFunds;
 
-                    return `
+                return `
                         <tr>
                             <td>
                                 <span class="complaint-type">${complaint.complaint_type || 'General'}</span>
@@ -1296,9 +1723,9 @@
                             <td class="finance-amount">₱${availableFunds.toLocaleString()}</td>
                             <td>
                                 ${isSufficient ?
-                                    '<span class="amount-sufficient">✓ Sufficient Funds</span>' :
-                                    `<span class="amount-insufficient">Shortfall: ₱${shortfall.toLocaleString()}</span>`
-                                }
+                        '<span class="amount-sufficient">✓ Sufficient Funds</span>' :
+                        `<span class="amount-insufficient">Shortfall: ₱${shortfall.toLocaleString()}</span>`
+                    }
                             </td>
                             <td>
                                 <span class="status-badge status-${getStatusClass(complaint)}">
@@ -1307,9 +1734,9 @@
                             </td>
                             <td>
                                 ${complaint.budgetAssigned ?
-                                    '<span style="color: var(--success);">✓ Budget Assigned</span>' :
-                                    '<span style="color: var(--warning);">Pending</span>'
-                                }
+                        '<span style="color: var(--success);">✓ Budget Assigned</span>' :
+                        '<span style="color: var(--warning);">Pending</span>'
+                    }
                             </td>
                             <td>
                                 <div class="action-buttons">
@@ -1330,115 +1757,115 @@
                             </td>
                         </tr>
                     `;
-                }).join('')}
+            }).join('')}
             </tbody>
         </table>
     `;
 
-    complaintsTableEl.innerHTML = tableHTML;
-}
-
-        async function loadComplaints() {
-    try {
-        console.log('Loading complaints for tab:', currentTab);
-        complaintsTableEl.innerHTML = '<div class="loading">Loading items...</div>';
-
-        let items = [];
-
-        switch (currentTab) {
-            case 'pending':
-                // Load pending complaints
-                const pendingQuery = db.collection('complaints')
-                    .where('budgetAssigned', '==', true);
-                const pendingSnapshot = await pendingQuery.get();
-
-                pendingSnapshot.forEach(doc => {
-                    const data = doc.data();
-                    if (data.treasurerApproved === undefined) {
-                        items.push({
-                            id: doc.id,
-                            type: 'complaint',
-                            ...data
-                        });
-                    }
-                });
-                break;
-
-            case 'approved':
-                // Load approved complaints
-                const approvedComplaintsQuery = db.collection('complaints')
-                    .where('treasurerApproved', '==', true);
-                const approvedComplaintsSnapshot = await approvedComplaintsQuery.get();
-                approvedComplaintsSnapshot.forEach(doc => {
-                    const data = doc.data();
-                    items.push({
-                        id: doc.id,
-                        type: 'complaint',
-                        ...data
-                    });
-                });
-
-                // Load approved service requests
-                const approvedServicesQuery = db.collection('service_requests')
-                    .where('treasurer_approved', '==', true);
-                const approvedServicesSnapshot = await approvedServicesQuery.get();
-                approvedServicesSnapshot.forEach(doc => {
-                    const data = doc.data();
-                    items.push({
-                        id: doc.id,
-                        type: 'service_request',
-                        ...data
-                    });
-                });
-                break;
-
-            case 'rejected':
-                // Load rejected complaints
-                const rejectedComplaintsQuery = db.collection('complaints')
-                    .where('treasurerApproved', '==', false);
-                const rejectedComplaintsSnapshot = await rejectedComplaintsQuery.get();
-                rejectedComplaintsSnapshot.forEach(doc => {
-                    const data = doc.data();
-                    items.push({
-                        id: doc.id,
-                        type: 'complaint',
-                        ...data
-                    });
-                });
-
-                // Load rejected service requests
-                const rejectedServicesQuery = db.collection('service_requests')
-                    .where('treasurer_approved', '==', false);
-                const rejectedServicesSnapshot = await rejectedServicesQuery.get();
-                rejectedServicesSnapshot.forEach(doc => {
-                    const data = doc.data();
-                    items.push({
-                        id: doc.id,
-                        type: 'service_request',
-                        ...data
-                    });
-                });
-                break;
+            complaintsTableEl.innerHTML = tableHTML;
         }
 
-        console.log('Items found for tab', currentTab + ':', items.length);
-        displayMixedItems(items);
-        updateStats(items);
+        async function loadComplaints() {
+            try {
+                console.log('Loading complaints for tab:', currentTab);
+                complaintsTableEl.innerHTML = '<div class="loading">Loading items...</div>';
 
-    } catch (error) {
-        console.error('Error loading items:', error);
-        complaintsTableEl.innerHTML = '<div class="loading">Error loading items: ' + error.message + '</div>';
-        showDebug('Error loading items: ' + error.message);
-    }
-}
+                let items = [];
+
+                switch (currentTab) {
+                    case 'pending':
+                        // Load pending complaints
+                        const pendingQuery = db.collection('complaints')
+                            .where('budgetAssigned', '==', true);
+                        const pendingSnapshot = await pendingQuery.get();
+
+                        pendingSnapshot.forEach(doc => {
+                            const data = doc.data();
+                            if (data.treasurerApproved === undefined) {
+                                items.push({
+                                    id: doc.id,
+                                    type: 'complaint',
+                                    ...data
+                                });
+                            }
+                        });
+                        break;
+
+                    case 'approved':
+                        // Load approved complaints
+                        const approvedComplaintsQuery = db.collection('complaints')
+                            .where('treasurerApproved', '==', true);
+                        const approvedComplaintsSnapshot = await approvedComplaintsQuery.get();
+                        approvedComplaintsSnapshot.forEach(doc => {
+                            const data = doc.data();
+                            items.push({
+                                id: doc.id,
+                                type: 'complaint',
+                                ...data
+                            });
+                        });
+
+                        // Load approved service requests
+                        const approvedServicesQuery = db.collection('service_requests')
+                            .where('treasurer_approved', '==', true);
+                        const approvedServicesSnapshot = await approvedServicesQuery.get();
+                        approvedServicesSnapshot.forEach(doc => {
+                            const data = doc.data();
+                            items.push({
+                                id: doc.id,
+                                type: 'service_request',
+                                ...data
+                            });
+                        });
+                        break;
+
+                    case 'rejected':
+                        // Load rejected complaints
+                        const rejectedComplaintsQuery = db.collection('complaints')
+                            .where('treasurerApproved', '==', false);
+                        const rejectedComplaintsSnapshot = await rejectedComplaintsQuery.get();
+                        rejectedComplaintsSnapshot.forEach(doc => {
+                            const data = doc.data();
+                            items.push({
+                                id: doc.id,
+                                type: 'complaint',
+                                ...data
+                            });
+                        });
+
+                        // Load rejected service requests
+                        const rejectedServicesQuery = db.collection('service_requests')
+                            .where('treasurer_approved', '==', false);
+                        const rejectedServicesSnapshot = await rejectedServicesQuery.get();
+                        rejectedServicesSnapshot.forEach(doc => {
+                            const data = doc.data();
+                            items.push({
+                                id: doc.id,
+                                type: 'service_request',
+                                ...data
+                            });
+                        });
+                        break;
+                }
+
+                console.log('Items found for tab', currentTab + ':', items.length);
+                displayMixedItems(items);
+                updateStats(items);
+
+            } catch (error) {
+                console.error('Error loading items:', error);
+                complaintsTableEl.innerHTML = '<div class="loading">Error loading items: ' + error.message + '</div>';
+                showDebug('Error loading items: ' + error.message);
+            }
+        }
 
         function displayMixedItems(items) {
-    if (items.length === 0) {
-        complaintsTableEl.innerHTML = '<div class="loading">No items found for this tab</div>';
-        return;
-    }
+            if (items.length === 0) {
+                complaintsTableEl.innerHTML = '<div class="loading">No items found for this tab</div>';
+                return;
+            }
 
-    const tableHTML = `
+            const tableHTML = `
         <table class="complaints-table">
             <thead>
                 <tr>
@@ -1453,24 +1880,24 @@
             </thead>
             <tbody>
                 ${items.map(item => {
-                    if (item.type === 'complaint') {
-                        return renderComplaintRow(item);
-                    } else if (item.type === 'service_request') {
-                        return renderServiceRequestRow(item);
-                    }
-                    return '';
-                }).join('')}
+                if (item.type === 'complaint') {
+                    return renderComplaintRow(item);
+                } else if (item.type === 'service_request') {
+                    return renderServiceRequestRow(item);
+                }
+                return '';
+            }).join('')}
             </tbody>
         </table>
     `;
 
-    complaintsTableEl.innerHTML = tableHTML;
-}
+            complaintsTableEl.innerHTML = tableHTML;
+        }
 
         function renderComplaintRow(complaint) {
             const processedDate = complaint.treasurerVerifiedAt || complaint.rejectedAt;
             const dateText = processedDate ? new Date(processedDate.seconds * 1000).toLocaleDateString() : 'Unknown';
-            
+
             return `
                 <tr>
                     <td>
@@ -1507,7 +1934,7 @@
             const isFreeService = serviceRequest.fee === 0;
             const processedDate = serviceRequest.treasurer_approved_at || serviceRequest.payment_rejected_at;
             const dateText = processedDate ? new Date(processedDate.seconds * 1000).toLocaleDateString() : 'Unknown';
-            
+
             return `
                 <tr>
                     <td>
@@ -1561,48 +1988,48 @@
         }
 
         function updateStats(items) {
-    // For pending count, we need to calculate it differently since we filter in JavaScript
-    const pendingComplaints = items.filter(item => 
-        item.type === 'complaint' && 
-        item.budgetAssigned && 
-        item.treasurerApproved === undefined
-    ).length;
-    
-    const approvedComplaints = items.filter(item => 
-        item.type === 'complaint' && 
-        item.treasurerApproved === true
-    ).length;
-    
-    const rejectedComplaints = items.filter(item => 
-        item.type === 'complaint' && 
-        item.treasurerApproved === false
-    ).length;
-    
-    const approvedServices = items.filter(item => 
-        item.type === 'service_request' && 
-        item.treasurer_approved === true
-    ).length;
-    
-    const rejectedServices = items.filter(item => 
-        item.type === 'service_request' && 
-        item.treasurer_approved === false
-    ).length;
+            // For pending count, we need to calculate it differently since we filter in JavaScript
+            const pendingComplaints = items.filter(item =>
+                item.type === 'complaint' &&
+                item.budgetAssigned &&
+                item.treasurerApproved === undefined
+            ).length;
 
-    // Update the stats display
-    document.getElementById('pendingCount').textContent = pendingComplaints;
-    document.getElementById('approvedCount').textContent = approvedComplaints + approvedServices;
-    document.getElementById('rejectedCount').textContent = rejectedComplaints + rejectedServices;
-    
-    const insufficientCount = items.filter(item => 
-        item.type === 'complaint' && 
-        item.budget > availableFunds
-    ).length;
-    document.getElementById('insufficientCount').textContent = insufficientCount;
+            const approvedComplaints = items.filter(item =>
+                item.type === 'complaint' &&
+                item.treasurerApproved === true
+            ).length;
 
-    const pendingAmount = calculatePendingAmount(items);
-    document.getElementById('pendingAmount').textContent = `₱${pendingAmount.toLocaleString()}`;
-    document.getElementById('projectedBalance').textContent = `₱${(availableFunds - pendingAmount).toLocaleString()}`;
-}
+            const rejectedComplaints = items.filter(item =>
+                item.type === 'complaint' &&
+                item.treasurerApproved === false
+            ).length;
+
+            const approvedServices = items.filter(item =>
+                item.type === 'service_request' &&
+                item.treasurer_approved === true
+            ).length;
+
+            const rejectedServices = items.filter(item =>
+                item.type === 'service_request' &&
+                item.treasurer_approved === false
+            ).length;
+
+            // Update the stats display
+            document.getElementById('pendingCount').textContent = pendingComplaints;
+            document.getElementById('approvedCount').textContent = approvedComplaints + approvedServices;
+            document.getElementById('rejectedCount').textContent = rejectedComplaints + rejectedServices;
+
+            const insufficientCount = items.filter(item =>
+                item.type === 'complaint' &&
+                item.budget > availableFunds
+            ).length;
+            document.getElementById('insufficientCount').textContent = insufficientCount;
+
+            const pendingAmount = calculatePendingAmount(items);
+            document.getElementById('pendingAmount').textContent = `₱${pendingAmount.toLocaleString()}`;
+            document.getElementById('projectedBalance').textContent = `₱${(availableFunds - pendingAmount).toLocaleString()}`;
+        }
 
 
         function calculatePendingAmount(complaints = []) {
@@ -1622,90 +2049,94 @@
 
                     modalTitle.textContent = 'Fund Verification - ' + (complaint.title || 'Complaint');
 
+                    // In the viewComplaintDetails function, update the finance summary section:
                     const detailsHTML = `
-                        <h3>${complaint.title || 'Complaint'}</h3>
-                        <div style="margin: 1.5rem 0;">
-                            <p><strong>Type:</strong> ${complaint.complaint_type || 'General'}</p>
-                            <p><strong>Description:</strong> ${complaint.description || 'No description'}</p>
-                            <p><strong>Location:</strong> ${complaint.location_text || 'Not specified'}</p>
-                            <p><strong>Status:</strong> ${getStatusText(complaint)}</p>
-                            <p><strong>Submitted:</strong> ${complaint.submitted_at ? new Date(complaint.submitted_at.seconds * 1000).toLocaleDateString() : 'Unknown'}</p>
-                        </div>
+    <h3>${complaint.title || 'Complaint'}</h3>
+    <div style="margin: 1.5rem 0;">
+        <p><strong>Type:</strong> ${complaint.complaint_type || 'General'}</p>
+        <p><strong>Description:</strong> ${complaint.description || 'No description'}</p>
+        <p><strong>Location:</strong> ${complaint.location_text || 'Not specified'}</p>
+        <p><strong>Status:</strong> ${getStatusText(complaint)}</p>
+        <p><strong>Submitted:</strong> ${complaint.submitted_at ? new Date(complaint.submitted_at.seconds * 1000).toLocaleDateString() : 'Unknown'}</p>
+    </div>
 
-                        ${complaint.budgetBreakdown ? `
-                            <div class="budget-breakdown">
-                                <h4>Budget Breakdown</h4>
-                                <p>${complaint.budgetBreakdown}</p>
-                            </div>
-                        ` : ''}
+    ${complaint.budgetBreakdown ? `
+        <div class="budget-breakdown">
+            <h4>Budget Breakdown</h4>
+            <p>${complaint.budgetBreakdown}</p>
+        </div>
+    ` : ''}
 
-                        ${complaint.projectTimeline ? `
-                            <div class="timeline-info">
-                                <h4>Project Timeline</h4>
-                                <p><strong>Estimated Duration:</strong> ${complaint.projectTimeline}</p>
-                            </div>
-                        ` : ''}
+    ${complaint.projectTimeline ? `
+        <div class="timeline-info">
+            <h4>Project Timeline</h4>
+            <p><strong>Estimated Duration:</strong> ${complaint.projectTimeline}</p>
+        </div>
+    ` : ''}
 
-                        <div class="fund-comparison ${isSufficient ? 'fund-sufficient' : 'fund-insufficient'}">
-                            <h4>Fund Availability Check</h4>
-                            <div class="fund-item">
-                                <span>Complaint Budget:</span>
-                                <strong>₱${(complaint.budget || 0).toLocaleString()}</strong>
-                            </div>
-                            <div class="fund-item">
-                                <span>Available Funds:</span>
-                                <strong>₱${availableFunds.toLocaleString()}</strong>
-                            </div>
-                            <div class="fund-item" style="border-top: 2px solid #ddd; padding-top: 0.5rem;">
-                                <strong>Status:</strong>
-                                <strong style="color: ${isSufficient ? 'var(--success)' : 'var(--danger)'}">
-                                    ${isSufficient ? 'Sufficient Funds' : 'Insufficient Funds'}
-                                </strong>
-                            </div>
-                            ${!isSufficient ? `
-                                <div class="shortfall-warning">
-                                    ⚠️ Shortfall: ₱${shortfall.toLocaleString()}<br>
-                                    <small>Cannot approve complaint due to insufficient funds.</small>
-                                </div>
-                            ` : ''}
-                        </div>
+    <div class="fund-comparison ${isSufficient ? 'fund-sufficient' : 'fund-insufficient'}">
+        <h4>Fund Availability Check</h4>
+        <div class="fund-item">
+            <span>Complaint Budget:</span>
+            <strong>₱${(complaint.budget || 0).toLocaleString()}</strong>
+        </div>
+        <div class="fund-item">
+            <span>Available Funds:</span>
+            <strong>₱${availableFunds.toLocaleString()}</strong>
+        </div>
+        <div class="fund-item" style="border-top: 2px solid #ddd; padding-top: 0.5rem;">
+            <strong>Status:</strong>
+            <strong style="color: ${isSufficient ? 'var(--success)' : 'var(--danger)'}">
+                ${isSufficient ? 'Sufficient Funds' : 'Insufficient Funds'}
+            </strong>
+        </div>
+        ${!isSufficient ? `
+            <div class="shortfall-warning">
+                ⚠️ Shortfall: ₱${shortfall.toLocaleString()}<br>
+                <small>Cannot approve complaint due to insufficient funds.</small>
+            </div>
+        ` : ''}
+    </div>
 
-                        ${complaint.captainEsig ? `
-                            <div style="margin: 1rem 0; padding: 1rem; background: #e8f5e8; border-radius: 8px;">
-                                <strong>✓ Captain Approved</strong>
-                                <br><small>E-signature applied on: ${complaint.captainApprovedAt ? new Date(complaint.captainApprovedAt.seconds * 1000).toLocaleDateString() : 'Unknown'}</small>
-                            </div>
-                        ` : ''}
+    ${complaint.captainEsig ? `
+        <div style="margin: 1rem 0; padding: 1rem; background: #e8f5e8; border-radius: 8px;">
+            <strong>✓ Captain Approved</strong>
+            <br><small>E-signature applied on: ${complaint.captainApprovedAt ? new Date(complaint.captainApprovedAt.seconds * 1000).toLocaleDateString() : 'Unknown'}</small>
+        </div>
+    ` : ''}
 
-                        <div class="finance-summary">
-                            <h4>Current Financial Position</h4>
-                            <div class="summary-grid">
-                                <div class="summary-card summary-income">
-                                    <strong>Total Income</strong>
-                                    <div style="font-size: 1.5rem; color: var(--success); margin-top: 0.5rem;">
-                                        ₱${((financeSummary.income_donations || 0) + (financeSummary.income_ira || 0) + (financeSummary.income_local || 0)).toLocaleString()}
-                                    </div>
-                                </div>
-                                <div class="summary-card summary-expense">
-                                    <strong>Total Expenses</strong>
-                                    <div style="font-size: 1.5rem; color: var(--danger); margin-top: 0.5rem;">
-                                        ₱${((financeSummary.expense_projects || 0) + (financeSummary.expense_maintenance || 0) + (financeSummary.expense_utilities || 0)).toLocaleString()}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+    <div class="finance-summary">
+        <h4>Current Financial Position</h4>
+        <div class="summary-grid">
+            <div class="summary-card summary-income">
+                <strong>Total Income</strong>
+                <div style="font-size: 1.5rem; color: var(--success); margin-top: 0.5rem;">
+                    ₱${((financeSummary.income_donations || 0) + (financeSummary.income_ira || 0) + (financeSummary.income_local || 0) + (financeSummary.income_service_fees || 0)).toLocaleString()}
+                </div>
+            </div>
+            <div class="summary-card summary-expense">
+                <strong>Total Expenses</strong>
+                <div style="font-size: 1.5rem; color: var(--danger); margin-top: 0.5rem;">
+                    ₱${((financeSummary.expense_projects || 0) + (financeSummary.expense_maintenance || 0) + (financeSummary.expense_utilities || 0)).toLocaleString()}
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; padding: 1rem; background: var(--background); border-radius: 8px;">
+            <strong>Current Balance: ₱${availableFunds.toLocaleString()}</strong>
+        </div>
+    </div>
 
-                        ${complaint.status === 'captain_approved' ? `
-                            <div class="approval-actions" style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #eee; display: flex; gap: 1rem; justify-content: flex-end;">
-                                <button class="btn btn-reject" onclick="rejectComplaint('${complaintId}')">
-                                    Reject Complaint
-                                </button>
-                                <button class="btn btn-approve" onclick="approveComplaint('${complaintId}')" ${!isSufficient ? 'disabled' : ''}>
-                                    ${isSufficient ? 'Verify Funds' : 'Insufficient Funds'}
-                                </button>
-                            </div>
-                        ` : ''}
-                    `;
+    ${complaint.status === 'captain_approved' ? `
+        <div class="approval-actions" style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #eee; display: flex; gap: 1rem; justify-content: flex-end;">
+            <button class="btn btn-reject" onclick="rejectComplaint('${complaintId}')">
+                Reject Complaint
+            </button>
+            <button class="btn btn-approve" onclick="approveComplaint('${complaintId}')" ${!isSufficient ? 'disabled' : ''}>
+                ${isSufficient ? 'Verify Funds' : 'Insufficient Funds'}
+            </button>
+        </div>
+    ` : ''}
+`;
 
                     modalContent.innerHTML = detailsHTML;
                     modal.classList.add('show');
@@ -1717,7 +2148,7 @@
         }
 
         async function approveComplaint(complaintId) {
-            if (!confirm('Are you sure you want to verify funds for this complaint? This will forward it to the Secretary for finalization.')) {
+            if (!confirm('Are you sure you want to verify funds for this complaint? This will forward it to the Secretary for finalization and add the budget to expenses.')) {
                 return;
             }
 
@@ -1731,6 +2162,40 @@
                     return;
                 }
 
+                // Get current month for finance tracking
+                const now = new Date();
+                const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+
+                // Update finance summary - ADD BUDGET TO EXPENSES
+                const financeRef = db.collection('finance_summary').doc(currentMonth);
+                const financeDoc = await financeRef.get();
+
+                if (financeDoc.exists) {
+                    const financeData = financeDoc.data();
+                    const currentProjectExpenses = financeData.expense_projects || 0;
+                    const newProjectExpenses = currentProjectExpenses + (complaint.budget || 0);
+                    const newBalance = (financeData.balance || 0) - (complaint.budget || 0);
+
+                    await financeRef.update({
+                        expense_projects: newProjectExpenses,
+                        balance: newBalance,
+                        updated_at: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+
+                // Record financial transaction for the expense
+                await db.collection('financial_transactions').add({
+                    type: 'expense',
+                    category: 'project_complaint',
+                    amount: complaint.budget || 0,
+                    description: `Complaint: ${complaint.title || 'No Title'} - ${complaint.complaint_type || 'General'}`,
+                    complaint_id: complaintId,
+                    recorded_by: currentUser.firestoreId,
+                    recorded_at: firebase.firestore.FieldValue.serverTimestamp(),
+                    month: currentMonth
+                });
+
+                // Update complaint status
                 await complaintRef.update({
                     status: 'treasurer_verified',
                     treasurerApproved: true,
@@ -1739,10 +2204,11 @@
                     lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
-                alert('Complaint approved successfully! Funds verified. Forwarded to Secretary for finalization.');
+                alert('Complaint approved successfully! Funds verified and budget added to expenses. Forwarded to Secretary for finalization.');
 
                 modal.classList.remove('show');
                 loadComplaints();
+                await loadFinanceSummary(); // Reload finance data to reflect changes
 
             } catch (error) {
                 console.error('Error approving complaint:', error);
@@ -1794,38 +2260,39 @@
         async function loadBudgetData() {
             try {
                 console.log('Loading budget data...');
-                
-                // Load finance summary
-                await loadFinanceSummary();
-                
-                // Load pending complaints for commitment calculation
-                const pendingComplaintsQuery = db.collection('complaints')
-                    .where('budgetAssigned', '==', true)
-                    .where('treasurerApproved', '==', undefined);
-                const pendingSnapshot = await pendingComplaintsQuery.get();
-                
-                let committedFunds = 0;
-                const pendingComplaints = [];
-                
-                pendingSnapshot.forEach(doc => {
-                    const complaint = doc.data();
-                    if (complaint.treasurerApproved === undefined) {
-                        committedFunds += complaint.budget || 0;
-                        pendingComplaints.push({
-                            id: doc.id,
-                            ...complaint
-                        });
-                    }
-                });
 
-                // Update budget display
-                updateBudgetDisplay(committedFunds, pendingComplaints.length);
-                
-                // Load recent transactions
-                await loadRecentTransactions();
-                
+                // Load finance summary first
+                await loadFinanceSummary();
+
+                // Load pending complaints for commitment calculation with proper error handling
+                let committedFunds = 0;
+                let pendingComplaints = [];
+
+                try {
+                    const pendingComplaintsQuery = db.collection('complaints')
+                        .where('budgetAssigned', '==', true);
+
+                    const pendingSnapshot = await pendingComplaintsQuery.get();
+
+                    pendingSnapshot.forEach(doc => {
+                        const complaint = doc.data();
+                        // Check if treasurerApproved is undefined (not false)
+                        if (complaint.treasurerApproved === undefined) {
+                            committedFunds += complaint.budget || 0;
+                            pendingComplaints.push({
+                                id: doc.id,
+                                ...complaint
+                            });
+                        }
+                    });
+                } catch (queryError) {
+                    console.error('Error querying pending complaints:', queryError);
+                    // Continue with committedFunds = 0 if query fails
+                }
+
             } catch (error) {
                 console.error('Error loading budget data:', error);
+                showDebug('Error loading budget data: ' + error.message);
             }
         }
 
@@ -1833,82 +2300,33 @@
             const totalFunds = financeSummary.balance || 0;
             const usableFunds = totalFunds - committedFunds;
             
-            // Update quick stats
-            document.getElementById('totalFunds').textContent = `₱${totalFunds.toLocaleString()}`;
-            document.getElementById('committedFunds').textContent = `₱${committedFunds.toLocaleString()}`;
-            document.getElementById('usableFunds').textContent = `₱${usableFunds.toLocaleString()}`;
-            document.getElementById('pendingComplaintsCount').textContent = pendingCount;
-            
             // Update income breakdown
             document.getElementById('incomeDonationsDisplay').textContent = `₱${(financeSummary.income_donations || 0).toLocaleString()}`;
             document.getElementById('incomeIRADisplay').textContent = `₱${(financeSummary.income_ira || 0).toLocaleString()}`;
             document.getElementById('incomeLocalDisplay').textContent = `₱${(financeSummary.income_local || 0).toLocaleString()}`;
-            
-            const totalIncome = (financeSummary.income_donations || 0) + 
-                            (financeSummary.income_ira || 0) + 
-                            (financeSummary.income_local || 0);
+
+            const totalIncome = (financeSummary.income_donations || 0) +
+                (financeSummary.income_ira || 0) +
+                (financeSummary.income_local || 0);
             document.getElementById('totalIncomeDisplay').textContent = `₱${totalIncome.toLocaleString()}`;
-            
+
             // Update expense breakdown
             document.getElementById('expenseProjectsDisplay').textContent = `₱${(financeSummary.expense_projects || 0).toLocaleString()}`;
             document.getElementById('expenseMaintenanceDisplay').textContent = `₱${(financeSummary.expense_maintenance || 0).toLocaleString()}`;
             document.getElementById('expenseUtilitiesDisplay').textContent = `₱${(financeSummary.expense_utilities || 0).toLocaleString()}`;
-            
-            const totalExpenses = (financeSummary.expense_projects || 0) + 
-                                (financeSummary.expense_maintenance || 0) + 
-                                (financeSummary.expense_utilities || 0);
+
+            const totalExpenses = (financeSummary.expense_projects || 0) +
+                (financeSummary.expense_maintenance || 0) +
+                (financeSummary.expense_utilities || 0);
             document.getElementById('totalExpensesDisplay').textContent = `₱${totalExpenses.toLocaleString()}`;
-            
+
             // Update fund allocation
             document.getElementById('currentBalanceDisplay').textContent = `₱${totalFunds.toLocaleString()}`;
             document.getElementById('pendingComplaintsAmount').textContent = `₱${committedFunds.toLocaleString()}`;
             document.getElementById('availableForProjects').textContent = `₱${usableFunds.toLocaleString()}`;
         }
 
-        async function loadRecentTransactions() {
-            try {
-                const transactionsList = document.getElementById('recentTransactions');
-                transactionsList.innerHTML = '<div class="loading">Loading transactions...</div>';
-                
-                // Get recent transactions (last 10)
-                const transactionsQuery = db.collection('financial_transactions')
-                    .orderBy('recorded_at', 'desc')
-                    .limit(10);
-                
-                const snapshot = await transactionsQuery.get();
-                
-                if (snapshot.empty) {
-                    transactionsList.innerHTML = '<p>No transactions recorded yet.</p>';
-                    return;
-                }
-                
-                let transactionsHTML = '<table class="complaints-table"><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead><tbody>';
-                
-                snapshot.forEach(doc => {
-                    const transaction = doc.data();
-                    const date = transaction.recorded_at ? new Date(transaction.recorded_at.seconds * 1000).toLocaleDateString() : 'Unknown';
-                    const amountClass = transaction.type === 'income' ? 'income' : 'expense';
-                    const amountSign = transaction.type === 'income' ? '+' : '-';
-                    
-                    transactionsHTML += `
-                        <tr>
-                            <td>${date}</td>
-                            <td><span class="status-badge ${transaction.type === 'income' ? 'status-approved' : 'status-rejected'}">${transaction.type}</span></td>
-                            <td>${transaction.description || 'No description'}</td>
-                            <td class="finance-amount ${amountClass}">${amountSign}₱${(transaction.amount || 0).toLocaleString()}</td>
-                        </tr>
-                    `;
-                });
-                
-                transactionsHTML += '</tbody></table>';
-                transactionsList.innerHTML = transactionsHTML;
-                
-            } catch (error) {
-                console.error('Error loading transactions:', error);
-                document.getElementById('recentTransactions').innerHTML = '<p>Error loading transactions.</p>';
-            }
-        }
-
+       
         // Modal Functions
         function showAddIncomeModal() {
             document.getElementById('incomeDate').value = new Date().toISOString().split('T')[0];
@@ -1950,7 +2368,7 @@
                 const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
                 const financeRef = db.collection('finance_summary').doc(currentMonth);
                 const financeDoc = await financeRef.get();
-                
+
                 let financeData;
                 if (!financeDoc.exists) {
                     // Create finance summary if it doesn't exist
@@ -1984,10 +2402,10 @@
                 });
 
                 alert(`Income of ₱${amount.toLocaleString()} recorded successfully!`);
-                
+
                 closeAddIncomeModal();
                 await loadBudgetData(); // Reload data
-                
+
             } catch (error) {
                 console.error('Error adding income:', error);
                 alert('Error adding income. Please try again.');
@@ -2010,7 +2428,7 @@
                 const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
                 const financeRef = db.collection('finance_summary').doc(currentMonth);
                 const financeDoc = await financeRef.get();
-                
+
                 let financeData;
                 if (!financeDoc.exists) {
                     // Create finance summary if it doesn't exist
@@ -2044,10 +2462,10 @@
                 });
 
                 alert(`Expense of ₱${amount.toLocaleString()} recorded successfully!`);
-                
+
                 closeAddExpenseModal();
                 await loadBudgetData(); // Reload data
-                
+
             } catch (error) {
                 console.error('Error adding expense:', error);
                 alert('Error adding expense. Please try again.');
@@ -2071,44 +2489,44 @@
         }
 
         // UPDATED Function to load service requests with proper filtering
-async function loadServiceRequests() {
-    try {
-        console.log('Loading service requests for verification...');
-        complaintsTableEl.innerHTML = '<div class="loading">Loading service requests...</div>';
+        async function loadServiceRequests() {
+            try {
+                console.log('Loading service requests for verification...');
+                complaintsTableEl.innerHTML = '<div class="loading">Loading service requests...</div>';
 
-        let serviceRequests = [];
+                let serviceRequests = [];
 
-        // Get service requests that are either pending payment verification OR payment verified but not approved
-        const serviceRequestsQuery = db.collection('service_requests')
-            .where('status', 'in', ['pending_payment_verification', 'pending', 'processing']);
-        
-        const snapshot = await serviceRequestsQuery.get();
-        
-        snapshot.forEach(doc => {
-            const request = doc.data();
-            serviceRequests.push({
-                id: doc.id,
-                ...request
-            });
-        });
+                // Get service requests that are either pending payment verification OR payment verified but not approved
+                const serviceRequestsQuery = db.collection('service_requests')
+                    .where('status', 'in', ['pending_payment_verification', 'pending', 'processing']);
 
-        console.log('Service requests found:', serviceRequests.length);
-        displayServiceRequests(serviceRequests);
+                const snapshot = await serviceRequestsQuery.get();
 
-    } catch (error) {
-        console.error('Error loading service requests:', error);
-        complaintsTableEl.innerHTML = '<div class="loading">Error loading service requests: ' + error.message + '</div>';
-    }
-}
+                snapshot.forEach(doc => {
+                    const request = doc.data();
+                    serviceRequests.push({
+                        id: doc.id,
+                        ...request
+                    });
+                });
+
+                console.log('Service requests found:', serviceRequests.length);
+                displayServiceRequests(serviceRequests);
+
+            } catch (error) {
+                console.error('Error loading service requests:', error);
+                complaintsTableEl.innerHTML = '<div class="loading">Error loading service requests: ' + error.message + '</div>';
+            }
+        }
 
         // UPDATED Function to display service requests - Add PDF indicator
-function displayServiceRequests(requests) {
-    if (requests.length === 0) {
-        complaintsTableEl.innerHTML = '<div class="loading">No service requests pending verification</div>';
-        return;
-    }
+        function displayServiceRequests(requests) {
+            if (requests.length === 0) {
+                complaintsTableEl.innerHTML = '<div class="loading">No service requests pending verification</div>';
+                return;
+            }
 
-    const tableHTML = `
+            const tableHTML = `
         <table class="complaints-table">
             <thead>
                 <tr>
@@ -2124,49 +2542,49 @@ function displayServiceRequests(requests) {
             </thead>
             <tbody>
                 ${requests.map(request => {
-                    const paymentVerified = request.payment_verified;
-                    const serviceApproved = request.treasurer_approved;
-                    const isFreeService = request.fee === 0;
-                    const hasRecommendationLetter = request.recommendation_letter;
-                    
-                    let paymentStatus = '';
-                    let serviceStatus = '';
-                    let recommendationStatus = '';
-                    let actions = '';
-                    
-                    // Determine payment status
-                    if (isFreeService) {
-                        paymentStatus = '<span class="status-badge status-approved">Free Service</span>';
-                    } else if (paymentVerified) {
-                        paymentStatus = '<span class="status-badge status-approved">Payment Verified</span>';
-                    } else {
-                        paymentStatus = '<span class="status-badge status-pending">Pending Verification</span>';
-                    }
-                    
-                    // Determine service status
-                    if (serviceApproved === true) {
-                        serviceStatus = '<span class="status-badge status-approved">Approved</span>';
-                    } else if (serviceApproved === false) {
-                        serviceStatus = '<span class="status-badge status-rejected">Rejected</span>';
-                    } else {
-                        serviceStatus = '<span class="status-badge status-pending">Pending Approval</span>';
-                    }
-                    
-                    // Determine recommendation letter status
-                    if (hasRecommendationLetter) {
-                        recommendationStatus = `
+                const paymentVerified = request.payment_verified;
+                const serviceApproved = request.treasurer_approved;
+                const isFreeService = request.fee === 0;
+                const hasRecommendationLetter = request.recommendation_letter;
+
+                let paymentStatus = '';
+                let serviceStatus = '';
+                let recommendationStatus = '';
+                let actions = '';
+
+                // Determine payment status
+                if (isFreeService) {
+                    paymentStatus = '<span class="status-badge status-approved">Free Service</span>';
+                } else if (paymentVerified) {
+                    paymentStatus = '<span class="status-badge status-approved">Payment Verified</span>';
+                } else {
+                    paymentStatus = '<span class="status-badge status-pending">Pending Verification</span>';
+                }
+
+                // Determine service status
+                if (serviceApproved === true) {
+                    serviceStatus = '<span class="status-badge status-approved">Approved</span>';
+                } else if (serviceApproved === false) {
+                    serviceStatus = '<span class="status-badge status-rejected">Rejected</span>';
+                } else {
+                    serviceStatus = '<span class="status-badge status-pending">Pending Approval</span>';
+                }
+
+                // Determine recommendation letter status
+                if (hasRecommendationLetter) {
+                    recommendationStatus = `
                             <span class="status-badge status-approved" style="cursor: pointer;" onclick="viewUploadedPdf('${request.id}')">
                                 <i class="fas fa-file-pdf"></i> Uploaded
                             </span>
                         `;
-                    } else {
-                        recommendationStatus = '<span class="status-badge status-pending">Pending</span>';
-                    }
-                    
-                    // Determine actions based on current status
-                    if (!paymentVerified && !isFreeService) {
-                        // Payment needs verification
-                        actions = `
+                } else {
+                    recommendationStatus = '<span class="status-badge status-pending">Pending</span>';
+                }
+
+                // Determine actions based on current status
+                if (!paymentVerified && !isFreeService) {
+                    // Payment needs verification
+                    actions = `
                             <div class="action-buttons">
                                 <button class="btn btn-details" onclick="viewServiceRequestDetails('${request.id}')">
                                     Verify Payment
@@ -2179,9 +2597,9 @@ function displayServiceRequests(requests) {
                                 </button>
                             </div>
                         `;
-                    } else if ((paymentVerified || isFreeService) && serviceApproved === undefined) {
-                        // Payment verified but service needs approval
-                        actions = `
+                } else if ((paymentVerified || isFreeService) && serviceApproved === undefined) {
+                    // Payment verified but service needs approval
+                    actions = `
                             <div class="action-buttons">
                                 <button class="btn btn-details" onclick="viewServiceRequestDetails('${request.id}')">
                                     View Details
@@ -2194,9 +2612,9 @@ function displayServiceRequests(requests) {
                                 </button>
                             </div>
                         `;
-                    } else {
-                        // Already processed
-                        actions = `
+                } else {
+                    // Already processed
+                    actions = `
                             <div class="action-buttons">
                                 <button class="btn btn-details" onclick="viewServiceRequestDetails('${request.id}')">
                                     View Details
@@ -2208,9 +2626,9 @@ function displayServiceRequests(requests) {
                                 ` : ''}
                             </div>
                         `;
-                    }
+                }
 
-                    return `
+                return `
                         <tr>
                             <td>
                                 <strong>${request.service_name || 'Unknown Service'}</strong>
@@ -2229,49 +2647,49 @@ function displayServiceRequests(requests) {
                             <td>${actions}</td>
                         </tr>
                     `;
-                }).join('')}
+            }).join('')}
             </tbody>
         </table>
     `;
 
-    complaintsTableEl.innerHTML = tableHTML;
-}
+            complaintsTableEl.innerHTML = tableHTML;
+        }
 
         // NEW FUNCTION: View uploaded PDF
-async function viewUploadedPdf(requestId) {
-    try {
-        const requestDoc = await db.collection('service_requests').doc(requestId).get();
-        const request = requestDoc.data();
-        
-        if (request.recommendation_letter && request.recommendation_letter.base64Data) {
-            viewPdfPreview(request.recommendation_letter.base64Data);
-        } else {
-            alert('No recommendation letter found for this service request.');
+        async function viewUploadedPdf(requestId) {
+            try {
+                const requestDoc = await db.collection('service_requests').doc(requestId).get();
+                const request = requestDoc.data();
+
+                if (request.recommendation_letter && request.recommendation_letter.base64Data) {
+                    viewPdfPreview(request.recommendation_letter.base64Data);
+                } else {
+                    alert('No recommendation letter found for this service request.');
+                }
+            } catch (error) {
+                console.error('Error viewing uploaded PDF:', error);
+                alert('Error viewing recommendation letter.');
+            }
         }
-    } catch (error) {
-        console.error('Error viewing uploaded PDF:', error);
-        alert('Error viewing recommendation letter.');
-    }
-}
 
         // UPDATED Function to view service request details
-async function viewServiceRequestDetails(requestId) {
-    try {
-        const requestDoc = await db.collection('service_requests').doc(requestId).get();
-        
-        if (requestDoc.exists) {
-            const request = requestDoc.data();
-            const isFreeService = request.fee === 0;
-            const paymentVerified = request.payment_verified;
-            const serviceApproved = request.treasurer_approved;
-            
-            modalTitle.textContent = 'Service Request Details';
-            
-            let actionButtons = '';
-            
-            if (!paymentVerified && !isFreeService) {
-                // Payment needs verification
-                actionButtons = `
+        async function viewServiceRequestDetails(requestId) {
+            try {
+                const requestDoc = await db.collection('service_requests').doc(requestId).get();
+
+                if (requestDoc.exists) {
+                    const request = requestDoc.data();
+                    const isFreeService = request.fee === 0;
+                    const paymentVerified = request.payment_verified;
+                    const serviceApproved = request.treasurer_approved;
+
+                    modalTitle.textContent = 'Service Request Details';
+
+                    let actionButtons = '';
+
+                    if (!paymentVerified && !isFreeService) {
+                        // Payment needs verification
+                        actionButtons = `
                     <div class="approval-actions" style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #eee; display: flex; gap: 1rem; justify-content: flex-end;">
                         <button class="btn btn-reject-service" onclick="rejectServicePayment('${requestId}')">
                             Reject Payment
@@ -2281,9 +2699,9 @@ async function viewServiceRequestDetails(requestId) {
                         </button>
                     </div>
                 `;
-            } else if ((paymentVerified || isFreeService) && serviceApproved === undefined) {
-                // Payment verified but service needs approval
-                actionButtons = `
+                    } else if ((paymentVerified || isFreeService) && serviceApproved === undefined) {
+                        // Payment verified but service needs approval
+                        actionButtons = `
                     <div class="approval-actions" style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #eee; display: flex; gap: 1rem; justify-content: flex-end;">
                         <button class="btn btn-reject-service" onclick="rejectServiceRequest('${requestId}')">
                             Reject Service
@@ -2293,17 +2711,17 @@ async function viewServiceRequestDetails(requestId) {
                         </button>
                     </div>
                 `;
-            } else {
-                // Already processed
-                actionButtons = `
+                    } else {
+                        // Already processed
+                        actionButtons = `
                     <div style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
                         <strong>Request Status:</strong> 
                         ${serviceApproved === true ? 'Approved' : serviceApproved === false ? 'Rejected' : 'Pending'}
                     </div>
                 `;
-            }
+                    }
 
-            const detailsHTML = `
+                    const detailsHTML = `
                 <h3>${request.service_name || 'Service Request'}</h3>
                 <div style="margin: 1.5rem 0;">
                     <p><strong>Resident:</strong> ${request.resident_name || 'Unknown'}</p>
@@ -2349,111 +2767,111 @@ async function viewServiceRequestDetails(requestId) {
                 
                 ${actionButtons}
             `;
-            
-            modalContent.innerHTML = detailsHTML;
-            modal.classList.add('show');
+
+                    modalContent.innerHTML = detailsHTML;
+                    modal.classList.add('show');
+                }
+            } catch (error) {
+                console.error('Error loading service request details:', error);
+                alert('Error loading details: ' + error.message);
+            }
         }
-    } catch (error) {
-        console.error('Error loading service request details:', error);
-        alert('Error loading details: ' + error.message);
-    }
-} 
-       
+
         // Function to approve service payment - UPDATED VERSION
-async function approveServicePayment(requestId) {
-    if (!confirm('Are you sure you want to verify this payment? This will mark the payment as verified but the service request will still need approval.')) {
-        return;
-    }
+        async function approveServicePayment(requestId) {
+            if (!confirm('Are you sure you want to verify this payment? This will mark the payment as verified but the service request will still need approval.')) {
+                return;
+            }
 
-    try {
-        const requestRef = db.collection('service_requests').doc(requestId);
-        const requestDoc = await requestRef.get();
-        const request = requestDoc.data();
+            try {
+                const requestRef = db.collection('service_requests').doc(requestId);
+                const requestDoc = await requestRef.get();
+                const request = requestDoc.data();
 
-        // ONLY verify payment, don't approve the service yet
-        await requestRef.update({
-            payment_status: 'verified', // Changed from 'verified' to track payment status separately
-            payment_verified: true,
-            payment_verified_by: currentUser.firestoreId,
-            payment_verified_at: firebase.firestore.FieldValue.serverTimestamp(),
-            updated_at: firebase.firestore.FieldValue.serverTimestamp()
-            // Note: status remains 'pending_payment_verification' or changes to 'pending_approval'
-            // We're NOT changing the main status yet
-        });
+                // ONLY verify payment, don't approve the service yet
+                await requestRef.update({
+                    payment_status: 'verified', // Changed from 'verified' to track payment status separately
+                    payment_verified: true,
+                    payment_verified_by: currentUser.firestoreId,
+                    payment_verified_at: firebase.firestore.FieldValue.serverTimestamp(),
+                    updated_at: firebase.firestore.FieldValue.serverTimestamp()
+                    // Note: status remains 'pending_payment_verification' or changes to 'pending_approval'
+                    // We're NOT changing the main status yet
+                });
 
-        // Update finance summary with service fee income
-        const now = new Date();
-        const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-        const financeRef = db.collection('finance_summary').doc(currentMonth);
-        
-        const financeDoc = await financeRef.get();
-        if (financeDoc.exists) {
-            const financeData = financeDoc.data();
-            const currentServiceFees = financeData.income_service_fees || 0;
-            const newServiceFees = currentServiceFees + (request.fee || 0);
-            const newBalance = (financeData.balance || 0) + (request.fee || 0);
+                // Update finance summary with service fee income
+                const now = new Date();
+                const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+                const financeRef = db.collection('finance_summary').doc(currentMonth);
 
-            await financeRef.update({
-                income_service_fees: newServiceFees,
-                balance: newBalance,
-                updated_at: firebase.firestore.FieldValue.serverTimestamp()
-            });
+                const financeDoc = await financeRef.get();
+                if (financeDoc.exists) {
+                    const financeData = financeDoc.data();
+                    const currentServiceFees = financeData.income_service_fees || 0;
+                    const newServiceFees = currentServiceFees + (request.fee || 0);
+                    const newBalance = (financeData.balance || 0) + (request.fee || 0);
+
+                    await financeRef.update({
+                        income_service_fees: newServiceFees,
+                        balance: newBalance,
+                        updated_at: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+
+                // Record financial transaction
+                await db.collection('financial_transactions').add({
+                    type: 'income',
+                    category: 'service_fees',
+                    amount: request.fee || 0,
+                    description: `Service fee - ${request.service_name}`,
+                    service_request_id: requestId,
+                    recorded_by: currentUser.firestoreId,
+                    recorded_at: firebase.firestore.FieldValue.serverTimestamp(),
+                    month: currentMonth
+                });
+
+                alert('Payment verified successfully! Service request is now pending approval.');
+
+                modal.classList.remove('show');
+                loadServiceRequests();
+
+            } catch (error) {
+                console.error('Error approving service payment:', error);
+                alert('Error verifying payment. Please try again.');
+            }
         }
 
-        // Record financial transaction
-        await db.collection('financial_transactions').add({
-            type: 'income',
-            category: 'service_fees',
-            amount: request.fee || 0,
-            description: `Service fee - ${request.service_name}`,
-            service_request_id: requestId,
-            recorded_by: currentUser.firestoreId,
-            recorded_at: firebase.firestore.FieldValue.serverTimestamp(),
-            month: currentMonth
-        });
+        // UPDATED FUNCTION: Approve the actual service request with PDF upload
+        async function approveServiceRequest(requestId) {
+            if (!confirm('Are you sure you want to approve this service request? This will process the service for the resident and require you to upload the recommendation letter.')) {
+                return;
+            }
 
-        alert('Payment verified successfully! Service request is now pending approval.');
+            try {
+                const requestRef = db.collection('service_requests').doc(requestId);
+                const requestDoc = await requestRef.get();
+                const request = requestDoc.data();
 
-        modal.classList.remove('show');
-        loadServiceRequests();
+                // Check if payment is verified first (for paid services)
+                if (!request.payment_verified && request.fee > 0) {
+                    alert('Cannot approve service request. Payment has not been verified yet.');
+                    return;
+                }
 
-    } catch (error) {
-        console.error('Error approving service payment:', error);
-        alert('Error verifying payment. Please try again.');
-    }
-}
+                // Show PDF upload modal instead of directly approving
+                showPdfUploadModal(requestId, request);
 
-    // UPDATED FUNCTION: Approve the actual service request with PDF upload
-async function approveServiceRequest(requestId) {
-    if (!confirm('Are you sure you want to approve this service request? This will process the service for the resident and require you to upload the recommendation letter.')) {
-        return;
-    }
-
-    try {
-        const requestRef = db.collection('service_requests').doc(requestId);
-        const requestDoc = await requestRef.get();
-        const request = requestDoc.data();
-
-        // Check if payment is verified first (for paid services)
-        if (!request.payment_verified && request.fee > 0) {
-            alert('Cannot approve service request. Payment has not been verified yet.');
-            return;
+            } catch (error) {
+                console.error('Error preparing service request approval:', error);
+                alert('Error preparing approval. Please try again.');
+            }
         }
 
-        // Show PDF upload modal instead of directly approving
-        showPdfUploadModal(requestId, request);
-        
-    } catch (error) {
-        console.error('Error preparing service request approval:', error);
-        alert('Error preparing approval. Please try again.');
-    }
-}       
+        // NEW FUNCTION: Show PDF upload modal
+        function showPdfUploadModal(requestId, request) {
+            modalTitle.textContent = 'Upload Recommendation Letter';
 
-    // NEW FUNCTION: Show PDF upload modal
-function showPdfUploadModal(requestId, request) {
-    modalTitle.textContent = 'Upload Recommendation Letter';
-    
-    const uploadHTML = `
+            const uploadHTML = `
         <div style="margin: 1.5rem 0;">
             <h4>Service Request Approval</h4>
             <p><strong>Service:</strong> ${request.service_name || 'Unknown Service'}</p>
@@ -2496,56 +2914,56 @@ function showPdfUploadModal(requestId, request) {
         </div>
     `;
 
-    modalContent.innerHTML = uploadHTML;
-    
-    // Set up file input listener
-    const fileInput = document.getElementById('recommendationLetter');
-    const finalApproveBtn = document.getElementById('finalApproveBtn');
-    const pdfPreview = document.getElementById('pdfPreview');
-    const previewContainer = document.getElementById('previewContainer');
-    
-    let selectedPdfFile = null;
-    
-    fileInput.addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            // Validate file type
-            if (file.type !== 'application/pdf') {
-                alert('Please select a PDF file only.');
-                this.value = '';
-                return;
-            }
-            
-            // Validate file size (max 10MB)
-            if (file.size > 10 * 1024 * 1024) {
-                alert('File size too large. Please select a PDF smaller than 10MB.');
-                this.value = '';
-                return;
-            }
-            
-            selectedPdfFile = file;
-            previewPdfFile(file);
-            finalApproveBtn.disabled = false;
-        } else {
-            selectedPdfFile = null;
-            pdfPreview.style.display = 'none';
-            finalApproveBtn.disabled = true;
-        }
-    });
-    
-    modal.classList.add('show');
-}
+            modalContent.innerHTML = uploadHTML;
 
-// NEW FUNCTION: Preview PDF file
-function previewPdfFile(file) {
-    const pdfPreview = document.getElementById('pdfPreview');
-    const previewContainer = document.getElementById('previewContainer');
-    
-    const reader = new FileReader();
-    
-    reader.onload = function(e) {
-        // Create PDF preview
-        previewContainer.innerHTML = `
+            // Set up file input listener
+            const fileInput = document.getElementById('recommendationLetter');
+            const finalApproveBtn = document.getElementById('finalApproveBtn');
+            const pdfPreview = document.getElementById('pdfPreview');
+            const previewContainer = document.getElementById('previewContainer');
+
+            let selectedPdfFile = null;
+
+            fileInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // Validate file type
+                    if (file.type !== 'application/pdf') {
+                        alert('Please select a PDF file only.');
+                        this.value = '';
+                        return;
+                    }
+
+                    // Validate file size (max 10MB)
+                    if (file.size > 10 * 1024 * 1024) {
+                        alert('File size too large. Please select a PDF smaller than 10MB.');
+                        this.value = '';
+                        return;
+                    }
+
+                    selectedPdfFile = file;
+                    previewPdfFile(file);
+                    finalApproveBtn.disabled = false;
+                } else {
+                    selectedPdfFile = null;
+                    pdfPreview.style.display = 'none';
+                    finalApproveBtn.disabled = true;
+                }
+            });
+
+            modal.classList.add('show');
+        }
+
+        // NEW FUNCTION: Preview PDF file
+        function previewPdfFile(file) {
+            const pdfPreview = document.getElementById('pdfPreview');
+            const previewContainer = document.getElementById('previewContainer');
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                // Create PDF preview
+                previewContainer.innerHTML = `
             <div style="padding: 1rem;">
                 <i class="fas fa-file-pdf" style="font-size: 3rem; color: #e74c3c;"></i>
                 <div style="margin-top: 1rem;">
@@ -2562,17 +2980,17 @@ function previewPdfFile(file) {
                 </button>
             </div>
         `;
-        pdfPreview.style.display = 'block';
-    };
-    
-    reader.readAsDataURL(file);
-}
+                pdfPreview.style.display = 'block';
+            };
 
-// NEW FUNCTION: View PDF in new window
-function viewPdfPreview(pdfDataUrl) {
-    const newWindow = window.open('', '_blank');
-    if (newWindow) {
-        newWindow.document.write(`
+            reader.readAsDataURL(file);
+        }
+
+        // NEW FUNCTION: View PDF in new window
+        function viewPdfPreview(pdfDataUrl) {
+            const newWindow = window.open('', '_blank');
+            if (newWindow) {
+                newWindow.document.write(`
             <!DOCTYPE html>
             <html>
             <head>
@@ -2627,127 +3045,127 @@ function viewPdfPreview(pdfDataUrl) {
             </body>
             </html>
         `);
-        newWindow.document.close();
-    } else {
-        alert('Popup blocked! Please allow popups for this site to view PDFs.');
-    }
-}
-
-// NEW FUNCTION: Convert file to base64
-function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = error => reject(error);
-        reader.readAsDataURL(file);
-    });
-}
-
-// NEW FUNCTION: Finalize service approval with PDF upload
-async function finalizeServiceApproval(requestId) {
-    const fileInput = document.getElementById('recommendationLetter');
-    const approvalNotes = document.getElementById('approvalNotes').value;
-    const finalApproveBtn = document.getElementById('finalApproveBtn');
-    const uploadProgress = document.getElementById('uploadProgress');
-    const progressBar = document.getElementById('progressBar');
-    const progressText = document.getElementById('progressText');
-    
-    if (!fileInput.files[0]) {
-        alert('Please upload a recommendation letter PDF before approving.');
-        return;
-    }
-
-    try {
-        // Disable button and show progress
-        finalApproveBtn.disabled = true;
-        finalApproveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
-        uploadProgress.style.display = 'block';
-        
-        // Simulate progress
-        let progress = 0;
-        const progressInterval = setInterval(() => {
-            progress += 5;
-            if (progress <= 90) {
-                progressBar.style.width = progress + '%';
-                progressText.textContent = `Uploading: ${progress}%`;
+                newWindow.document.close();
+            } else {
+                alert('Popup blocked! Please allow popups for this site to view PDFs.');
             }
-        }, 100);
-        
-        // Convert PDF to base64
-        const pdfFile = fileInput.files[0];
-        const pdfBase64 = await fileToBase64(pdfFile);
-        
-        clearInterval(progressInterval);
-        progressBar.style.width = '100%';
-        progressText.textContent = 'Finalizing approval...';
-        
-        // Update service request with approval and PDF
-        const requestRef = db.collection('service_requests').doc(requestId);
-        
-        await requestRef.update({
-            status: 'approved',
-            treasurer_approved: true,
-            treasurer_approved_at: firebase.firestore.FieldValue.serverTimestamp(),
-            treasurer_approved_by: currentUser.firestoreId,
-            treasurer_approval_notes: approvalNotes,
-            recommendation_letter: {
-                fileName: pdfFile.name,
-                fileSize: pdfFile.size,
-                fileType: pdfFile.type,
-                uploadedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                uploadedBy: currentUser.firestoreId,
-                base64Data: pdfBase64 // Store the actual PDF data
-            },
-            updated_at: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        
-        // Record approval in financial transactions (for paid services)
-        const requestDoc = await requestRef.get();
-        const request = requestDoc.data();
-        
-        if (request.fee > 0) {
-            const now = new Date();
-            const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-            
-            await db.collection('financial_transactions').add({
-                type: 'service_approval',
-                category: 'service_fees_processed',
-                amount: request.fee || 0,
-                description: `Service approved - ${request.service_name}`,
-                service_request_id: requestId,
-                recommendation_letter_uploaded: true,
-                recorded_by: currentUser.firestoreId,
-                recorded_at: firebase.firestore.FieldValue.serverTimestamp(),
-                month: currentMonth
+        }
+
+        // NEW FUNCTION: Convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+                reader.readAsDataURL(file);
             });
         }
-        
-        // Show success message
-        progressText.textContent = 'Approval completed successfully!';
-        progressBar.style.background = 'var(--success)';
-        
-        setTimeout(() => {
-            alert('Service request approved successfully! Recommendation letter has been uploaded.');
-            modal.classList.remove('show');
-            loadServiceRequests();
-        }, 1000);
-        
-    } catch (error) {
-        console.error('Error finalizing service approval:', error);
-        progressText.textContent = 'Error: ' + error.message;
-        progressBar.style.background = 'var(--danger)';
-        finalApproveBtn.disabled = false;
-        finalApproveBtn.textContent = 'Finalize Approval';
-        alert('Error approving service request. Please try again.');
-    }
-}
 
-// NEW FUNCTION: Close PDF upload modal
-function closePdfUploadModal() {
-    modal.classList.remove('show');
-    // Reload the service requests to refresh the view
-    setTimeout(() => loadServiceRequests(), 100);
-}
+        // NEW FUNCTION: Finalize service approval with PDF upload
+        async function finalizeServiceApproval(requestId) {
+            const fileInput = document.getElementById('recommendationLetter');
+            const approvalNotes = document.getElementById('approvalNotes').value;
+            const finalApproveBtn = document.getElementById('finalApproveBtn');
+            const uploadProgress = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+
+            if (!fileInput.files[0]) {
+                alert('Please upload a recommendation letter PDF before approving.');
+                return;
+            }
+
+            try {
+                // Disable button and show progress
+                finalApproveBtn.disabled = true;
+                finalApproveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                uploadProgress.style.display = 'block';
+
+                // Simulate progress
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 5;
+                    if (progress <= 90) {
+                        progressBar.style.width = progress + '%';
+                        progressText.textContent = `Uploading: ${progress}%`;
+                    }
+                }, 100);
+
+                // Convert PDF to base64
+                const pdfFile = fileInput.files[0];
+                const pdfBase64 = await fileToBase64(pdfFile);
+
+                clearInterval(progressInterval);
+                progressBar.style.width = '100%';
+                progressText.textContent = 'Finalizing approval...';
+
+                // Update service request with approval and PDF
+                const requestRef = db.collection('service_requests').doc(requestId);
+
+                await requestRef.update({
+                    status: 'approved',
+                    treasurer_approved: true,
+                    treasurer_approved_at: firebase.firestore.FieldValue.serverTimestamp(),
+                    treasurer_approved_by: currentUser.firestoreId,
+                    treasurer_approval_notes: approvalNotes,
+                    recommendation_letter: {
+                        fileName: pdfFile.name,
+                        fileSize: pdfFile.size,
+                        fileType: pdfFile.type,
+                        uploadedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        uploadedBy: currentUser.firestoreId,
+                        base64Data: pdfBase64 // Store the actual PDF data
+                    },
+                    updated_at: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                // Record approval in financial transactions (for paid services)
+                const requestDoc = await requestRef.get();
+                const request = requestDoc.data();
+
+                if (request.fee > 0) {
+                    const now = new Date();
+                    const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+
+                    await db.collection('financial_transactions').add({
+                        type: 'service_approval',
+                        category: 'service_fees_processed',
+                        amount: request.fee || 0,
+                        description: `Service approved - ${request.service_name}`,
+                        service_request_id: requestId,
+                        recommendation_letter_uploaded: true,
+                        recorded_by: currentUser.firestoreId,
+                        recorded_at: firebase.firestore.FieldValue.serverTimestamp(),
+                        month: currentMonth
+                    });
+                }
+
+                // Show success message
+                progressText.textContent = 'Approval completed successfully!';
+                progressBar.style.background = 'var(--success)';
+
+                setTimeout(() => {
+                    alert('Service request approved successfully! Recommendation letter has been uploaded.');
+                    modal.classList.remove('show');
+                    loadServiceRequests();
+                }, 1000);
+
+            } catch (error) {
+                console.error('Error finalizing service approval:', error);
+                progressText.textContent = 'Error: ' + error.message;
+                progressBar.style.background = 'var(--danger)';
+                finalApproveBtn.disabled = false;
+                finalApproveBtn.textContent = 'Finalize Approval';
+                alert('Error approving service request. Please try again.');
+            }
+        }
+
+        // NEW FUNCTION: Close PDF upload modal
+        function closePdfUploadModal() {
+            modal.classList.remove('show');
+            // Reload the service requests to refresh the view
+            setTimeout(() => loadServiceRequests(), 100);
+        }
 
         // Function to reject service payment
         async function rejectServicePayment(requestId) {
@@ -2766,7 +3184,7 @@ function closePdfUploadModal() {
                 <h4>Select Rejection Reason</h4>
                 <div style="margin: 1rem 0;">
             `;
-            
+
             rejectionReasons.forEach(reason => {
                 rejectionHTML += `
                     <div style="margin: 0.5rem 0;">
@@ -2775,7 +3193,7 @@ function closePdfUploadModal() {
                     </div>
                 `;
             });
-            
+
             rejectionHTML += `
                 </div>
                 <div class="form-group">
@@ -2796,7 +3214,7 @@ function closePdfUploadModal() {
         async function submitServiceRejection(requestId) {
             const selectedReasons = [];
             const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
-            
+
             checkboxes.forEach(checkbox => {
                 selectedReasons.push(checkbox.value);
             });
@@ -2841,9 +3259,9 @@ function closePdfUploadModal() {
 
 
         // Helper function to view images in modal
-function viewImage(imageSrc, imageName) {
-    const imageModal = document.createElement('div');
-    imageModal.style.cssText = `
+        function viewImage(imageSrc, imageName) {
+            const imageModal = document.createElement('div');
+            imageModal.style.cssText = `
         position: fixed;
         top: 0;
         left: 0;
@@ -2856,23 +3274,196 @@ function viewImage(imageSrc, imageName) {
         z-index: 2000;
         cursor: pointer;
     `;
-    
-    const image = document.createElement('img');
-    image.src = imageSrc;
-    image.style.cssText = `
+
+            const image = document.createElement('img');
+            image.src = imageSrc;
+            image.style.cssText = `
         max-width: 90%;
         max-height: 90%;
         object-fit: contain;
         border-radius: 8px;
     `;
-    image.alt = imageName;
-    
-    imageModal.appendChild(image);
-    imageModal.addEventListener('click', () => {
-        document.body.removeChild(imageModal);
-    });
-    
-    document.body.appendChild(imageModal);
+            image.alt = imageName;
+
+            imageModal.appendChild(image);
+            imageModal.addEventListener('click', () => {
+                document.body.removeChild(imageModal);
+            });
+
+            document.body.appendChild(imageModal);
+        }
+
+
+        // Password Change Functionality
+        function initializePasswordChange() {
+            const changePasswordForm = document.getElementById('changePasswordForm');
+            const newPasswordInput = document.getElementById('newPassword');
+            const cancelBtn = document.getElementById('cancelPasswordChange');
+            
+            // Password strength checker
+            newPasswordInput.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+            
+            // Form submission
+            changePasswordForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await changePassword();
+            });
+            
+            // Cancel button
+            cancelBtn.addEventListener('click', function() {
+                changePasswordForm.reset();
+                hidePasswordStrength();
+                hidePasswordMessage();
+            });
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthMeter = document.getElementById('passwordStrength');
+            const strengthBar = strengthMeter.querySelector('.strength-bar');
+            const strengthText = strengthMeter.querySelector('.strength-text');
+            
+            if (!password) {
+                strengthMeter.style.display = 'none';
+                return;
+            }
+            
+            strengthMeter.style.display = 'block';
+            
+            // Simple password strength calculation
+            let strength = 0;
+            
+            if (password.length >= 6) strength += 1;
+            if (password.length >= 8) strength += 1;
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            // Update strength meter
+            strengthBar.className = 'strength-bar';
+            
+            if (strength <= 2) {
+                strengthBar.classList.add('strength-weak');
+                strengthText.textContent = 'Weak Password';
+                strengthText.style.color = 'var(--danger)';
+            } else if (strength <= 4) {
+                strengthBar.classList.add('strength-medium');
+                strengthText.textContent = 'Medium Strength';
+                strengthText.style.color = 'var(--warning)';
+            } else {
+                strengthBar.classList.add('strength-strong');
+                strengthText.textContent = 'Strong Password';
+                strengthText.style.color = 'var(--success)';
+            }
+        }
+
+        function hidePasswordStrength() {
+            const strengthMeter = document.getElementById('passwordStrength');
+            strengthMeter.style.display = 'none';
+        }
+
+        async function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const changePasswordBtn = document.getElementById('changePasswordBtn');
+            
+            // Validation
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showPasswordMessage('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showPasswordMessage('New passwords do not match', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showPasswordMessage('Password must be at least 6 characters long', 'error');
+                return;
+            }
+            
+            try {
+                changePasswordBtn.disabled = true;
+                changePasswordBtn.textContent = 'Changing Password...';
+                
+                // Re-authenticate user with current password
+                const user = auth.currentUser;
+                const credential = firebase.auth.EmailAuthProvider.credential(
+                    user.email, 
+                    currentPassword
+                );
+                
+                // Re-authenticate user
+                await user.reauthenticateWithCredential(credential);
+                
+                // Update password
+                await user.updatePassword(newPassword);
+                
+                showPasswordMessage('Password changed successfully!', 'success');
+                document.getElementById('changePasswordForm').reset();
+                hidePasswordStrength();
+                
+                // Log success
+                await db.collection('password_changes').add({
+                    userId: user.uid,
+                    userEmail: user.email,
+                    userRole: 'treasurer',
+                    changedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    changedBy: 'user',
+                    ipAddress: await getIPAddress()
+                });
+                
+            } catch (error) {
+                console.error('Error changing password:', error);
+                
+                if (error.code === 'auth/wrong-password') {
+                    showPasswordMessage('Current password is incorrect', 'error');
+                } else if (error.code === 'auth/weak-password') {
+                    showPasswordMessage('New password is too weak', 'error');
+                } else if (error.code === 'auth/requires-recent-login') {
+                    showPasswordMessage('Please log in again to change your password', 'error');
+                } else {
+                    showPasswordMessage('Error changing password: ' + error.message, 'error');
+                }
+            } finally {
+                changePasswordBtn.disabled = false;
+                changePasswordBtn.textContent = 'Change Password';
+            }
+        }
+
+        function showPasswordMessage(message, type) {
+            const messageEl = document.getElementById('passwordMessage');
+            messageEl.textContent = message;
+            messageEl.className = `password-message ${type}`;
+            messageEl.style.display = 'block';
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    hidePasswordMessage();
+                }, 5000);
+            }
+        }
+
+        function hidePasswordMessage() {
+            const messageEl = document.getElementById('passwordMessage');
+            messageEl.style.display = 'none';
+        }
+
+
+// Utility function to get IP address (for logging)
+async function getIPAddress() {
+    try {
+        const response = await fetch('https://api.ipify.org?format=json');
+        const data = await response.json();
+        return data.ip;
+    } catch (error) {
+        console.error('Error getting IP address:', error);
+        return 'unknown';
+    }
 }
 
         // Make functions globally available for onclick handlers
@@ -2909,7 +3500,7 @@ function viewImage(imageSrc, imageName) {
             try {
                 await auth.signOut();
                 sessionStorage.removeItem('officialUser');
-                window.location.href = './login.html';
+                window.location.href = '../login.html';
             } catch (error) {
                 console.error('Error logging out:', error);
             }

@@ -22,6 +22,7 @@
 
     :root {
       --primary: #0A400C;
+      --primary-dark: #083209;
       --secondary: #819067;
       --accent: #B1AB86;
       --background: #FEFAE0
@@ -190,13 +191,17 @@
       cursor: pointer;
       transition: all .3s;
       margin-top: 1rem;
-      box-shadow: 0 10px 25px rgba(10, 64, 12, .3)
+      box-shadow: 0 10px 25px rgba(10, 64, 12, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .submit-btn:hover {
-      background: rgba(10, 64, 12, .9);
+      background: var(--primary-dark);
       transform: translateY(-2px);
-      box-shadow: 0 15px 30px rgba(10, 64, 12, .4)
+      box-shadow: 0 15px 30px rgba(10, 64, 12, 0.892)
     }
 
     .submit-btn.secondary {
@@ -216,6 +221,19 @@
       box-shadow: none;
     }
 
+    .loading-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     .error-message {
       display: none;
       padding: .75rem;
@@ -229,6 +247,22 @@
     }
 
     .error-message.show {
+      display: block
+    }
+
+    .success-message {
+      display: none;
+      padding: .75rem;
+      margin-top: 1rem;
+      border-radius: .5rem;
+      font-size: .875rem;
+      background: #efe;
+      border: 1px solid #cfc;
+      color: var(--primary);
+      text-align: center
+    }
+
+    .success-message.show {
       display: block
     }
 
@@ -267,6 +301,107 @@
       margin-top: 0.5rem;
     }
 
+    /* Forgot Password Styles */
+    .forgot-password-link {
+      display: block;
+      text-align: right;
+      margin-top: 0.5rem;
+      color: var(--secondary);
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-password-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .forgot-password-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .forgot-password-modal.active {
+      display: flex;
+    }
+
+    .forgot-password-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .forgot-password-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .forgot-password-header h3 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .forgot-password-header p {
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    .instruction-text {
+      background: rgba(129, 144, 103, 0.1);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      border-left: 4px solid var(--secondary);
+    }
+
+    .instruction-text strong {
+      color: var(--primary);
+    }
+
+    .resend-code {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .resend-code button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 0.875rem;
+      text-decoration: underline;
+    }
+
+    .resend-code button:hover {
+      color: var(--primary-dark);
+    }
+
+    .resend-code button:disabled {
+      color: var(--accent);
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .timer {
+      color: var(--secondary);
+      font-size: 0.875rem;
+    }
+
     @media(max-width:768px) {
       .auth-card {
         border-radius: 16px
@@ -282,6 +417,10 @@
 
       .purok-options {
         grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      }
+
+      .forgot-password-card {
+        padding: 1.5rem;
       }
     }
   </style>
@@ -330,7 +469,10 @@
             <label>Confirm Password <span class="required">*</span></label>
             <input type="password" id="regConfirmPassword" placeholder="••••••••" required />
           </div>
-          <button type="submit" id="regSubmitBtn" class="submit-btn" disabled>Verify & Create Account</button>
+          <button type="submit" id="regSubmitBtn" class="submit-btn" disabled>
+            <span id="regBtnText">Verify & Create Account</span>
+            <div id="regSpinner" class="loading-spinner" style="display: none;"></div>
+          </button>
           <div id="verificationStatus" class="verification-status"></div>
           <p id="regError" class="error-message"></p>
         </form>
@@ -346,10 +488,53 @@
           <div class="form-group">
             <label>Password <span class="required">*</span></label>
             <input type="password" id="loginPassword" placeholder="••••••••" required />
+            <a href="#" id="forgotPasswordLink" class="forgot-password-link">Forgot Password?</a>
           </div>
-          <button type="submit" class="submit-btn secondary">Login</button>
+          <button type="submit" id="loginSubmitBtn" class="submit-btn secondary">
+            <span id="loginBtnText">Login</span>
+            <div id="loginSpinner" class="loading-spinner" style="display: none;"></div>
+          </button>
           <p id="loginError" class="error-message"></p>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotPasswordModal" class="forgot-password-modal">
+    <div class="forgot-password-card">
+      <div class="forgot-password-header">
+        <h3>Reset Your Password</h3>
+        <p>Enter your email to receive a password reset link</p>
+      </div>
+      
+      <div class="instruction-text">
+        <strong>How it works:</strong> We'll send you an email with a secure link to reset your password. 
+        The link will expire in 1 hour for security reasons.
+      </div>
+      
+      <!-- Forgot Password Form -->
+      <div id="forgotPasswordForm">
+        <div class="form-group">
+          <label>Enter your email address <span class="required">*</span></label>
+          <input type="email" id="forgotEmail" placeholder="juan@example.com" required />
+          <div class="info-text">We'll send a password reset link to this email</div>
+        </div>
+        <button id="sendResetLinkBtn" class="submit-btn">
+          <span id="sendResetLinkText">Send Reset Link</span>
+          <div id="sendResetLinkSpinner" class="loading-spinner" style="display: none;"></div>
+        </button>
+        <p id="forgotPasswordError" class="error-message"></p>
+        <p id="forgotPasswordSuccess" class="success-message"></p>
+      </div>
+      
+      <div class="resend-code">
+        <button id="resendLinkBtn" disabled>Resend reset link</button>
+        <span class="timer" id="resendTimer">(60s)</span>
+      </div>
+      
+      <div style="text-align: center; margin-top: 1rem;">
+        <button id="closeForgotPassword" style="background: none; border: none; color: var(--secondary); cursor: pointer;">Back to Login</button>
       </div>
     </div>
   </div>
@@ -375,11 +560,29 @@
     const regFullName = document.getElementById('regFullName');
     const purokSelect = document.getElementById('purokSelect');
     const regSubmitBtn = document.getElementById('regSubmitBtn');
+    const regBtnText = document.getElementById('regBtnText');
+    const regSpinner = document.getElementById('regSpinner');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const loginSpinner = document.getElementById('loginSpinner');
     const verificationStatus = document.getElementById('verificationStatus');
+
+    // Forgot Password Elements
+    const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+    const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+    const closeForgotPassword = document.getElementById('closeForgotPassword');
+    const sendResetLinkBtn = document.getElementById('sendResetLinkBtn');
+    const sendResetLinkText = document.getElementById('sendResetLinkText');
+    const sendResetLinkSpinner = document.getElementById('sendResetLinkSpinner');
+    const resendLinkBtn = document.getElementById('resendLinkBtn');
+    const resendTimer = document.getElementById('resendTimer');
 
     let verifiedResident = null;
     let selectedPurokId = null;
     let puroksList = [];
+    let forgotPasswordEmail = '';
+    let resendTimeout = null;
+    let countdown = 60;
 
     // ==== 4. Tab Switching ====
     document.getElementById('registerTab').onclick = () => switchTab('register');
@@ -407,6 +610,18 @@
     };
     
     const hideError = (id) => {
+      const el = document.getElementById(id);
+      el.classList.remove('show');
+      el.innerHTML = '';
+    };
+
+    const showSuccess = (id, msg) => {
+      const el = document.getElementById(id);
+      el.innerHTML = msg;
+      el.classList.add('show');
+    };
+
+    const hideSuccess = (id) => {
       const el = document.getElementById(id);
       el.classList.remove('show');
       el.innerHTML = '';
@@ -467,6 +682,18 @@
       }
     }
 
+    // ==== 8. Button Loading States ====
+    function setButtonLoading(button, textElement, spinner, isLoading, text = '') {
+      if (isLoading) {
+        button.disabled = true;
+        textElement.textContent = text;
+        spinner.style.display = 'block';
+      } else {
+        button.disabled = false;
+        spinner.style.display = 'none';
+      }
+    }
+
     // ==== 9. RESIDENT VERIFICATION (NAME + PUROK) ====
     async function verifyResident() {
       const fullName = regFullName.value.trim();
@@ -475,7 +702,7 @@
       hideError('regError');
       hideVerificationStatus();
       regSubmitBtn.disabled = true;
-      regSubmitBtn.textContent = 'Verify & Create Account';
+      regBtnText.textContent = 'Verify & Create Account';
 
       if (!fullName || !selectedPurokId) {
         verifiedResident = null;
@@ -537,7 +764,7 @@
         verifiedResident = foundResident;
         showVerificationStatus(`✓ Verified: ${foundResident.full_name} from ${purokName}. You can now create your account.`, true);
         regSubmitBtn.disabled = false;
-        regSubmitBtn.textContent = 'Create Account';
+        regBtnText.textContent = 'Create Account';
 
       } catch (err) {
         console.error('Verification error:', err);
@@ -593,14 +820,12 @@
       }
 
       try {
-        regSubmitBtn.disabled = true;
-        regSubmitBtn.textContent = 'Creating Account...';
+        setButtonLoading(regSubmitBtn, regBtnText, regSpinner, true, 'Creating Account...');
 
         // Check if email already exists
         const emailSnap = await db.collection('users').where('email', '==', email).get();
         if (!emailSnap.empty) {
-          regSubmitBtn.disabled = false;
-          regSubmitBtn.textContent = 'Create Account';
+          setButtonLoading(regSubmitBtn, regBtnText, regSpinner, false);
           return showError('regError', 'This email is already registered. Please use a different email or login.');
         }
 
@@ -636,8 +861,7 @@
 
       } catch (err) {
         console.error('Registration error:', err);
-        regSubmitBtn.disabled = false;
-        regSubmitBtn.textContent = 'Create Account';
+        setButtonLoading(regSubmitBtn, regBtnText, regSpinner, false);
         
         if (err.code === 'auth/email-already-in-use') {
           showError('regError', 'This email is already registered. Please use a different email.');
@@ -658,11 +882,14 @@
       const password = document.getElementById('loginPassword').value;
 
       try {
+        setButtonLoading(loginSubmitBtn, loginBtnText, loginSpinner, true, 'Authenticating...');
+
         const cred = await auth.signInWithEmailAndPassword(email, password);
         const userDoc = await db.collection('users').doc(cred.user.uid).get();
 
         if (!userDoc.exists) {
           await auth.signOut();
+          setButtonLoading(loginSubmitBtn, loginBtnText, loginSpinner, false);
           return showError('loginError', 'User account not found.');
         }
 
@@ -670,6 +897,7 @@
         
         if (userData.role !== 'resident') {
           await auth.signOut();
+          setButtonLoading(loginSubmitBtn, loginBtnText, loginSpinner, false);
           return showError('loginError', 'Invalid account type.');
         }
 
@@ -683,21 +911,168 @@
           purok_id: userData.purok_id
         }));
 
-        alert(`Welcome back, ${userData.full_name}!`);
-        window.location.href = '/resident/portal.html';
+        setButtonLoading(loginSubmitBtn, loginBtnText, loginSpinner, true, 'Login Successful!');
+        
+        setTimeout(() => {
+          alert(`Welcome back, ${userData.full_name}!`);
+          window.location.href = '/resident/portal.html';
+        }, 500);
 
       } catch (err) {
         console.error('Login error:', err);
+        setButtonLoading(loginSubmitBtn, loginBtnText, loginSpinner, false);
         showError('loginError', err.message || 'Login failed. Please check your email and password.');
       }
     };
 
-    // ==== 13. EVENT LISTENERS ====
+    // ==== 13. FORGOT PASSWORD FUNCTIONALITY ====
+    
+    // Open forgot password modal
+    forgotPasswordLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      forgotPasswordModal.classList.add('active');
+      resetForgotPasswordForm();
+    });
+    
+    // Close forgot password modal
+    closeForgotPassword.addEventListener('click', () => {
+      forgotPasswordModal.classList.remove('active');
+      resetForgotPasswordForm();
+    });
+    
+    // Reset forgot password form
+    function resetForgotPasswordForm() {
+      // Clear inputs
+      document.getElementById('forgotEmail').value = '';
+      
+      // Clear messages
+      hideError('forgotPasswordError');
+      hideSuccess('forgotPasswordSuccess');
+      
+      // Reset buttons
+      setButtonLoading(sendResetLinkBtn, sendResetLinkText, sendResetLinkSpinner, false);
+      
+      // Reset resend timer
+      resendLinkBtn.disabled = true;
+      clearTimeout(resendTimeout);
+      countdown = 60;
+      resendTimer.textContent = '(60s)';
+    }
+    
+    // Send password reset email
+    sendResetLinkBtn.addEventListener('click', async () => {
+      const email = document.getElementById('forgotEmail').value.trim();
+      
+      if (!email) {
+        return showError('forgotPasswordError', 'Please enter your email address.');
+      }
+      
+      // Basic email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return showError('forgotPasswordError', 'Please enter a valid email address.');
+      }
+      
+      try {
+        setButtonLoading(sendResetLinkBtn, sendResetLinkText, sendResetLinkSpinner, true, 'Sending Reset Link...');
+        hideError('forgotPasswordError');
+        hideSuccess('forgotPasswordSuccess');
+        
+        // Check if email exists in the system
+        const userQuery = await db.collection('users').where('email', '==', email).get();
+        
+        if (userQuery.empty) {
+          setButtonLoading(sendResetLinkBtn, sendResetLinkText, sendResetLinkSpinner, false);
+          return showError('forgotPasswordError', 'No account found with this email address.');
+        }
+        
+        // Use Firebase's built-in password reset email
+        await auth.sendPasswordResetEmail(email, {
+          // Customize the email template if needed
+          url: 'https://salinkuwenta-pc316.firebaseapp.com/reset-password.html',
+          handleCodeInApp: false
+        });
+        
+        forgotPasswordEmail = email;
+        
+        // Show success message
+        showSuccess('forgotPasswordSuccess', 
+          `Password reset link sent to ${email}! Check your inbox (and spam folder) for the reset instructions.`);
+        
+        setButtonLoading(sendResetLinkBtn, sendResetLinkText, sendResetLinkSpinner, false);
+        
+        // Start resend timer
+        startResendTimer();
+        
+      } catch (err) {
+        console.error('Error sending reset email:', err);
+        setButtonLoading(sendResetLinkBtn, sendResetLinkText, sendResetLinkSpinner, false);
+        
+        if (err.code === 'auth/user-not-found') {
+          showError('forgotPasswordError', 'No account found with this email address.');
+        } else if (err.code === 'auth/invalid-email') {
+          showError('forgotPasswordError', 'Invalid email address format.');
+        } else if (err.code === 'auth/too-many-requests') {
+          showError('forgotPasswordError', 'Too many attempts. Please try again later.');
+        } else {
+          showError('forgotPasswordError', 'Failed to send reset email. Please try again.');
+        }
+      }
+    });
+    
+    // Resend password reset email
+    resendLinkBtn.addEventListener('click', async () => {
+      if (!forgotPasswordEmail) return;
+      
+      try {
+        resendLinkBtn.disabled = true;
+        
+        await auth.sendPasswordResetEmail(forgotPasswordEmail, {
+          url: 'https://salinkuwenta-pc316.firebaseapp.com/reset-password.html',
+          handleCodeInApp: false
+        });
+        
+        showSuccess('forgotPasswordSuccess', 
+          `Reset link resent to ${forgotPasswordEmail}! Check your email for the instructions.`);
+        
+        // Restart the timer
+        startResendTimer();
+        
+      } catch (err) {
+        console.error('Error resending reset email:', err);
+        showError('forgotPasswordError', 'Failed to resend reset email. Please try again.');
+        resendLinkBtn.disabled = false;
+      }
+    });
+    
+    // Resend timer functionality
+    function startResendTimer() {
+      resendLinkBtn.disabled = true;
+      countdown = 60;
+      
+      const updateTimer = () => {
+        resendTimer.textContent = `(${countdown}s)`;
+        
+        if (countdown <= 0) {
+          resendLinkBtn.disabled = false;
+          resendTimer.textContent = '';
+          clearTimeout(resendTimeout);
+          return;
+        }
+        
+        countdown--;
+        resendTimeout = setTimeout(updateTimer, 1000);
+      };
+      
+      updateTimer();
+    }
+
+    // ==== 14. EVENT LISTENERS ====
     regFullName.addEventListener('input', verifyResident);
     document.getElementById('regPassword').addEventListener('input', validatePasswords);
     document.getElementById('regConfirmPassword').addEventListener('input', validatePasswords);
 
-    // ==== 14. INITIALIZE ====
+    // ==== 15. INITIALIZE ====
     // Load purok options when page loads
     loadPurokOptions();
   </script>
